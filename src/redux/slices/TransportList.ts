@@ -1,4 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+
 interface Transport {
     id: string;
 }
@@ -34,6 +36,6 @@ const transportListSlice = createSlice({
     },
 });
 
-export const { addTransport, updateTransport, deleteTransport, createTransportList, readTranspotrList } = transportSlice.actions;
+export const { addTransport, updateTransport, deleteTransport, createTransportList, readTranspotrList } = transportListSlice.actions;
 
 export default transportListSlice.reducer;
