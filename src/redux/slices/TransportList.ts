@@ -9,7 +9,7 @@ interface TransportState {
 const initialState: TransportState = {
     transportList: [],
 };
-const transportSlice = createSlice({
+const transportListSlice = createSlice({
     name: 'transportList',
     initialState,
     reducers: {
@@ -36,4 +36,4 @@ const transportSlice = createSlice({
 
 export const { addTransport, updateTransport, deleteTransport, createTransportList, readTranspotrList } = transportSlice.actions;
 
-export default transportSlice.reducer;
+export default transportListSlice.reducer;
