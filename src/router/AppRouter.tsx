@@ -1,13 +1,14 @@
 import { Routes, Route } from 'react-router-dom'
 import { lazy } from 'react'
 
-import CompanyLogin from '../components/CompanyLogin'
-import Login from '../components/Login'
-import TransportsList from '../components/TransportsList'
+import App from '../App'
+import CompanyLogin from '../components/Login/CompanyLogin'
+import Login from '../components/Login/Login'
+import TransportsList from '../components/Transport/TransportsList'
 
-const ArchiveTransports = lazy(() => import('../components/ArchiveTransports'))
-const Transport = lazy(() => import('../components/Transport'))
-const UpdateTransport = lazy(() => import('../components/UpdateTransport'))
+const ArchiveTransports = lazy(() => import('../components/Transport/ArchiveTransports'))
+const Transport = lazy(() => import('../components/Transport/Transport'))
+const UpdateTransport = lazy(() => import('../components/Transport/UpdateTransport'))
 const MapTracking = lazy(() => import('../components/MapTracking'))
 const DocDisplayer = lazy(() => import('../components/DocDisplayer'))
 const PrivacyPolicy = lazy(() => import('../components/PrivacyPolicy'))
@@ -15,6 +16,7 @@ const PrivacyPolicy = lazy(() => import('../components/PrivacyPolicy'))
 export default function AppRouter() {
   return (
     <Routes>
+        <Route path="/" element={<App />} />
         <Route path="/company-login" element={<CompanyLogin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/transports-list" element={<TransportsList />} />
