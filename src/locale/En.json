@@ -1,0 +1,13 @@
+{
+    "CompanyLogin":{
+        "title":"Welcome"
+    },
+    "Login":{},
+    "TransportsList":{},
+    "ArchiveTransports":{},
+    "Transport":{},
+    "UpdateTransport":{},
+    "MapTracking":{},
+    "DocDisplayer":{},
+    "PrivacyPolicy":{}
+}
