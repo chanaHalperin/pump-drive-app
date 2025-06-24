@@ -20,6 +20,7 @@ const statusSlice = createSlice({
     },
 });
 
-export const {  } = statusSlice.actions;
+//After there are functions, remove the indentation.
+// export const {  } = statusSlice.actions;
 
 export default statusSlice.reducer;

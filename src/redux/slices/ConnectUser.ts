@@ -20,6 +20,7 @@ const connectUserSlice = createSlice({
     },
 });
 
-export const { } = connectUserSlice.actions;
+//After there are functions, remove the indentation.
+// export const { } = connectUserSlice.actions;
 
 export default connectUserSlice.reducer;
