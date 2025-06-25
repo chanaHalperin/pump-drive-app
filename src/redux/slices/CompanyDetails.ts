@@ -20,7 +20,4 @@ const CompanyDetailsSlice = createSlice({
     },
 });
 
-//After there are functions, remove the indentation.
-// export const {  } = CompanyDetailsSlice.actions;
-
 export default CompanyDetailsSlice.reducer;
