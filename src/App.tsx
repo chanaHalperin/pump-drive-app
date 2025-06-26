@@ -5,7 +5,7 @@ import AppRouter from './router/AppRouter'
 export default function App() {
   return (
     <BrowserRouter>
-       <Suspense fallback={<div style={{ padding: 20 }}>loading...</div>}>
+       <Suspense fallback={<div>loading...</div>}>
         <AppRouter />
       </Suspense>
     </BrowserRouter>

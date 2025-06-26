@@ -2,7 +2,6 @@ import { Routes, Route } from 'react-router-dom'
 import { lazy } from 'react'
 
 import NavigationTester from '../components/NavigationTester'
-import CompanyLogin from '../components/Login/CompanyLogin'
 import Login from '../components/Login/Login'
 import TransportsList from '../components/Transport/TransportsList'
 
@@ -17,7 +16,6 @@ export default function AppRouter() {
   return (
     <Routes>
         <Route path="/" element={<NavigationTester />} />
-        <Route path="/company-login" element={<CompanyLogin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/transports-list" element={<TransportsList />} />
         <Route path="/archive-transports" element={<ArchiveTransports />} />
@@ -26,7 +24,6 @@ export default function AppRouter() {
         <Route path="/map-tracking" element={<MapTracking />} />
         <Route path="/doc-displayer" element={<DocDisplayer />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="*" element={<NavigationTester />} />
     </Routes>
   )
 }
