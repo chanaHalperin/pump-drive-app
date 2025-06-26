@@ -2,7 +2,9 @@
     "CompanyLogin":{
         "title":"ברוך הבא"
     },
-    "Login":{},
+    "Login":{
+        "titel":"היי"
+    },
     "TransportsList":{},
     "ArchiveTransports":{},
     "Transport":{},
