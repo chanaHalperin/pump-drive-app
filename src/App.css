@@ -11,17 +11,43 @@
   will-change: filter;
   transition: filter 300ms;
 }
+
 .logo:hover {
   filter: drop-shadow(0 0 2em #646cffaa);
 }
+
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
+/* for the page OptionBar*/
+#menu-option {
+  width: 100vw;
+  height: 10vh;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 0 10 50 10;
+}
+.btn-option.selected {
+    background-color: #4EA73A; 
+    color: white;  
+}
+#root{
+  padding: 0;
+}
+body {
+  padding: 0;
+  align-content: flex-start;
+  place-items: normal;
+}
+
+/**/
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
