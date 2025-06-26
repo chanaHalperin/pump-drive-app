@@ -5,26 +5,17 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import en from './locale/en.json';
 import he from './locale/he.json';
 
-
-const resources = {
-    en: {
-       en
-    },
-    he: {
-        he
-    }
-};
-
 i18n
     .use(LanguageDetector)
     .use(initReactI18next)
     .init({
-        resources,
+        resources: {
+            en: { translation: en },
+            he: { translation: he }
+        },
         lng: 'en',
         fallbackLng: 'en',
-        interpolation: {
-            escapeValue: false
-        }
+        interpolation: { escapeValue: false }
     });
 
 export default i18n;
