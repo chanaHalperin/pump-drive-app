@@ -9,6 +9,11 @@
     "UpdateTransport":{},
     "MapTracking":{},
     "DocDisplayer":{},
-    "PrivacyPolicy":{}
+    "PrivacyPolicy":{},
+    "OptionBar": {
+        "Option1": "היום",
+        "Option2":"פתוחים",
+        "Option3":"ארכיון"
+    }
     
 }

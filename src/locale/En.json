@@ -1,14 +1,18 @@
 {
-    "CompanyLogin":{
-        "title":"Welcome"
+    "CompanyLogin": {
+        "title": "Welcome"
     },
-    "Login":{},
-    "TransportsList":{},
-    "ArchiveTransports":{},
-    "Transport":{},
-    "UpdateTransport":{},
-    "MapTracking":{},
-    "DocDisplayer":{},
-    "PrivacyPolicy":{}
-    
+    "Login": {},
+    "TransportsList": {},
+    "ArchiveTransports": {},
+    "Transport": {},
+    "UpdateTransport": {},
+    "MapTracking": {},
+    "DocDisplayer": {},
+    "PrivacyPolicy": {},
+    "OptionBar": {
+        "Option1": "Today",
+        "Option2":"Open",
+        "Option3":"Archived"
+    }
 }
