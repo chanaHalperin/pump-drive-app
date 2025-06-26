@@ -1,10 +1,6 @@
 {
-    "CompanyLogin": {
-        "title": "Welcome"
-    },
-    "Login": {
-        "title": "Well"
-    },
+    "CompanyLogin": {},
+    "Login": {},
     "TransportsList": {},
     "ArchiveTransports": {},
     "Transport": {},
