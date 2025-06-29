@@ -1,0 +1,184 @@
+{
+  "companyDetails": {
+    "id": 1,
+    "company": "My Company Ltd.",
+    "address": "123 Main St",
+    "contact": "info@company.com"
+  },
+  "users": [
+    {
+      "id": "1",
+      "username": "user2",
+      "password": "user234",
+      "token": "fake-jwt-token-user2"
+    },
+    {
+      "id": "2",
+      "username": "user1",
+      "password": "user123",
+      "token": "fake-jwt-token-user1"
+    }
+  ],
+  "TransportsList": [
+    {
+      "id": "1",
+      "status": "active",
+      "driverId": 2,
+      "origin": "Warehouse A",
+      "destination": "Store B",
+      "date": "2024-06-25",
+      "cargo": "A",
+      "documents": [
+        1,
+        2
+      ],
+      "MapTracking": [
+        {
+          "lat": 32.0853,
+          "lng": 34.7818,
+          "timestamp": "2024-06-25T08:00:00Z"
+        },
+        {
+          "lat": 32.0855,
+          "lng": 34.782,
+          "timestamp": "2024-06-25T08:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "status": "archived",
+      "driverId": 2,
+      "origin": "Warehouse C",
+      "destination": "Store D",
+      "date": "2024-05-10",
+      "cargo": "C",
+      "documents": [
+        3
+      ],
+      "MapTracking": [
+        {
+          "lat": 31.7683,
+          "lng": 35.2137,
+          "timestamp": "2024-05-10T09:00:00Z"
+        },
+        {
+          "lat": 31.769,
+          "lng": 35.214,
+          "timestamp": "2024-05-10T09:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "status": "active",
+      "driverId": 50,
+      "origin": "A",
+      "destination": "B",
+      "date": "2025-06-05",
+      "cargo": "RR",
+      "documents": [],
+      "MapTracking": []
+    }
+  ],
+  "ArchiveTransports": [
+    {
+      "id": "100",
+      "status": "finished",
+      "driverId": 2,
+      "origin": "Warehouse A",
+      "destination": "Store B",
+      "date": "2024-06-25",
+      "cargo": "A",
+      "documents": [
+        1,
+        2
+      ],
+      "MapTracking": [
+        {
+          "lat": 31.7683,
+          "lng": 35.2137,
+          "timestamp": "2024-05-10T09:00:00Z"
+        },
+        {
+          "lat": 31.769,
+          "lng": 35.214,
+          "timestamp": "2024-05-10T09:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "status": "finished",
+      "driverId": 2,
+      "origin": "Warehouse C",
+      "destination": "Store D",
+      "date": "2024-05-10",
+      "cargo": "D",
+      "documents": [
+        3
+      ],
+      "MapTracking": [
+        {
+          "lat": 31.7683,
+          "lng": 35.2137,
+          "timestamp": "2024-05-10T09:00:00Z"
+        },
+        {
+          "lat": 31.769,
+          "lng": 35.214,
+          "timestamp": "2024-05-10T09:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": "300",
+      "status": "finished",
+      "driverId": 2,
+      "origin": "Warehouse A",
+      "destination": "Store B",
+      "date": "2024-06-25",
+      "cargo": "B",
+      "documents": [
+        1,
+        2
+      ],
+      "MapTracking": [
+        {
+          "lat": 32.0853,
+          "lng": 34.7818,
+          "timestamp": "2024-06-25T08:00:00Z"
+        },
+        {
+          "lat": 32.0855,
+          "lng": 34.782,
+          "timestamp": "2024-06-25T08:10:00Z"
+        }
+      ]
+    }
+  ],
+  "DocDisplayer": [
+    {
+      "id": "1",
+      "transportId": 1,
+      "name": "Invoice.pdf",
+      "url": "/docs/invoice1.pdf"
+    },
+    {
+      "id": "2",
+      "transportId": 1,
+      "name": "PackingList.pdf",
+      "url": "/docs/packinglist1.pdf"
+    },
+    {
+      "id": "3",
+      "transportId": 2,
+      "name": "Invoice.pdf",
+      "url": "/docs/invoice2.pdf"
+    }
+  ],
+  "privacyPolicy": {
+    "id": 1,
+    "content": "This is the privacy policy for the app. Your data is safe with us."
+  }
+}
