@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 interface User {
-
+    _placeholder?: string;
 }
 
 interface UserState {

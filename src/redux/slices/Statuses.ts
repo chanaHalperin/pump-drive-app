@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 interface Status {
-
+    _placeholder?: string;
 }
 
 interface StatusState {
