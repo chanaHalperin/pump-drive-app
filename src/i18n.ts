@@ -16,8 +16,7 @@ const resources = {
             ...en.UpdateTransport,
             ...en.MapTracking,
             ...en.DocDisplayer,
-            ...en.PrivacyPolicy,
-            ...en.OptionBar
+            ...en.PrivacyPolicy
         }
     },
     he: {
