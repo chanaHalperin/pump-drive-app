@@ -39,8 +39,11 @@ const TransportList: React.FC = () => {
       if (!res.ok) throw new Error("Failed to fetch transports");
       const data = await res.json();
       setPosts(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error)
+        setError(err.message);
+      else
+        setError("error while fetch transports");
     } finally {
       setLoading(false);
     }
@@ -76,9 +79,9 @@ const TransportList: React.FC = () => {
       });
       fetchPosts();
     } catch (err: unknown) {
-      if (err instanceof Error) 
+      if (err instanceof Error)
         setError(err.message);
-       else 
+      else
         setError("error while trying creating new object");
     } finally {
       setLoading(false);

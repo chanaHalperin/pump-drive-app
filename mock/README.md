@@ -19,6 +19,21 @@ This project is currently frontend-only. Since the real backend API is not yet a
 
 ### 2. Run the Project
 
+## Environment Variables
+
+Before running the project, make sure you have a `.env` file in your project root.  
+You can copy the provided `example.env` file and rename it to `.env`.
+
+**Contents of `example.env`:**
+```
+VITE_API_URL=http://localhost:3001
+```
+
+This variable sets the API base URL for the frontend.  
+When you switch to the real backend, simply update this value.
+
+---
+
 
 **Unblocked Internet (no special certificates needed):**
 

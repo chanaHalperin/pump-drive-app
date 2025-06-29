@@ -21,28 +21,27 @@ const UpdateTransport: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [editPost, setEditPost] = useState<TransportType | null>(null);
 
-  const fetchPost = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      console.log(id)
-      const res = await fetch(`${API_URL}/${Number(id)}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error("Failed to fetch transport");
-      const data = await res.json();
-      setEditPost(data);
-    } catch (err: unknown) {
-      if (err instanceof Error)
-        setError(err.message);
-      else
-        setError("error while fetch transport");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchPost = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        console.log(id)
+        const res = await fetch(`${API_URL}/${Number(id)}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) throw new Error("Failed to fetch transport");
+        const data = await res.json();
+        setEditPost(data);
+      } catch (err: unknown) {
+        if (err instanceof Error)
+          setError(err.message);
+        else
+          setError("error while fetch transport");
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchPost();
   }, [id, token]);
 

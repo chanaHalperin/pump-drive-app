@@ -57,8 +57,11 @@ const Transport: React.FC = () => {
       });
       if (!res.ok) throw new Error("Failed to delete transport");
       fetchPost();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error)
+        setError(err.message);
+      else
+        setError("error while delete transport");
     } finally {
       setLoading(false);
     }
