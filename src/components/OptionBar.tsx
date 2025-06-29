@@ -1,38 +1,31 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button"
 
 const OptionBar: React.FC = () => {
     const { t } = useTranslation();
-    const [selectedOption, setSelectedOption] = useState<string>('today'); // ברירת מחדל
-
-    const handleOptionClick = (option: string) => {
-        setSelectedOption(option);
-    };
+    const location = useLocation();
 
     return (
         <div id="menu-option">
-            <Link to={'/today'}>
+            <Link to="/today">
                 <Button
-                    className={`btn-option ${selectedOption === 'today' ? 'selected' : ''}`}
-                    onClick={() => handleOptionClick('today')}
+                    className={`btn-option ${location.pathname === '/today' ? 'selected' : ''}`}
                 >
                     {t('Option1')}
                 </Button>
             </Link>
-            <Link to={'/opens'}>
+            <Link to="/opens">
                 <Button
-                    className={`btn-option ${selectedOption === 'opens' ? 'selected' : ''}`}
-                    onClick={() => handleOptionClick('opens')}
+                    className={`btn-option ${location.pathname === '/opens' ? 'selected' : ''}`}
                 >
                     {t('Option2')}
                 </Button>
             </Link>
-            <Link to={'/archive'}>
+            <Link to="/archive">
                 <Button
-                    className={`btn-option ${selectedOption === 'archive' ? 'selected' : ''}`}
-                    onClick={() => handleOptionClick('archive')}
+                    className={`btn-option ${location.pathname === '/archive' ? 'selected' : ''}`}
                 >
                     {t('Option3')}
                 </Button>
