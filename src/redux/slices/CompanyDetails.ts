@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 interface CompanyDetails {
-    _placeholder?: string;
+    company: string
 }
 
 interface CompanyState {
