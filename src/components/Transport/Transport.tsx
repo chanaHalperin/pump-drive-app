@@ -10,9 +10,9 @@ type TransportType = {
   date: string;
   cargo: string;
   documents: number[];
-  MapTracking: { lat: number; lng: number; timestamp: string }[];
+  mapTracking: { lat: number; lng: number; timestamp: string }[];
 };
-const API_URL = `${import.meta.env.VITE_API_URL}/TransportsList`;
+const API_URL = `${import.meta.env.VITE_API_URL}/transportsList`;
 
 const Transport: React.FC = () => {
   const { id } = useParams<{ id: string }>();

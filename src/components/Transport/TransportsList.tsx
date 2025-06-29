@@ -9,9 +9,9 @@ type TransportType = {
   date: string;
   cargo: string;
   documents: number[];
-  MapTracking: { lat: number; lng: number; timestamp: string }[];
+  mapTracking: { lat: number; lng: number; timestamp: string }[];
 };
-const API_URL = `${import.meta.env.VITE_API_URL}/TransportsList`;
+const API_URL = `${import.meta.env.VITE_API_URL}/transportsList`;
 
 const TransportList: React.FC = () => {
   const token = "";
@@ -26,7 +26,7 @@ const TransportList: React.FC = () => {
     date: "",
     cargo: "",
     documents: [],
-    MapTracking: [],
+    mapTracking: [],
   });
 
   const fetchPosts = async () => {
@@ -75,7 +75,7 @@ const TransportList: React.FC = () => {
         date: "",
         cargo: "",
         documents: [],
-        MapTracking: [],
+        mapTracking: [],
       });
       fetchPosts();
     } catch (err: unknown) {

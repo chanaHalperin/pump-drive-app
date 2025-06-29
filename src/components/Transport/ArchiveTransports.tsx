@@ -10,9 +10,9 @@ type TransportType = {
   date: string;
   cargo: string;
   documents: number[];
-  MapTracking: { lat: number; lng: number; timestamp: string }[];
+  mapTracking: { lat: number; lng: number; timestamp: string }[];
 };
-const API_URL = `${import.meta.env.VITE_API_URL}/ArchiveTransports`;
+const API_URL = `${import.meta.env.VITE_API_URL}/archiveTransports`;
 
 const ArchiveTransport: React.FC = () => {
   const token = "";

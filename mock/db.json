@@ -9,17 +9,15 @@
     {
       "id": "1",
       "username": "user2",
-      "password": "user234",
-      "token": "fake-jwt-token-user2"
+      "password": "user234"
     },
     {
       "id": "2",
       "username": "user1",
-      "password": "user123",
-      "token": "fake-jwt-token-user1"
+      "password": "user123"
     }
   ],
-  "TransportsList": [
+  "transportsList": [
     {
       "id": "1",
       "status": "active",
@@ -32,7 +30,7 @@
         1,
         2
       ],
-      "MapTracking": [
+      "mapTracking": [
         {
           "lat": 32.0853,
           "lng": 34.7818,
@@ -56,7 +54,7 @@
       "documents": [
         3
       ],
-      "MapTracking": [
+      "mapTracking": [
         {
           "lat": 31.7683,
           "lng": 35.2137,
@@ -78,10 +76,10 @@
       "date": "2025-06-05",
       "cargo": "RR",
       "documents": [],
-      "MapTracking": []
+      "mapTracking": []
     }
   ],
-  "ArchiveTransports": [
+  "archiveTransports": [
     {
       "id": "100",
       "status": "finished",
@@ -94,7 +92,7 @@
         1,
         2
       ],
-      "MapTracking": [
+      "mapTracking": [
         {
           "lat": 31.7683,
           "lng": 35.2137,
@@ -118,7 +116,7 @@
       "documents": [
         3
       ],
-      "MapTracking": [
+      "mapTracking": [
         {
           "lat": 31.7683,
           "lng": 35.2137,
@@ -143,7 +141,7 @@
         1,
         2
       ],
-      "MapTracking": [
+      "mapTracking": [
         {
           "lat": 32.0853,
           "lng": 34.7818,
@@ -157,7 +155,7 @@
       ]
     }
   ],
-  "DocDisplayer": [
+  "docDisplayer": [
     {
       "id": "1",
       "transportId": 1,
