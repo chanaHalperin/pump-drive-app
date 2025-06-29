@@ -75,8 +75,11 @@ const TransportList: React.FC = () => {
         MapTracking: [],
       });
       fetchPosts();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error) 
+        setError(err.message);
+       else 
+        setError("error while trying creating new object");
     } finally {
       setLoading(false);
     }
@@ -138,7 +141,7 @@ const TransportList: React.FC = () => {
       <ul>
         {posts.map(post => (
           <li key={post.id}>
-                <b>ID:</b> {post.id} | <b>Date:</b> {post.date}
+            <b>ID:</b> {post.id} | <b>Date:</b> {post.date}
             <Link to={`/transport/${post.id}`}>Open</Link>
           </li>
         ))}

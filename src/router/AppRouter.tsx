@@ -11,7 +11,6 @@ const UpdateTransport = lazy(() => import('../components/Transport/UpdateTranspo
 const MapTracking = lazy(() => import('../components/MapTracking'))
 const DocDisplayer = lazy(() => import('../components/DocDisplayer'))
 const PrivacyPolicy = lazy(() => import('../components/PrivacyPolicy'))
-const PostsManager = lazy(() => import('../components/PostsManager'))
 
 export default function AppRouter() {
   return (
@@ -25,7 +24,6 @@ export default function AppRouter() {
         <Route path="/map-tracking/:id" element={<MapTracking />} />
         <Route path="/doc-displayer" element={<DocDisplayer />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/Posts-manager" element={<PostsManager />} />
     </Routes>
   )
 }

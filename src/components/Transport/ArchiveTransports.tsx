@@ -19,16 +19,6 @@ const ArchiveTransport: React.FC = () => {
   const [posts, setPosts] = useState<TransportType[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [newPost, setNewPost] = useState<Omit<TransportType, "id">>({
-    status: "",
-    driverId: 0,
-    origin: "",
-    destination: "",
-    date: "",
-    cargo: "",
-    documents: [],
-    MapTracking: [],
-  });
 
   const fetchPosts = async () => {
     setLoading(true);
@@ -40,8 +30,11 @@ const ArchiveTransport: React.FC = () => {
       if (!res.ok) throw new Error("Failed to fetch transports");
       const data = await res.json();
       setPosts(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error)
+        setError(err.message);
+      else
+        setError("error while fetch transports");
     } finally {
       setLoading(false);
     }
@@ -51,38 +44,6 @@ const ArchiveTransport: React.FC = () => {
     fetchPosts();
   }, [token]);
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(newPost),
-      });
-      if (!res.ok) throw new Error("Failed to create transport");
-      setNewPost({
-        status: "",
-        driverId: 0,
-        origin: "",
-        destination: "",
-        date: "",
-        cargo: "",
-        documents: [],
-        MapTracking: [],
-      });
-      fetchPosts();
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
 
   return (
     <div>
@@ -90,52 +51,6 @@ const ArchiveTransport: React.FC = () => {
       {error && <div style={{ color: "red" }}>{error}</div>}
       {loading && <div>Loading...</div>}
 
-      {/* Create Transport */}
-      <form onSubmit={handleCreate}>
-        <input
-          type="text"
-          placeholder="Status"
-          value={newPost.status}
-          onChange={e => setNewPost({ ...newPost, status: e.target.value })}
-          required
-        />
-        <input
-          type="number"
-          placeholder="Driver ID"
-          value={newPost.driverId}
-          onChange={e => setNewPost({ ...newPost, driverId: Number(e.target.value) })}
-          required
-        />
-        <input
-          type="text"
-          placeholder="Origin"
-          value={newPost.origin}
-          onChange={e => setNewPost({ ...newPost, origin: e.target.value })}
-          required
-        />
-        <input
-          type="text"
-          placeholder="Destination"
-          value={newPost.destination}
-          onChange={e => setNewPost({ ...newPost, destination: e.target.value })}
-          required
-        />
-        <input
-          type="date"
-          placeholder="Date"
-          value={newPost.date}
-          onChange={e => setNewPost({ ...newPost, date: e.target.value })}
-          required
-        />
-        <input
-          type="text"
-          placeholder="Cargo"
-          value={newPost.cargo}
-          onChange={e => setNewPost({ ...newPost, cargo: e.target.value })}
-          required
-        />
-        <button type="submit">Add Transport</button>
-      </form>
 
       <ul>
         {posts.map(post => (

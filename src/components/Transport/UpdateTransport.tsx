@@ -32,8 +32,11 @@ const UpdateTransport: React.FC = () => {
       if (!res.ok) throw new Error("Failed to fetch transport");
       const data = await res.json();
       setEditPost(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error)
+        setError(err.message);
+      else
+        setError("error while fetch transport");
     } finally {
       setLoading(false);
     }
@@ -58,9 +61,11 @@ const UpdateTransport: React.FC = () => {
         body: JSON.stringify(editPost),
       });
       if (!res.ok) throw new Error("Failed to update transport");
-      // Optionally navigate away or show success
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error)
+        setError(err.message);
+      else
+        setError("error while update transport");
     } finally {
       setLoading(false);
     }

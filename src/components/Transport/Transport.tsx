@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 type TransportType = {
   id: number;
@@ -32,8 +32,11 @@ const Transport: React.FC = () => {
       if (!res.ok) throw new Error("Failed to fetch transports");
       const data = await res.json();
       setPost(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error)
+        setError(err.message);
+      else
+        setError("error while fetch transports");
     } finally {
       setLoading(false);
     }
@@ -43,7 +46,7 @@ const Transport: React.FC = () => {
     fetchPost();
   }, [id, token]);
 
-  
+
   const handleDelete = async (id: number) => {
     setLoading(true);
     setError(null);
@@ -67,17 +70,17 @@ const Transport: React.FC = () => {
       {error && <div style={{ color: "red" }}>{error}</div>}
       {loading && <div>Loading...</div>}
 
-        {post && <div>
-            <b>ID: </b> {post.id} <br></br>
-            <b>Status: </b> {post.status} <br></br>
-            <b>Driver: </b> {post.driverId} <br></br> 
-            <b>From: </b> {post.origin} <br></br> 
-            <b>To: </b> {post.destination} <br></br> 
-            <b>Date: </b> {post.date} <br></br> 
-            <b>Cargo: </b> {post.cargo} <br></br>
-            {post.status !== "finished" && <Link to={`/update-transport/${Number(id)}`}>Edit</Link>}
-            <button onClick={() => handleDelete(post.id)}>Delete</button>
-        </div>}
+      {post && <div>
+        <b>ID: </b> {post.id} <br></br>
+        <b>Status: </b> {post.status} <br></br>
+        <b>Driver: </b> {post.driverId} <br></br>
+        <b>From: </b> {post.origin} <br></br>
+        <b>To: </b> {post.destination} <br></br>
+        <b>Date: </b> {post.date} <br></br>
+        <b>Cargo: </b> {post.cargo} <br></br>
+        {post.status !== "finished" && <Link to={`/update-transport/${Number(id)}`}>Edit</Link>}
+        <button onClick={() => handleDelete(post.id)}>Delete</button>
+      </div>}
     </div>
   );
 };
