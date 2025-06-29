@@ -29,10 +29,9 @@ const resources = {
             ...he.UpdateTransport,
             ...he.MapTracking,
             ...he.DocDisplayer,
-            ...he.PrivacyPolicy,
-            ...he.OptionBar
-        }
+            ...he.PrivacyPolicy        }
     }
+    
 };
 
 i18n
