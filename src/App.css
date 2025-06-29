@@ -20,7 +20,6 @@
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-/* for the page OptionBar*/
 #menu-option {
   width: 100vw;
   height: 10vh;
@@ -42,7 +41,7 @@ body {
   place-items: normal;
 }
 
-/**/
+
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
