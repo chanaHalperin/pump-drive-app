@@ -1,14 +1,11 @@
 {
-    "CompanyLogin":{
-        "title":"ברוך הבא"
-    },
-    "Login":{},
-    "TransportsList":{},
-    "ArchiveTransports":{},
-    "Transport":{},
-    "UpdateTransport":{},
-    "MapTracking":{},
-    "DocDisplayer":{},
-    "PrivacyPolicy":{}
-    
+    "CompanyLogin": {},
+    "Login": {},
+    "TransportsList": {},
+    "ArchiveTransports": {},
+    "Transport": {},
+    "UpdateTransport": {},
+    "MapTracking": {},
+    "DocDisplayer": {},
+    "PrivacyPolicy": {}
 }
