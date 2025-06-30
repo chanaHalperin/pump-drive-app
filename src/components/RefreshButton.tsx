@@ -8,6 +8,6 @@ type RefreshButtonProps = {
 
 
 export const RefreshButton = ({ onRefresh }: RefreshButtonProps) =>{
-    return <button onClick={onRefresh}><img src={refresh}/></button>
+    return <button onClick={onRefresh}><img src={refresh} width='55vw'/></button>
 }
 

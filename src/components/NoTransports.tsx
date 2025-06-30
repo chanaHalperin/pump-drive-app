@@ -11,7 +11,7 @@ export const NoTransports: React.FC<NoTransportsProps> = ({ onRefresh }) => {
 
     return (
         <div>
-            <p>{t('No transport')}</p>
+            <h1 style={{color: 'red',margin: '15vh'}}>{t('No Transport')}</h1>
             <RefreshButton onRefresh={onRefresh} />
         </div>
     );
