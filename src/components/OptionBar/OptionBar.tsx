@@ -22,7 +22,7 @@ const OptionBar: React.FC = () => {
                 <Button
                     className={`btn-option ${location.pathname === '/today' ? 'selected' : ''}`}
                 >
-                    {t('Option3')}
+                    {t('Option1')}
                 </Button>
             </Link>
             <Link to="/opens">
