@@ -77,6 +77,31 @@ docker run -it --rm --name react \
 
 ---
 
+## Example: How to Call the Mock API from React
+
+Here is a simple example of how to fetch data from the mock API in your React component:
+
+```tsx
+
+async function fetchTransports(token?: string) {
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/TransportsList`, {
+    // If your endpoint requires authentication, include the token header:
+    // headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error("Failed to fetch transports");
+  const data = await res.json();
+  return data;
+}
+
+```
+
+- For open endpoints (no authentication), you can omit the `headers` line.
+- For protected endpoints, uncomment and provide the token.
+
+You can use this function inside a `useEffect` or any async handler in your React
+
+
+
 ## Endpoints Provided
 
 - `/companyDetails`
