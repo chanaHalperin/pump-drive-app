@@ -4,20 +4,24 @@
   display: flex;
   justify-content: space-evenly;
   align-items: center;
-  padding: 0 10 50 10;
+  padding: 0 10px 50px 10px;
 }
+
 .btn-option.selected {
-    background-color: #4EA73A; 
-    color: white;  
+  background-color: #4EA73A;
+  color: white;
 }
-#root{
+
+#root {
   padding: 0;
 }
+
 body {
   padding: 0;
   align-content: flex-start;
   place-items: normal;
 }
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -94,8 +98,8 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
 }
-
