@@ -1,6 +1,5 @@
 {
     "CompanyLogin":{
-        "title":"ברוך הבא"
     },
     "Login":{},
     "TransportsList":{},
@@ -15,5 +14,5 @@
         "Option2":"פתוחים",
         "Option3":"ארכיון"
     }
-    
 }
+   
