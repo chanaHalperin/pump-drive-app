@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 interface User {
-
+    name: string
 }
 
 interface UserState {
@@ -19,7 +19,5 @@ const connectUserSlice = createSlice({
 
     },
 });
-
-export const { } = connectUserSlice.actions;
 
 export default connectUserSlice.reducer;

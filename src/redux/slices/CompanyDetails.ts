@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 interface CompanyDetails {
-
+    company: string
 }
 
 interface CompanyState {
@@ -19,7 +19,5 @@ const CompanyDetailsSlice = createSlice({
 
     },
 });
-
-export const {  } = CompanyDetailsSlice.actions;
 
 export default CompanyDetailsSlice.reducer;
