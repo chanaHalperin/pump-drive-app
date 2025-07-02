@@ -8,30 +8,15 @@ import he from './locale/he.json';
 const resources = {
     en: {
         translation: {
-            ...en.CompanyLogin,
-            ...en.Login,
-            ...en.TransportsList,
-            ...en.ArchiveTransports,
-            ...en.Transport,
-            ...en.UpdateTransport,
-            ...en.MapTracking,
-            ...en.DocDisplayer,
-            ...en.PrivacyPolicy
+            ...en
         }
     },
     he: {
         translation: {
-            ...he.CompanyLogin,
-            ...he.Login,
-            ...he.TransportsList,
-            ...he.ArchiveTransports,
-            ...he.Transport,
-            ...he.UpdateTransport,
-            ...he.MapTracking,
-            ...he.DocDisplayer,
-            ...he.PrivacyPolicy        }
+            ...he
+        }
     }
-    
+
 };
 
 i18n
