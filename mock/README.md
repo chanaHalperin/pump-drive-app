@@ -38,15 +38,15 @@ When you switch to the real backend, simply update this value.
 **Unblocked Internet (no special certificates needed):**
 
 ```sh
-MSYS_NO_PATHCONV=1 docker run -it --rm --name react \
+  docker run -it --rm --name react \
   -p 5173:5173 -p 3001:3001 \
   -v ${PWD}:/app \
   -w /app \
   node:18 bash -c "\
-    npm install -g json-server && \
     npm install && \
-    json-server --host 0.0.0.0 --port 3001 --watch mock/db.json & \
+    npm run api & \
     npm run dev -- --host"
+
 ```
 
 **If you use NetFree (need special certificates):**
@@ -61,9 +61,8 @@ docker run -it --rm --name react \
   -e SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
   node:18 bash -c "\
     curl -s https://netfree.link/dl/unix-ca.sh | sh && \
-    npm install -g json-server && \
     npm install && \
-    json-server --host 0.0.0.0 --port 3001 --watch mock/db.json & \
+    npm run api & \
     npm run dev -- --host"
 ```
 
