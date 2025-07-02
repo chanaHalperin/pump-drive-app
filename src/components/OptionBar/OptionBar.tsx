@@ -21,19 +21,19 @@ const OptionBar: React.FC = () => {
                 className={`btn-option ${selectedOption === 'today' ? 'selected' : ''}`}
                 onClick={() => handleButtonClick('today')}
             >
-                {t('Option1')}
+                {t('Today')}
             </Button>
             <Button
                 className={`btn-option ${selectedOption === 'opens' ? 'selected' : ''}`}
                 onClick={() => handleButtonClick('opens')}
             >
-                {t('Option2')}
+                {t('Open')}
             </Button>
             <Button
                 className={`btn-option ${selectedOption === 'archive' ? 'selected' : ''}`}
                 onClick={() => handleButtonClick('archive')}
             >
-                {t('Option3')}
+                {t('Archived')}
             </Button>
         </div>
     );

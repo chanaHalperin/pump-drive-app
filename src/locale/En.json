@@ -9,8 +9,8 @@
     "DocDisplayer": {},
     "PrivacyPolicy": {},
     "OptionBar": {
-        "Option1": "Today",
-        "Option2":"Open",
-        "Option3":"Archived"
+        "Today": "Today",
+        "Open":"Open",
+        "Archived":"Archived"
     }
 }

@@ -10,9 +10,9 @@
     "DocDisplayer":{},
     "PrivacyPolicy":{},
     "OptionBar": {
-        "Option1": "היום",
-        "Option2":"פתוחים",
-        "Option3":"ארכיון"
+        "Today": "היום",
+        "Open":"פתוחים",
+        "Archived":"ארכיון"
     }
 }
    
