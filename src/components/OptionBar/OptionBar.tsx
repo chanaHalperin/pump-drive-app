@@ -15,26 +15,23 @@ const OptionBar: React.FC = () => {
         dispatch(insertSelected(option))
     };
 
+    const options = [
+        { key: 'today', label: t('Today') },
+        { key: 'opens', label: t('Open') },
+        { key: 'archive', label: t('Archived') },
+    ];
+
     return (
         <div id="menu-option">
-            <Button
-                className={`btn-option ${selectedOption === 'today' ? 'selected' : ''}`}
-                onClick={() => handleButtonClick('today')}
-            >
-                {t('Today')}
-            </Button>
-            <Button
-                className={`btn-option ${selectedOption === 'opens' ? 'selected' : ''}`}
-                onClick={() => handleButtonClick('opens')}
-            >
-                {t('Open')}
-            </Button>
-            <Button
-                className={`btn-option ${selectedOption === 'archive' ? 'selected' : ''}`}
-                onClick={() => handleButtonClick('archive')}
-            >
-                {t('Archived')}
-            </Button>
+            {options.map(option => (
+                <Button
+                    key={option.key}
+                    className={`btn-option ${selectedOption === option.key ? 'selected' : ''}`}
+                    onClick={() => handleButtonClick(option.key)}
+                >
+                    {option.label}
+                </Button>
+            ))}
         </div>
     );
 };
