@@ -8,34 +8,17 @@ import he from './locale/he.json';
 const resources = {
     en: {
         translation: {
-            ...en.CompanyLogin,
-            ...en.Login,
-            ...en.TransportsList,
-            ...en.ArchiveTransports,
-            ...en.Transport,
-            ...en.UpdateTransport,
-            ...en.MapTracking,
-            ...en.DocDisplayer,
-            ...en.PrivacyPolicy,
-            ...en.OptionBar
+            ...en
         }
     },
     he: {
         translation: {
-            ...he.CompanyLogin,
-            ...he.Login,
-            ...he.TransportsList,
-            ...he.ArchiveTransports,
-            ...he.Transport,
-            ...he.UpdateTransport,
-            ...he.MapTracking,
-            ...he.DocDisplayer,
-            ...he.PrivacyPolicy,
-            ...he.OptionBar
-
+            ...he
         }
     }
-}
+
+};
+
 i18n
     .use(LanguageDetector)
     .use(initReactI18next)

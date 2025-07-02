@@ -16,9 +16,9 @@ const OptionBar: React.FC = () => {
     };
 
     const options = [
-        { key: 'today', label: t('Today') },
-        { key: 'opens', label: t('Open') },
-        { key: 'archive', label: t('Archived') },
+        { key: 'today', label: t('OptionBar.Today') },
+        { key: 'opens', label: t('OptionBar.Open') },
+        { key: 'archive', label: t('OptionBar.Archived') },
     ];
 
     return (
