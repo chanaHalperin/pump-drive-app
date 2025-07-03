@@ -5,7 +5,6 @@ export default function NavigationTester() {
     <div style={{ padding: '2rem' }}>
       <h2>🔗 check navigation</h2>
       <ul style={{ listStyle: 'none', padding: 0 }}>
-        <li><Link to="/company-login">/company-login</Link></li>
         <li><Link to="/login">/login</Link></li>
         <li><Link to="/transports-list">/transports-list</Link></li>
         <li><Link to="/archive-transports">/archive-transports</Link></li>

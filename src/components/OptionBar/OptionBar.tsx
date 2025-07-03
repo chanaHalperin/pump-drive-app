@@ -1,17 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTranslation } from 'react-i18next';
-import { Button } from "../ui/button";
-import { useDispatch } from 'react-redux';
-import {insertSelected} from '../../redux/slices/OptionBarSelected'
+import { Tabs, TabsList, TabsTrigger } from "../ui/tabs"
+
 import './OptionBar.css';
+import { insertSelected } from "../../redux/slices/OptionBarSelected";
+import { useDispatch } from "react-redux";
 
 const OptionBar: React.FC = () => {
     const { t } = useTranslation();
-    const [selectedOption, setSelectedOption] = useState<string>('today');
-    const dispatch=useDispatch()
+    const dispatch = useDispatch()
 
     const handleButtonClick = (option: string) => {
-        setSelectedOption(option);
         dispatch(insertSelected(option))
     };
 
@@ -20,19 +19,20 @@ const OptionBar: React.FC = () => {
         { key: 'opens', label: t('OptionBar.Open') },
         { key: 'archive', label: t('OptionBar.Archived') },
     ];
-
     return (
-        <div id="menu-option">
-            {options.map(option => (
-                <Button
-                    key={option.key}
-                    className={`btn-option ${selectedOption === option.key ? 'selected' : ''}`}
-                    onClick={() => handleButtonClick(option.key)}
-                >
-                    {option.label}
-                </Button>
-            ))}
-        </div>
+        <Tabs defaultValue="today" className="w-[400px]">
+            <TabsList>
+                {options.map(option => (
+                    <TabsTrigger
+                        key={option.key}
+                        value={option.key}
+                        onClick={() => handleButtonClick(option.key)}
+                    >
+                        {option.label}
+                    </TabsTrigger>
+                ))}
+            </TabsList>
+        </Tabs>
     );
 };
 

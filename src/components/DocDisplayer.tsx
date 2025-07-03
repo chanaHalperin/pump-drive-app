@@ -1,4 +1,4 @@
-const Login = () => {
+const DocDisplayer = () => {
     return (
         <div
             style={{
@@ -15,4 +15,4 @@ const Login = () => {
     );
 };
 
-export default Login;
+export default DocDisplayer;
