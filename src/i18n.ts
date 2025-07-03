@@ -2,7 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-import en from './locale/en.json';
+import en from './locale/En.json';
 import he from './locale/he.json';
 
 const resources = {
