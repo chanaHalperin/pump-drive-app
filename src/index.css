@@ -25,9 +25,12 @@ a:hover {
 body {
   margin: 0;
   display: flex;
-  place-items: center;
+  justify-content: center; /* מרכז אופקית */
+  align-items: center;      /* מרכז אנכית */
   min-width: 320px;
   min-height: 100vh;
+  background-color: #f0f2f5; /* רקע בהיר ונעים */
+  font-family: sans-serif;
 }
 
 h1 {

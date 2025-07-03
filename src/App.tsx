@@ -1,14 +1,16 @@
-import { BrowserRouter } from 'react-router-dom'
-import { Suspense } from 'react'
-import AppRouter from './router/AppRouter'
+import React from 'react';
+import TransportDatePicker from './TransportDatePicker';
+import SelectedDates from './SelectedDates';
 
-export default function App() {
+const App: React.FC = () => {
   return (
-    <BrowserRouter>
-       <Suspense fallback={<div>loading...</div>}>
-        <AppRouter />
-      </Suspense>
-    </BrowserRouter>
-  )
-}
+    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+      <h1>סינון משימות לפי תאריך</h1>
+      <TransportDatePicker />
+      <hr />
+      <SelectedDates />
+    </div>
+  );
+};
 
+export default App;
