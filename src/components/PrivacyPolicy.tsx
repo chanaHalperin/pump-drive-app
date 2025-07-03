@@ -1,6 +1,6 @@
-const Login = () => {
+const PrivacyPolicy = () => {
     return (
-        <div
+                <div
             style={{
                 textAlign: "center",
             }}
@@ -15,4 +15,4 @@ const Login = () => {
     );
 };
 
-export default Login;
+export default PrivacyPolicy;

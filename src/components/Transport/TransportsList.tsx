@@ -1,18 +1,18 @@
-const Login = () => {
+const TransportList = () => {
     return (
-              <div
+                <div
             style={{
                 textAlign: "center",
             }}
         >
             <h3 style={{ color: "#1976d2", marginBottom: "10px" }}>
-                TransportsList
+                TransportList
             </h3>
             <p style={{ color: "#666", fontSize: "15px" }}>
-                This will be the TransportsList component.
+                This will be the TransportList component.
             </p>
         </div>
     );
 };
 
-export default Login;
+export default TransportList;
