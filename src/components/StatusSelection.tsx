@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback} from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "../redux/store/srore";
 import { updateTransport } from "../redux/slices/TransportList";
@@ -28,16 +28,16 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
       setCurrentStatus(transport.status);
       setSelectedStatus(transport.status);
     } else {
-      showToast(t("errors.transportNotFound"));
+      showToast(t("StatusSelection.errors.transportNotFound"));
     }
   }, [transportId, transports, t]);
 
-    const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
   }, []);
 
-   const getConflictTransportId = useCallback(
+  const getConflictTransportId = useCallback(
     (status: number): string | null => {
       if (status >= 2 && status <= 5) {
         const conflict = transports.find(
@@ -56,7 +56,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
 
     const conflict = getConflictTransportId(status);
     if (conflict) {
-      showToast(t("errors.conflict"));
+      showToast(t("StatusSelection.errors.conflict"));
       return;
     }
 
@@ -65,7 +65,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
 
   const handleUpdate = async () => {
     if (selectedStatus === null || transportId === undefined) {
-      showToast(t("errors.invalidSelection"));
+      showToast(t("StatusSelection.errors.invalidSelection"));
       return;
     }
 
@@ -78,13 +78,13 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
 
       if (!res.ok) {
         const errorText = await res.text();
-        showToast(t("errors.server", { status: res.status, error: errorText }));
+        showToast(t("StatusSelection.errors.server", { status: res.status, error: errorText }));
         return;
       }
 
       const updated = transports.find(t => t.id === transportId);
       if (!updated) {
-        showToast(t("errors.localTransportNotFound"));
+        showToast(t("StatusSelection.errors.localTransportNotFound"));
         return;
       }
 
@@ -95,21 +95,24 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
         driverId: updated.driverId ? String(updated.driverId) : "",
       }));
 
-      showToast(t("messages.statusUpdated"));
+      showToast(t("StatusSelection.messages.statusUpdated"));
       setTimeout(onClose, 2000);
 
     } catch (err: unknown) {
       console.error("Update failed:", err);
-      showToast(err instanceof Error ? err.message : t("errors.unknown"));
+      showToast(err instanceof Error ? err.message : t("StatusSelection.errors.unknown"));
     }
   };
 
-  if (!transports.length) return <div className="p-4">{t("messages.loadingData")}</div>;
-  if (currentStatus === null) return <div className="p-4">{t("messages.loading")}</div>;
+  if (!transports.length) return <div className="p-4">{t("StatusSelection.messages.loadingData")}</div>;
+  if (currentStatus === null) return <div className="p-4">{t("StatusSelection.messages.loading")}</div>;
 
 
   return (
-    <div className={`w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8  ${i18n.language === 'he' ? 'flex-row-reverse' : 'flex-row'}`}>
+    <div
+      dir={i18n.language === 'he' ? 'rtl' : 'ltr'}
+      className="w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8"
+    >
       <div className="max-w-screen-sm mx-auto">
         <h3 className="text-center text-2xl font-semibold text-gray-800 mb-6 flex items-center justify-center gap-2">
           <span className="tracking-wide">{t("StatusSelection.title.manageStatus")}</span>
@@ -179,6 +182,12 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
           </div>
         )}
       </div>
+      <button
+        onClick={() => i18n.changeLanguage('en')}
+        className="border border-gray-300 rounded px-4 py-2 text-sm"
+      >
+        Switch to English
+      </button>
     </div>
   );
 };
