@@ -1,47 +1,42 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { Link, useParams } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { Link } from "react-router-dom";
 import type { RootState } from "../redux/store/srore";
-// import type { StatusOption } from "../types/interfaces/status";
-
-interface Transport {
-    id: number;
-    status: number;
-}
+import { updateTransport } from "../redux/slices/TransportList";
 
 interface StatusSelectionProps {
     onClose: () => void;
 }
 
 const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
-    const { id } = useParams<{ id: string }>();
-    const transportId = Number(id);
-
+    const dispatch = useDispatch();
+    const userId = useSelector((state: RootState) => state.user.user?.id);
+    const transportId = useSelector((state: RootState) => state.user.user?.transportId);
     const STATUSES = useSelector((state: RootState) => state.status.statuses);
-    const transports = useSelector((state: RootState) => state.transports.transportList) as unknown as Transport[];
+    const transports = useSelector((state: RootState) => state.transports.transportList);
 
     const [currentStatus, setCurrentStatus] = useState<number | null>(null);
     const [selectedStatus, setSelectedStatus] = useState<number | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [conflictId, setConflictId] = useState<number | null>(null);
+    const [conflictId, setConflictId] = useState<string | null>(null);
 
+    console.log(transportId + "transportId")
     useEffect(() => {
-        if (!transportId) return;
-        // אם transports עדיין לא נטען, לא לעשות כלום
-        if (!transports || transports.length === 0) return;
-        const transport = transports.find((t) => t.id === transportId);
+        if (!transportId || !transports.length) return;
+        const transport = transports.find(t => t.id === transportId);
         if (transport) {
             setCurrentStatus(transport.status);
+            console.log("after update currentStatus")
             setSelectedStatus(transport.status);
         } else {
             setError("Transport not found.");
         }
     }, [transportId, transports]);
 
-    const getConflictTransportId = (status: number): number | null => {
+    const getConflictTransportId = (status: number): string | null => {
         if (status >= 2 && status <= 5) {
             const conflict = transports.find(
-                (t) => t.status === status && t.id !== transportId
+                (t) => t.driverId === userId && t.status >= 2 && t.status <= 5
             );
             return conflict ? conflict.id : null;
         }
@@ -51,26 +46,30 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
     const handleStatusClick = (status: number) => {
         setError(null);
         setConflictId(null);
-
         if (currentStatus === null) return;
 
         if (status < currentStatus) {
             setError("You cannot go back to a previous status.");
             return;
         }
+        if (status !== currentStatus + 1) {
+            setError("You cannot jump to more than one status step.");
+            return;
+        }
+
         const conflict = getConflictTransportId(status);
         if (conflict) {
-            setError(
-                `Another order is already in "${STATUSES.find(s => s.code === status)?.label}" status.`
-            );
+            setError(`Another order is already in "${STATUSES.find(s => s.code === status)?.label}" status.`);
             setConflictId(conflict);
             return;
         }
-        setSelectedStatus(status);
+
+        setSelectedStatus(status); // ✅ valid status ready for update
     };
 
     const handleUpdate = async () => {
-        if (selectedStatus === null) return;
+        if (selectedStatus === null || transportId === undefined) return;
+
         try {
             const res = await fetch(
                 `${import.meta.env.VITE_API_URL}/TransportsList/${transportId}`,
@@ -81,74 +80,76 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
                 }
             );
             if (!res.ok) throw new Error("Failed to update status");
+
+            // ✅ Find the transport locally
+            const updated = transports.find(t => t.id === transportId);
+            if (!updated) throw new Error("Local transport not found");
+
+            // ✅ Update its status
+            const updatedTransport = {
+                ...updated,
+                status: selectedStatus,
+                id: String(updated.id),
+                driverId: updated.driverId ? String(updated.driverId) : ""
+            };
+
+            // ✅ Dispatch the full object
+            dispatch(updateTransport(updatedTransport));
+
             onClose();
         } catch (err: unknown) {
-            if (err instanceof Error) setError(err.message);
-            else setError("Unknown error");
+            setError(err instanceof Error ? err.message : "Unknown error");
         }
     };
 
-    if (!transports || transports.length === 0) {
-        return <div className="p-4">Loading transports...</div>;
-    }
-    if (currentStatus === null) {
-        return <div className="p-4">Loading...</div>;
-    }
+    console.log(transports)
+    console.log(currentStatus)
+
+    if (!transports.length) return <div className="p-4">Loading transports...</div>;
+    if (currentStatus === null) return <div className="p-4">Loading...</div>;
 
     return (
         <div className="p-4">
             <h3 className="text-lg font-bold mb-4">Select Status</h3>
+
             {error && (
                 <div className="mb-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded">
                     {error}
                     {conflictId && (
-                        <Link
-                            to={`/transport/${conflictId}`}
-                            className="text-blue-600 underline ml-2"
-                        >
+                        <Link to={`/transport/${conflictId}`} className="text-blue-600 underline ml-2">
                             Go to order →
                         </Link>
                     )}
                 </div>
             )}
+
             <ul className="space-y-2">
                 {STATUSES.map((status) => {
-                    const isPast = status.code < currentStatus;
                     const isCurrent = status.code === currentStatus;
-                    const isBlocked = !!getConflictTransportId(status.code);
-                    const isSelected = selectedStatus === status.code && !isCurrent;
+                    const isNext = status.code === currentStatus + 1;
+                    const isPast = status.code < currentStatus;
+                    const isFuture = status.code > currentStatus + 1;
 
-                    const baseClasses = "px-4 py-2 rounded-lg cursor-pointer transition-all border";
-                    const currentClasses = "bg-blue-100 font-semibold border-blue-400";
-                    const pastClasses = "opacity-60 cursor-not-allowed bg-gray-100 border-gray-300";
-                    const hoverableClasses = "hover:bg-blue-50 border-gray-300";
-                    const selectedClasses = "ring-2 ring-blue-400";
-                    const blockedClasses = "bg-yellow-100 border-yellow-300";
+                    let classes = "px-4 py-2 rounded-lg border transition-all font-semibold";
 
-                    const classes = [
-                        baseClasses,
-                        isCurrent
-                            ? currentClasses
-                            : isPast
-                                ? pastClasses
-                                : hoverableClasses,
-                        isSelected ? selectedClasses : "",
-                        isBlocked ? blockedClasses : "",
-                    ].join(" ");
+                    if (isCurrent) {
+                        classes += " bg-green-700 text-white border-green-700";
+                    } else if (isNext) {
+                        classes += " bg-green-200 hover:bg-green-300 cursor-pointer border-green-300";
+                    } else if (isPast) {
+                        classes += " bg-green-100 opacity-70 cursor-not-allowed border-green-200";
+                    } else if (isFuture) {
+                        classes += " bg-green-50 text-gray-500 cursor-not-allowed border-green-100";
+                    }
 
                     return (
                         <li
                             key={status.code}
                             className={classes}
-                            onClick={() => !isPast && handleStatusClick(status.code)}
+                            onClick={() => isNext && handleStatusClick(status.code)}
                         >
                             <div className="flex items-center justify-between">
                                 <span>{status.label}</span>
-                                {isBlocked && (
-                                    <span className="text-orange-600 text-sm italic ml-2">
-                                        ⛔ Another order in this status
-                                    </span>
-                                )}
                             </div>
                         </li>
                     );
