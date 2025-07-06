@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/button";
 import { PrivacySection, PrivacyList, PrivacyText } from "./PrivacySubComponents";
 
+
 const PrivacyPolicy = () => {
   const { t, i18n } = useTranslation();
   const direction = i18n.language === "he" ? "rtl" : "ltr";
