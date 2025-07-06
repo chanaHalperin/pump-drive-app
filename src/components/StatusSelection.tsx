@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback} from "react";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "../redux/store/srore";
 import { updateTransport } from "../redux/slices/TransportList";
@@ -32,20 +32,23 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
     }
   }, [transportId, transports, t]);
 
-  const showToast = (msg: string) => {
+    const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
-  };
+  }, []);
 
-  const getConflictTransportId = (status: number): string | null => {
-    if (status >= 2 && status <= 5) {
-      const conflict = transports.find(
-        t => t.driverId === userId && t.id !== transportId && t.status >= 2 && t.status <= 5
-      );
-      return conflict ? conflict.id : null;
-    }
-    return null;
-  };
+   const getConflictTransportId = useCallback(
+    (status: number): string | null => {
+      if (status >= 2 && status <= 5) {
+        const conflict = transports.find(
+          t => t.driverId === userId && t.id !== transportId && t.status >= 2 && t.status <= 5
+        );
+        return conflict ? conflict.id : null;
+      }
+      return null;
+    },
+    [transports, userId, transportId]
+  );
 
   const handleStatusClick = (status: number) => {
     if (currentStatus === null) return;
@@ -104,10 +107,9 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
   if (!transports.length) return <div className="p-4">{t("messages.loadingData")}</div>;
   if (currentStatus === null) return <div className="p-4">{t("messages.loading")}</div>;
 
-  const directionClass = i18n.language === 'he' ? 'rtl' : 'ltr';
 
   return (
-    <div className={`w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8 ${directionClass}`}>
+    <div className={`w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8  ${i18n.language === 'he' ? 'flex-row-reverse' : 'flex-row'}`}>
       <div className="max-w-screen-sm mx-auto">
         <h3 className="text-center text-2xl font-semibold text-gray-800 mb-6 flex items-center justify-center gap-2">
           <span className="tracking-wide">{t("StatusSelection.title.manageStatus")}</span>
