@@ -16,7 +16,8 @@ const StatusSelection  = lazy(() => import('../components/StatusSelection'))
 export default function AppRouter() {
   return (
     <Routes>
-        <Route path="/" element={<StatusSelection onClose={() => {}} />} />
+        <Route path="/" element={<NavigationTester />} />
+        <Route path="/status-selection" element={<StatusSelection onClose={() => {}} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/transports-list" element={<TransportsList />} />
         <Route path="/archive-transports" element={<ArchiveTransports />} />
