@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/button";
+import { PrivacySection, PrivacyList, PrivacyText } from "./PrivacySubComponents";
 
 const PrivacyPolicy = () => {
   const { t, i18n } = useTranslation();
@@ -32,53 +33,43 @@ const PrivacyPolicy = () => {
           {t("PrivacyPolicy.intro")}
         </p>
 
-        <h2 className="text-[#3b5998] mt-[2vw]">
-          {t("PrivacyPolicy.section1")}
-        </h2>
-        <ul className="leading-[2] mb-[2vw] ps-[2vw]">
-          <li>{t("PrivacyPolicy.list1_1")}</li>
-          <li>{t("PrivacyPolicy.list1_2")}</li>
-          <li>{t("PrivacyPolicy.list1_3")}</li>
-          <li>{t("PrivacyPolicy.list1_4")}</li>
-        </ul>
+        <PrivacySection title={t("PrivacyPolicy.section1") as string}>
+          <PrivacyList
+            items={[
+              t("PrivacyPolicy.list1_1"),
+              t("PrivacyPolicy.list1_2"),
+              t("PrivacyPolicy.list1_3"),
+              t("PrivacyPolicy.list1_4"),
+            ]}
+          />
+        </PrivacySection>
 
-        <h2 className="text-[#3b5998] mt-[2vw]">
-          {t("PrivacyPolicy.section2")}
-        </h2>
-        <ul className="leading-[2] mb-[2vw] ps-[2vw]">
-          <li>{t("PrivacyPolicy.list2_1")}</li>
-          <li>{t("PrivacyPolicy.list2_2")}</li>
-          <li>{t("PrivacyPolicy.list2_3")}</li>
-          <li>{t("PrivacyPolicy.list2_4")}</li>
-        </ul>
+        <PrivacySection title={t("PrivacyPolicy.section2") as string}>
+          <PrivacyList
+            items={[
+              t("PrivacyPolicy.list2_1"),
+              t("PrivacyPolicy.list2_2"),
+              t("PrivacyPolicy.list2_3"),
+              t("PrivacyPolicy.list2_4"),
+            ]}
+          />
+        </PrivacySection>
 
-        <h2 className="text-[#3b5998] mt-[2vw]">
-          {t("PrivacyPolicy.section3")}
-        </h2>
-        <p className="leading-[1.8] mb-[2vw] text-[#444]">
-          {t("PrivacyPolicy.text3")}
-        </p>
+        <PrivacySection title={t("PrivacyPolicy.section3") as string}>
+          <PrivacyText>{t("PrivacyPolicy.text3")}</PrivacyText>
+        </PrivacySection>
 
-        <h2 className="text-[#3b5998] mt-[2vw]">
-          {t("PrivacyPolicy.section4")}
-        </h2>
-        <p className="leading-[1.8] mb-[2vw] text-[#444]">
-          {t("PrivacyPolicy.text4")}
-        </p>
+        <PrivacySection title={t("PrivacyPolicy.section4") as string}>
+          <PrivacyText>{t("PrivacyPolicy.text4")}</PrivacyText>
+        </PrivacySection>
 
-        <h2 className="text-[#3b5998] mt-[2vw]">
-          {t("PrivacyPolicy.section5")}
-        </h2>
-        <p className="leading-[1.8] mb-[2vw] text-[#444]">
-          {t("PrivacyPolicy.text5")}
-        </p>
+        <PrivacySection title={t("PrivacyPolicy.section5") as string}>
+          <PrivacyText>{t("PrivacyPolicy.text5")}</PrivacyText>
+        </PrivacySection>
 
-        <h2 className="text-[#3b5998] mt-[2vw]">
-          {t("PrivacyPolicy.section6")}
-        </h2>
-        <p className="leading-[1.8] mb-[2vw] text-[#444]">
-          {t("PrivacyPolicy.text6")}
-        </p>
+        <PrivacySection title={t("PrivacyPolicy.section6") as string}>
+          <PrivacyText>{t("PrivacyPolicy.text6")}</PrivacyText>
+        </PrivacySection>
       </div>
     </div>
   );
