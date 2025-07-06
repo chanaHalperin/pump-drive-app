@@ -7,87 +7,56 @@
   },
   "users": [
     {
-      "id": "1",
-      "username": "user2",
-      "password": "user234"
+      "name": "moshe",
+      "id": "105",
+      "transportId": "8"
     },
     {
-      "id": "2",
-      "username": "user1",
-      "password": "user123"
+      "name": "natan",
+      "id": "101",
+      "transportId": "7"
     }
   ],
   "transportsList": [
     {
       "id": "1",
-      "status": "active",
-      "driverId": 2,
-      "origin": "Warehouse A",
-      "destination": "Store B",
-      "date": "2024-06-25",
-      "cargo": "A",
-      "documents": [
-        1,
-        2
-      ],
-      "mapTracking": [
-        {
-          "lat": 32.0853,
-          "lng": 34.7818,
-          "timestamp": "2024-06-25T08:00:00Z"
-        },
-        {
-          "lat": 32.0855,
-          "lng": 34.782,
-          "timestamp": "2024-06-25T08:10:00Z"
-        }
-      ]
+      "driverId": "100",
+      "status": 1
     },
     {
       "id": "2",
-      "status": "archived",
-      "driverId": 2,
-      "origin": "Warehouse C",
-      "destination": "Store D",
-      "date": "2024-05-10",
-      "cargo": "C",
-      "documents": [
-        3
-      ],
-      "mapTracking": [
-        {
-          "lat": 31.7683,
-          "lng": 35.2137,
-          "timestamp": "2024-05-10T09:00:00Z"
-        },
-        {
-          "lat": 31.769,
-          "lng": 35.214,
-          "timestamp": "2024-05-10T09:20:00Z"
-        }
-      ]
+      "driverId": "101",
+      "status": 3
     },
     {
       "id": "3",
-      "status": "active",
-      "driverId": 50,
-      "origin": "A",
-      "destination": "B",
-      "date": "2025-06-05",
-      "cargo": "RR",
-      "documents": [],
-      "mapTracking": []
+      "driverId": "100",
+      "status": 3
     },
     {
-      "id": "8baa",
-      "status": "active",
-      "driverId": 3,
-      "origin": "center",
-      "destination": "south",
-      "date": "2025-07-08",
-      "cargo": "C",
-      "documents": [],
-      "mapTracking": []
+      "id": "4",
+      "driverId": "102",
+      "status": 1
+    },
+    {
+      "id": "5",
+      "driverId": "103",
+      "status": 4
+    },
+    {
+      "id": "6",
+      "driverId": "104",
+      "status": 5
+    },
+    {
+      "id": "7",
+      "driverId": "101",
+      "status": 6
+    },
+    {
+      "id": "8",
+      "driverId": "105",
+      "status": 3
     }
   ],
   "archiveTransports": [

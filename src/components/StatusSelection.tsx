@@ -1,178 +1,182 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link } from "react-router-dom";
 import type { RootState } from "../redux/store/srore";
 import { updateTransport } from "../redux/slices/TransportList";
+import { useTranslation } from "react-i18next";
 
 interface StatusSelectionProps {
-    onClose: () => void;
+  onClose: () => void;
 }
 
 const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
-    const dispatch = useDispatch();
-    const userId = useSelector((state: RootState) => state.user.user?.id);
-    const transportId = useSelector((state: RootState) => state.user.user?.transportId);
-    const STATUSES = useSelector((state: RootState) => state.status.statuses);
-    const transports = useSelector((state: RootState) => state.transports.transportList);
+  const { t } = useTranslation("StatusSelection");
+  const dispatch = useDispatch();
 
-    const [currentStatus, setCurrentStatus] = useState<number | null>(null);
-    const [selectedStatus, setSelectedStatus] = useState<number | null>(null);
-    const [error, setError] = useState<string | null>(null);
-    const [conflictId, setConflictId] = useState<string | null>(null);
+  const userId = useSelector((state: RootState) => state.user.user?.id);
+  const transportId = useSelector((state: RootState) => state.user.user?.transportId);
+  const statuses = useSelector((state: RootState) => state.status.statuses);
+  const transports = useSelector((state: RootState) => state.transports.transportList);
 
-    console.log(transportId + "transportId")
-    useEffect(() => {
-        if (!transportId || !transports.length) return;
-        const transport = transports.find(t => t.id === transportId);
-        if (transport) {
-            setCurrentStatus(transport.status);
-            console.log("after update currentStatus")
-            setSelectedStatus(transport.status);
-        } else {
-            setError("Transport not found.");
-        }
-    }, [transportId, transports]);
+  const [currentStatus, setCurrentStatus] = useState<number | null>(null);
+  const [selectedStatus, setSelectedStatus] = useState<number | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-    const getConflictTransportId = (status: number): string | null => {
-        if (status >= 2 && status <= 5) {
-            const conflict = transports.find(
-                (t) => t.driverId === userId && t.status >= 2 && t.status <= 5
+  useEffect(() => {
+    if (!transportId || !transports.length) return;
+    const transport = transports.find(t => t.id === transportId);
+    if (transport) {
+      setCurrentStatus(transport.status);
+      setSelectedStatus(transport.status);
+    } else {
+      showToast(t("errors.transportNotFound"));
+    }
+  }, [transportId, transports, t]);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  const getConflictTransportId = (status: number): string | null => {
+    if (status >= 2 && status <= 5) {
+      const conflict = transports.find(
+        t => t.driverId === userId && t.id !== transportId && t.status >= 2 && t.status <= 5
+      );
+      return conflict ? conflict.id : null;
+    }
+    return null;
+  };
+
+  const handleStatusClick = (status: number) => {
+    if (currentStatus === null) return;
+    if (status < currentStatus || status !== currentStatus + 1) return;
+
+    const conflict = getConflictTransportId(status);
+    if (conflict) {
+      showToast(t("errors.conflict"));
+      return;
+    }
+
+    setSelectedStatus(status);
+  };
+
+  const handleUpdate = async () => {
+    if (selectedStatus === null || transportId === undefined) {
+      showToast(t("errors.invalidSelection"));
+      return;
+    }
+
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/TransportsList/${transportId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: selectedStatus }),
+      });
+
+      if (!res.ok) {
+        const errorText = await res.text();
+        showToast(t("errors.server", { status: res.status, error: errorText }));
+        return;
+      }
+
+      const updated = transports.find(t => t.id === transportId);
+      if (!updated) {
+        showToast(t("errors.localTransportNotFound"));
+        return;
+      }
+
+      dispatch(updateTransport({
+        ...updated,
+        status: selectedStatus,
+        id: String(updated.id),
+        driverId: updated.driverId ? String(updated.driverId) : "",
+      }));
+
+      showToast(t("messages.statusUpdated"));
+      setTimeout(onClose, 2000);
+
+    } catch (err: unknown) {
+      console.error("Update failed:", err);
+      showToast(err instanceof Error ? err.message : t("errors.unknown"));
+    }
+  };
+
+  if (!transports.length) return <div className="p-4">{t("messages.loadingData")}</div>;
+  if (currentStatus === null) return <div className="p-4">{t("messages.loading")}</div>;
+
+  return (
+    <div className="w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8">
+      <div className="max-w-screen-sm mx-auto">
+        <h3 className="text-center text-2xl font-semibold text-gray-800 mb-6 flex items-center justify-center gap-2">
+          <span className="tracking-wide">{t("title.manageStatus")}</span>
+        </h3>
+
+        <ul className="space-y-2">
+          {statuses.map(status => {
+            const isCurrent = status.code === currentStatus;
+            const isNext = status.code === currentStatus + 1;
+            const isPast = status.code < currentStatus;
+            const isFuture = status.code > currentStatus + 1;
+
+            const conflict = isNext ? getConflictTransportId(status.code) : null;
+            const isBlocked = isNext && !!conflict;
+
+            let classes = "px-4 py-2 rounded-lg border transition-all font-semibold flex justify-between items-center";
+
+            if (isCurrent) {
+              classes += " bg-green-700 text-white border-green-700";
+            } else if (isNext && !isBlocked) {
+              classes += " bg-green-200 hover:bg-green-300 cursor-pointer border-green-300";
+            } else if (isBlocked) {
+              classes += " bg-yellow-100 border-yellow-300 text-yellow-800 cursor-not-allowed";
+            } else if (isPast) {
+              classes += " bg-green-100 opacity-60 cursor-not-allowed border-green-200";
+            } else if (isFuture) {
+              classes += " bg-green-50 text-gray-500 cursor-not-allowed border-green-100";
+            }
+
+            return (
+              <li
+                key={status.code}
+                className={classes}
+                onClick={() => isNext && !isBlocked && handleStatusClick(status.code)}
+              >
+                <span>{t(`statuses.${String(status.code)}`)}</span>
+                {isBlocked && (
+                  <span className="text-sm italic">⛔ {t("errors.conflict")}</span>
+                )}
+              </li>
             );
-            return conflict ? conflict.id : null;
-        }
-        return null;
-    };
+          })}
+        </ul>
 
-    const handleStatusClick = (status: number) => {
-        setError(null);
-        setConflictId(null);
-        if (currentStatus === null) return;
-
-        if (status < currentStatus) {
-            setError("You cannot go back to a previous status.");
-            return;
-        }
-        if (status !== currentStatus + 1) {
-            setError("You cannot jump to more than one status step.");
-            return;
-        }
-
-        const conflict = getConflictTransportId(status);
-        if (conflict) {
-            setError(`Another order is already in "${STATUSES.find(s => s.code === status)?.label}" status.`);
-            setConflictId(conflict);
-            return;
-        }
-
-        setSelectedStatus(status); // ✅ valid status ready for update
-    };
-
-    const handleUpdate = async () => {
-        if (selectedStatus === null || transportId === undefined) return;
-
-        try {
-            const res = await fetch(
-                `${import.meta.env.VITE_API_URL}/TransportsList/${transportId}`,
-                {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ status: selectedStatus }),
-                }
-            );
-            if (!res.ok) throw new Error("Failed to update status");
-
-            // ✅ Find the transport locally
-            const updated = transports.find(t => t.id === transportId);
-            if (!updated) throw new Error("Local transport not found");
-
-            // ✅ Update its status
-            const updatedTransport = {
-                ...updated,
-                status: selectedStatus,
-                id: String(updated.id),
-                driverId: updated.driverId ? String(updated.driverId) : ""
-            };
-
-            // ✅ Dispatch the full object
-            dispatch(updateTransport(updatedTransport));
-
-            onClose();
-        } catch (err: unknown) {
-            setError(err instanceof Error ? err.message : "Unknown error");
-        }
-    };
-
-    console.log(transports)
-    console.log(currentStatus)
-
-    if (!transports.length) return <div className="p-4">Loading transports...</div>;
-    if (currentStatus === null) return <div className="p-4">Loading...</div>;
-
-    return (
-        <div className="p-4">
-            <h3 className="text-lg font-bold mb-4">Select Status</h3>
-
-            {error && (
-                <div className="mb-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded">
-                    {error}
-                    {conflictId && (
-                        <Link to={`/transport/${conflictId}`} className="text-blue-600 underline ml-2">
-                            Go to order →
-                        </Link>
-                    )}
-                </div>
-            )}
-
-            <ul className="space-y-2">
-                {STATUSES.map((status) => {
-                    const isCurrent = status.code === currentStatus;
-                    const isNext = status.code === currentStatus + 1;
-                    const isPast = status.code < currentStatus;
-                    const isFuture = status.code > currentStatus + 1;
-
-                    let classes = "px-4 py-2 rounded-lg border transition-all font-semibold";
-
-                    if (isCurrent) {
-                        classes += " bg-green-700 text-white border-green-700";
-                    } else if (isNext) {
-                        classes += " bg-green-200 hover:bg-green-300 cursor-pointer border-green-300";
-                    } else if (isPast) {
-                        classes += " bg-green-100 opacity-70 cursor-not-allowed border-green-200";
-                    } else if (isFuture) {
-                        classes += " bg-green-50 text-gray-500 cursor-not-allowed border-green-100";
-                    }
-
-                    return (
-                        <li
-                            key={status.code}
-                            className={classes}
-                            onClick={() => isNext && handleStatusClick(status.code)}
-                        >
-                            <div className="flex items-center justify-between">
-                                <span>{status.label}</span>
-                            </div>
-                        </li>
-                    );
-                })}
-            </ul>
-
-            <div className="mt-6 flex gap-4 justify-end">
-                <button
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg disabled:opacity-50"
-                    onClick={handleUpdate}
-                    disabled={selectedStatus === currentStatus || selectedStatus === null}
-                >
-                    💾 Update Status
-                </button>
-                <button
-                    className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-6 py-2 rounded-lg"
-                    onClick={onClose}
-                >
-                    ❌ Cancel
-                </button>
-            </div>
+        <div className="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
+          <button
+            className="bg-green-400 hover:bg-green-500 text-white font-semibold px-6 py-2 rounded-lg disabled:opacity-50 flex items-center gap-2 w-full sm:w-auto text-center"
+            onClick={handleUpdate}
+            disabled={selectedStatus === currentStatus || selectedStatus === null}
+          >
+            💾 {t("buttons.updateStatus")}
+          </button>
+          <button
+            className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-6 py-2 rounded-lg flex items-center gap-2 w-full sm:w-auto text-center"
+            onClick={onClose}
+          >
+            ❌ {t("buttons.back")}
+          </button>
         </div>
-    );
+
+        {toastMessage && (
+          <div className="fixed bottom-4 right-4 max-w-xs bg-gradient-to-r from-green-500 to-emerald-600 text-white px-5 py-3 rounded-xl shadow-lg z-50 animate-fade-in-out flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M18 10c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8zm-7-4a1 1 0 10-2 0v5a1 1 0 002 0V6zm0 7a1 1 0 10-2 0 1 1 0 002 0z" clipRule="evenodd" />
+            </svg>
+            <span className="text-sm font-medium">{toastMessage}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default StatusSelection;

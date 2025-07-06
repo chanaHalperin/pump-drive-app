@@ -1,11 +1,42 @@
 {
-    "CompanyLogin": {},
-    "Login": {},
-    "TransportsList": {},
-    "ArchiveTransports": {},
-    "Transport": {},
-    "UpdateTransport": {},
-    "MapTracking": {},
-    "DocDisplayer": {},
-    "PrivacyPolicy": {}
+  "CompanyLogin": {},
+  "Login": {},
+  "TransportsList": {},
+  "ArchiveTransports": {},
+  "Transport": {},
+  "UpdateTransport": {},
+  "MapTracking": {},
+  "DocDisplayer": {},
+  "PrivacyPolicy": {},
+  "StatusSelection": {
+    "title": {
+      "manageStatus": "Manage Status"
+    },
+     "statuses": {
+      "0": "Order",
+      "1": "Awaiting execution",
+      "2": "Set off",
+      "3": "Arrived at the location",
+      "4": "Settled down",
+      "5": "Started pumping",
+      "6": "Finished"
+    },
+    "buttons": {
+      "updateStatus": "Update Status",
+      "back": "Back"
+    },
+    "messages": {
+      "loadingData": "Loading data...",
+      "loading": "Loading...",
+      "statusUpdated": "✅ Status updated successfully!"
+    },
+    "errors": {
+      "transportNotFound": "Transport not found.",
+      "localTransportNotFound": "Local transport not found.",
+      "invalidSelection": "Please select a valid status.",
+      "conflict": "⚠️ Another transport is already in this status.",
+      "unknown": "An unknown error occurred.",
+      "server": "Server error: {{status}} - {{error}}"
+    }
+  }
 }

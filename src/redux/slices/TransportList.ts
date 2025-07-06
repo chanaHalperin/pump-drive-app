@@ -9,7 +9,7 @@ const mockTransportList: Transport[] = [
   { id: "4", driverId: "102", status: 1 },
   { id: "5", driverId: "103", status: 4 },
   { id: "6", driverId: "104", status: 5 },
-  { id: "7", driverId: "101", status: 2 },
+  { id: "7", driverId: "101", status: 6 },
   { id: "8", driverId: "105", status: 1 },
 ];
 

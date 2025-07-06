@@ -11,7 +11,7 @@ interface UserState {
 }
 
 const initialState: UserState = {
-    user: { name: "moshe", id: "100" , transportId: "1" }
+    user: { name: "moshe", id: "105" , transportId: "8" }
 };
 
 const connectUserSlice = createSlice({
