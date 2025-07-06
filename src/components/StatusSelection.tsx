@@ -9,7 +9,7 @@ interface StatusSelectionProps {
 }
 
 const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
-  const { t } = useTranslation("StatusSelection");
+  const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
 
   const userId = useSelector((state: RootState) => state.user.user?.id);
@@ -104,11 +104,13 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
   if (!transports.length) return <div className="p-4">{t("messages.loadingData")}</div>;
   if (currentStatus === null) return <div className="p-4">{t("messages.loading")}</div>;
 
+  const directionClass = i18n.language === 'he' ? 'rtl' : 'ltr';
+
   return (
-    <div className="w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8">
+    <div className={`w-full min-h-screen bg-white py-6 px-4 sm:px-6 md:px-8 ${directionClass}`}>
       <div className="max-w-screen-sm mx-auto">
         <h3 className="text-center text-2xl font-semibold text-gray-800 mb-6 flex items-center justify-center gap-2">
-          <span className="tracking-wide">{t("title.manageStatus")}</span>
+          <span className="tracking-wide">{t("StatusSelection.title.manageStatus")}</span>
         </h3>
 
         <ul className="space-y-2">
@@ -141,9 +143,9 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
                 className={classes}
                 onClick={() => isNext && !isBlocked && handleStatusClick(status.code)}
               >
-                <span>{t(`statuses.${String(status.code)}`)}</span>
+                {t(`StatusSelection.statuses.${status.code}`)}
                 {isBlocked && (
-                  <span className="text-sm italic">⛔ {t("errors.conflict")}</span>
+                  <span className="text-sm italic">⛔ {t("StatusSelection.errors.conflict")}</span>
                 )}
               </li>
             );
@@ -156,13 +158,13 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
             onClick={handleUpdate}
             disabled={selectedStatus === currentStatus || selectedStatus === null}
           >
-            💾 {t("buttons.updateStatus")}
+            💾 {t("StatusSelection.buttons.updateStatus")}
           </button>
           <button
             className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-6 py-2 rounded-lg flex items-center gap-2 w-full sm:w-auto text-center"
             onClick={onClose}
           >
-            ❌ {t("buttons.back")}
+            ❌ {t("StatusSelection.buttons.back")}
           </button>
         </div>
 

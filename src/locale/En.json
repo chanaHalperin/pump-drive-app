@@ -38,5 +38,10 @@
       "unknown": "An unknown error occurred.",
       "server": "Server error: {{status}} - {{error}}"
     }
-  }
+  },
+  "OptionBar": {
+      "Today": "Today",
+      "Open":"Open",
+      "Archived":"Archived"
+    }
 }
