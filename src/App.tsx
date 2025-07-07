@@ -1,6 +1,10 @@
 import React from 'react';
 import TransportDatePicker from './TransportDatePicker';
 import SelectedDates from './SelectedDates';
+import { BrowserRouter } from 'react-router-dom'
+import { Suspense } from 'react'
+import AppRouter from './router/AppRouter'
+import './i18n'
 
 const App: React.FC = () => {
   return (

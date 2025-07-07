@@ -1,11 +1,18 @@
 {
-    "CompanyLogin": {},
-    "Login": {},
-    "TransportsList": {},
-    "ArchiveTransports": {},
-    "Transport": {},
-    "UpdateTransport": {},
-    "MapTracking": {},
-    "DocDisplayer": {},
-    "PrivacyPolicy": {}
+    "CompanyLogin":{
+    },
+    "Login":{},
+    "TransportsList":{},
+    "ArchiveTransports":{},
+    "Transport":{},
+    "UpdateTransport":{},
+    "MapTracking":{},
+    "DocDisplayer":{},
+    "PrivacyPolicy":{},
+    "OptionBar": {
+        "Today": "היום",
+        "Open":"פתוחים",
+        "Archived":"ארכיון"
+    }
 }
+   

@@ -7,5 +7,10 @@
     "UpdateTransport": {},
     "MapTracking": {},
     "DocDisplayer": {},
-    "PrivacyPolicy": {}
+    "PrivacyPolicy": {},
+    "OptionBar": {
+        "Today": "Today",
+        "Open":"Open",
+        "Archived":"Archived"
+    }
 }
