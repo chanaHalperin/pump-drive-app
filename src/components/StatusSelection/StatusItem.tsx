@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface StatusItemProps {
   code: number;
@@ -7,6 +8,7 @@ interface StatusItemProps {
 }
 
 const StatusItem: React.FC<StatusItemProps> = ({ code, currentStatus, onClick }) => {
+  const { t } = useTranslation();
   const cs = currentStatus;
   let classes = "px-4 py-2 rounded-lg border transition-all font-semibold flex justify-between items-center";
 
@@ -17,7 +19,7 @@ const StatusItem: React.FC<StatusItemProps> = ({ code, currentStatus, onClick })
 
   return (
     <li className={classes} onClick={onClick}>
-      {code}
+      {t(`StatusSelection.statuses.${code}`)}
     </li>
   );
 };

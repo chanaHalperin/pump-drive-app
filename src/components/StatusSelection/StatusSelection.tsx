@@ -26,12 +26,8 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
   useEffect(() => {
     if (!transportId || !transports.length) return;
     const transport = transports.find(t => t.id === transportId);
-    if (transport) {
-      setCurrentStatus(transport.statusId);
-      setSelectedStatus(transport.statusId);
-    } else {
-      showToast(t("StatusSelection.errors.transportNotFound"));
-    }
+    setCurrentStatus(transport!.statusId);
+    setSelectedStatus(transport!.statusId);
   }, [transportId, transports, t]);
 
   const showToast = useCallback((msg: string) => {
@@ -109,14 +105,10 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
         <StatusList
           statuses={statuses}
           currentStatus={currentStatus}
-          onStatusClick={(code) => {
-            const conflict = getConflictTransportId(code);
-            if (conflict) showToast(t("StatusSelection.errors.conflict"));
-            else handleStatusClick(code);
-          }}
+          onStatusClick={handleStatusClick}
         />
 
-        <div className="mt-6 flex justify-end gap-4">
+        <div className="mt-6 flex justify-center gap-4">
           <button onClick={handleUpdate} disabled={selectedStatus === currentStatus || selectedStatus === null} className="bg-green-500 hover:bg-green-600 text-white font-semibold px-5 py-2 rounded-lg disabled:opacity-50">
             💾 {t("StatusSelection.buttons.updateStatus")}
           </button>

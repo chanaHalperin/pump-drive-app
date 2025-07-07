@@ -34,7 +34,7 @@
       "transportNotFound": "השיבוץ לא נמצא.",
       "localTransportNotFound": "השיבוץ המקומי לא נמצא.",
       "invalidSelection": "אנא בחר סטטוס תקף.",
-      "conflict": "⚠️ קיים שיבוץ אחר בסטטוס זה.",
+      "conflict": "נמצאה הובלה קיימת בנסיעה",
       "unknown": "אירעה שגיאה לא צפויה.",
       "server": "שגיאת שרת: {{status}} - {{error}}"
     }
