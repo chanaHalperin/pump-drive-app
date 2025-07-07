@@ -1,13 +1,28 @@
 import { BrowserRouter } from 'react-router-dom'
 import { Suspense } from 'react'
 import AppRouter from './router/AppRouter'
-import Loading from './components/Loading'
+import DeliveryCard from './components/DeliveryCard'; 
+
 export default function App() {
+  const delivery = {
+    location: "Tel Aviv",
+    date: new Date(),
+    status: "active",
+    color: "bg-green-100"
+  };
+
   return (
-    <BrowserRouter>
-       <Suspense fallback={<div>loading...</div>}>
-        <AppRouter />
-      </Suspense>
-    </BrowserRouter>
-  )
+    <div className="App">
+      <h1>Delivery Information</h1>
+      <DeliveryCard delivery={delivery} /> 
+    </div>
+  );
+
+  // return (
+  //   <BrowserRouter>
+  //      <Suspense fallback={<div>loading...</div>}>
+  //       <AppRouter />
+  //     </Suspense>
+  //   </BrowserRouter>
+  // )
 }
