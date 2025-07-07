@@ -12,19 +12,19 @@ const SelectedDates: React.FC = () => {
     if (!selectedDates || !selectedDates.start) {
         return <p>לא נבחרו תאריכים</p>;
       }
-    
       return (
-        <div className="date-picker-wrapper">
-          <h3>תאריכים שנבחרו:</h3>
+        <div className="bg-white p-6 rounded-xl shadow-md space-y-2">
+          <h3 className="text-lg font-semibold text-gray-800">תאריכים שנבחרו:</h3>
           {selectedDates.end ? (
-            <p>
+            <p className="text-gray-600">
               {formatDate(selectedDates.start)} - {formatDate(selectedDates.end)}
             </p>
           ) : (
-            <p>{formatDate(selectedDates.start)}</p>
+            <p className="text-gray-600">{formatDate(selectedDates.start)}</p>
           )}
         </div>
       );
+      
 };
 
 export default SelectedDates;

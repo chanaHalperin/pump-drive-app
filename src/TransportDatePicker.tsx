@@ -20,12 +20,12 @@ const TransportDatePicker: React.FC = () => {
     setRangeDates(dates);
     dispatch(setSelectedDates({ start, end }));
   };
-
   return (
-    <div className="date-picker-wrapper">
-      <label>
+    <div className="bg-white p-6 rounded-xl shadow-md space-y-4">
+      <label className="flex items-center space-x-2 text-right font-medium text-gray-700">
         <input
           type="checkbox"
+          className="form-checkbox text-blue-600"
           checked={isRange}
           onChange={() => {
             setIsRange(!isRange);
@@ -34,9 +34,9 @@ const TransportDatePicker: React.FC = () => {
             dispatch(setSelectedDates({ start: null, end: null }));
           }}
         />
-        בחירת טווח תאריכים
+        <span>בחירת טווח תאריכים</span>
       </label>
-
+  
       {isRange ? (
         <DatePicker
           selectsRange
@@ -46,6 +46,7 @@ const TransportDatePicker: React.FC = () => {
           isClearable
           placeholderText="בחר טווח תאריכים"
           dateFormat="dd/MM/yyyy"
+          className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
       ) : (
         <DatePicker
@@ -54,10 +55,11 @@ const TransportDatePicker: React.FC = () => {
           isClearable
           placeholderText="בחר תאריך בודד"
           dateFormat="dd/MM/yyyy"
+          className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
       )}
     </div>
   );
-};
+}
 
 export default TransportDatePicker;

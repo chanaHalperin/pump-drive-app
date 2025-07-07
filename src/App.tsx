@@ -4,13 +4,18 @@ import SelectedDates from './SelectedDates';
 
 const App: React.FC = () => {
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
-      <h1>סינון משימות לפי תאריך</h1>
-      <TransportDatePicker />
-      <hr />
-      <SelectedDates />
+    <div className="min-h-screen bg-gray-100 py-10 px-4">
+      <div className="max-w-2xl mx-auto space-y-6">
+        <h1 className="text-2xl font-bold text-center text-blue-700">
+          סינון משימות לפי תאריך
+        </h1>
+  
+        <TransportDatePicker />
+        <SelectedDates />
+      </div>
     </div>
   );
+  
 };
 
 export default App;
