@@ -1,4 +1,4 @@
 export interface StatusOption {
-  code: number;
-  label: string;
+  id: number;
+  description: string;
 }

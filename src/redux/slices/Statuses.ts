@@ -7,13 +7,13 @@ interface StatusState {
 
 const initialState: StatusState = {
     statuses: [
-        { code: 0, label: "Order" },
-        { code: 1, label: "Awaiting execution" },
-        { code: 2, label: "Set off" },
-        { code: 3, label: "Arrived at the location" },
-        { code: 4, label: "Settled down" },
-        { code: 5, label: "Started pumping" },
-        { code: 6, label: "Finished" },
+        { id: 0, description: "Order" },
+        { id: 1, description: "Awaiting execution" },
+        { id: 2, description: "Set off" },
+        { id: 3, description: "Arrived at the location" },
+        { id: 4, description: "Settled down" },
+        { id: 5, description: "Started pumping" },
+        { id: 6, description: "Finished" },
     ],
 };
 

@@ -13,7 +13,7 @@ export default function NavigationTester() {
         <li><Link to="/map-tracking">/map-tracking</Link></li>
         <li><Link to="/doc-displayer">/doc-displayer</Link></li>
         <li><Link to="/privacy-policy">/privacy-policy</Link></li>
-        <li><Link to="/status-selection">/status-selection</Link></li>
+        <li><Link to="/status-selection">/status-selection popup</Link></li>
       </ul>
     </div>
   )
