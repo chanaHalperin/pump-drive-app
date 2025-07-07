@@ -1,6 +1,4 @@
 import React from 'react';
-import TransportDatePicker from './TransportDatePicker';
-import SelectedDates from './SelectedDates';
 import './i18n'
 
 const App: React.FC = () => {
@@ -10,9 +8,6 @@ const App: React.FC = () => {
         <h1 className="text-2xl font-bold text-center text-blue-700">
           סינון משימות לפי תאריך
         </h1>
-  
-        <TransportDatePicker />
-        <SelectedDates />
       </div>
     </div>
   );
