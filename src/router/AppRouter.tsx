@@ -10,12 +10,14 @@ const Transport = lazy(() => import('../components/Transport/Transport'))
 const UpdateTransport = lazy(() => import('../components/Transport/UpdateTransport'))
 const MapTracking = lazy(() => import('../components/MapTracking'))
 const DocDisplayer = lazy(() => import('../components/DocDisplayer'))
-const PrivacyPolicy = lazy(() => import('../components/PrivacyPolicy'))
+const PrivacyPolicy = lazy(() => import('../components/PrivacyPolicy/PrivacyPolicy'))
+const StatusSelection  = lazy(() => import('../components/StatusSelection/StatusSelectionCalls'))
 
 export default function AppRouter() {
   return (
     <Routes>
         <Route path="/" element={<NavigationTester />} />
+        <Route path="/status-selection" element={<StatusSelection />} />
         <Route path="/login" element={<Login />} />
         <Route path="/transports-list" element={<TransportsList />} />
         <Route path="/archive-transports" element={<ArchiveTransports />} />
