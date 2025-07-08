@@ -1,9 +1,6 @@
-import React from "react";
 
-interface PrivacySectionProps {
-  title: string;
-  children: React.ReactNode;
-}
+import React from "react";
+import type { PrivacySectionProps, PrivacyListProps, PrivacyTextProps } from "../../types/interfaces/PrivacyPolicy";
 
 export const PrivacySection: React.FC<PrivacySectionProps> = ({ title, children }) => (
   <section className="mt-[2vw]">
@@ -12,9 +9,6 @@ export const PrivacySection: React.FC<PrivacySectionProps> = ({ title, children 
   </section>
 );
 
-interface PrivacyListProps {
-  items: string[];
-}
 
 export const PrivacyList: React.FC<PrivacyListProps> = ({ items }) => (
   <ul className="leading-[2] mb-[2vw] ps-[2vw]">
@@ -24,9 +18,6 @@ export const PrivacyList: React.FC<PrivacyListProps> = ({ items }) => (
   </ul>
 );
 
-interface PrivacyTextProps {
-  children: React.ReactNode;
-}
 
 export const PrivacyText: React.FC<PrivacyTextProps> = ({ children }) => (
   <p className="leading-[1.8] mb-[2vw] text-[#444]">{children}</p>
