@@ -2,6 +2,9 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/button";
 import { PrivacySection, PrivacyList, PrivacyText } from "./PrivacySubComponents";
+import PrivacyListSection1 from "./PrivacyListSection1";
+import PrivacyListSection2 from "./PrivacyListSection2";
+import PrivacyTextSection from "./PrivacyTextSection";
 
 
 const PrivacyPolicy = () => {
@@ -34,43 +37,12 @@ const PrivacyPolicy = () => {
           {t("PrivacyPolicy.intro")}
         </p>
 
-        <PrivacySection title={t("PrivacyPolicy.section1") as string}>
-          <PrivacyList
-            items={[
-              t("PrivacyPolicy.list1_1"),
-              t("PrivacyPolicy.list1_2"),
-              t("PrivacyPolicy.list1_3"),
-              t("PrivacyPolicy.list1_4"),
-            ]}
-          />
-        </PrivacySection>
-
-        <PrivacySection title={t("PrivacyPolicy.section2") as string}>
-          <PrivacyList
-            items={[
-              t("PrivacyPolicy.list2_1"),
-              t("PrivacyPolicy.list2_2"),
-              t("PrivacyPolicy.list2_3"),
-              t("PrivacyPolicy.list2_4"),
-            ]}
-          />
-        </PrivacySection>
-
-        <PrivacySection title={t("PrivacyPolicy.section3") as string}>
-          <PrivacyText>{t("PrivacyPolicy.text3")}</PrivacyText>
-        </PrivacySection>
-
-        <PrivacySection title={t("PrivacyPolicy.section4") as string}>
-          <PrivacyText>{t("PrivacyPolicy.text4")}</PrivacyText>
-        </PrivacySection>
-
-        <PrivacySection title={t("PrivacyPolicy.section5") as string}>
-          <PrivacyText>{t("PrivacyPolicy.text5")}</PrivacyText>
-        </PrivacySection>
-
-        <PrivacySection title={t("PrivacyPolicy.section6") as string}>
-          <PrivacyText>{t("PrivacyPolicy.text6")}</PrivacyText>
-        </PrivacySection>
+        <PrivacyListSection1 />
+        <PrivacyListSection2 />
+        <PrivacyTextSection section="section3" text="text3" />
+        <PrivacyTextSection section="section4" text="text4" />
+        <PrivacyTextSection section="section5" text="text5" />
+        <PrivacyTextSection section="section6" text="text6" />
       </div>
     </div>
   );
