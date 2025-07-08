@@ -1,13 +1,13 @@
 {
     "CompanyLogin": {},
-    "Login": {},
-    "TransportsList": {},
-    "ArchiveTransports": {},
-    "Transport": {},
-    "UpdateTransport": {},
-    "MapTracking": {},
-    "DocDisplayer": {},
-    "PrivacyPolicy": {
+  "Login": {},
+  "TransportsList": {},
+  "ArchiveTransports": {},
+  "Transport": {},
+  "UpdateTransport": {},
+  "MapTracking": {},
+  "DocDisplayer": {},
+  "PrivacyPolicy": {
         "title": "Privacy Policy",
         "intro": "Your privacy is important to us. This document explains how we collect, use, store, and protect your information in the Concrete Mixer Driver App.",
         "section1": "What information do we collect?",
@@ -29,5 +29,41 @@
         "section6": "Contact Us",
         "text6": "For questions or requests regarding privacy, you can contact us via the contact form in the app.",
         "BackToHome": "Back to Home"
+    },
+  "StatusSelection": {
+    "title": {
+      "manageStatus": "Manage Status"
+    },
+     "statuses": {
+      "0": "Order",
+      "1": "Awaiting execution",
+      "2": "Set off",
+      "3": "Arrived at the location",
+      "4": "Settled down",
+      "5": "Started pumping",
+      "6": "Finished"
+    },
+    "buttons": {
+      "updateStatus": "Update Status",
+      "back": "Back"
+    },
+    "messages": {
+      "loadingData": "Loading data...",
+      "loading": "Loading...",
+      "statusUpdated": "✅ Status updated successfully!"
+    },
+    "errors": {
+      "transportNotFound": "Transport not found.",
+      "localTransportNotFound": "Local transport not found.",
+      "invalidSelection": "Please select a valid status.",
+      "conflict": "⚠️ Another transport is already in this status.",
+      "unknown": "An unknown error occurred.",
+      "server": "Server error: {{status}} - {{error}}"
+    }
+  },
+  "OptionBar": {
+      "Today": "Today",
+      "Open":"Open",
+      "Archived":"Archived"
     }
 }
