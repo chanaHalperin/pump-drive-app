@@ -1,4 +1,4 @@
-const DeliveryCard: React.FC = () => {
+const DeliveryCard: React.FC<{ delivery: any }> = ({ delivery }) => {
     return (
         <li>
             {/* תוכן יתווסף בעתיד */}
