@@ -13,11 +13,12 @@ export default function NavigationTester() {
             <button onClick={() => setIsPopupOpen(true)}>open status-selection popUp</button>
             {isPopupOpen && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-                    <div className="bg-white rounded-lg p-4">
+                    <div className="bg-white rounded-xl p-6 shadow-lg animate-popup-fade-in w-full max-w-md">
                         <StatusSelection onClose={handlePopupClose} />
                     </div>
                 </div>
             )}
+
         </div>
     );
 }
