@@ -1,18 +1,48 @@
 {
-    "CompanyLogin":{
+    "CompanyLogin": {},
+    "Login": {},
+    "TransportsList": {},
+    "ArchiveTransports": {},
+    "Transport": {},
+    "UpdateTransport": {},
+    "MapTracking": {},
+    "DocDisplayer": {},
+    "PrivacyPolicy": {},
+    "StatusSelection": {
+    "title": {
+      "manageStatus": "ניהול סטטוס"
     },
-    "Login":{},
-    "TransportsList":{},
-    "ArchiveTransports":{},
-    "Transport":{},
-    "UpdateTransport":{},
-    "MapTracking":{},
-    "DocDisplayer":{},
-    "PrivacyPolicy":{},
+    "buttons": {
+      "updateStatus": "עדכן סטטוס",
+      "back": "חזור"
+    },
+    "messages": {
+      "loadingData": "טוען נתונים...",
+      "loading": "טוען...",
+      "statusUpdated": "✅ הסטטוס עודכן בהצלחה!"
+    },
+     "statuses": {
+      "0": "הזמנה",
+      "1": "ממתין ליציאה",
+      "2": "יצא לדרך",
+      "3": "הגיע למיקום",
+      "4": "התמקם",
+      "5": "התחיל שאיבה",
+      "6": "סיים"
+    },
+    "errors": {
+      "transportNotFound": "השיבוץ לא נמצא.",
+      "localTransportNotFound": "השיבוץ המקומי לא נמצא.",
+      "invalidSelection": "אנא בחר סטטוס תקף.",
+      "conflict": "נמצאה הובלה קיימת בנסיעה",
+      "unknown": "אירעה שגיאה לא צפויה.",
+      "server": "שגיאת שרת: {{status}} - {{error}}"
+    }
+    },
     "OptionBar": {
-        "Today": "היום",
-        "Open":"פתוחים",
-        "Archived":"ארכיון"
+      "Today": "היום",
+      "Open":"פתוחים",
+      "Archived":"ארכיון"
     }
 }
-   
+
