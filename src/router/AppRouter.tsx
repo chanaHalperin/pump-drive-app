@@ -8,7 +8,7 @@ import TransportsList from '../components/Transport/TransportsList'
 const ArchiveTransports = lazy(() => import('../components/Transport/ArchiveTransports'))
 const Transport = lazy(() => import('../components/Transport/Transport'))
 const UpdateTransport = lazy(() => import('../components/Transport/UpdateTransport'))
-const MapTracking = lazy(() => import('../components/MapTracking'))
+const MapTracking = lazy(() => import('../components/MapTracking/MapTracking'))
 const DocDisplayer = lazy(() => import('../components/DocDisplayer'))
 const PrivacyPolicy = lazy(() => import('../components/PrivacyPolicy/PrivacyPolicy'))
 const StatusSelection  = lazy(() => import('../components/StatusSelection/StatusSelectionCalls'))
