@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/button";
-import { PrivacySection, PrivacyList, PrivacyText } from "./PrivacySubComponents";
 import PrivacyListSection1 from "./PrivacyListSection1";
 import PrivacyListSection2 from "./PrivacyListSection2";
 import PrivacyTextSection from "./PrivacyTextSection";
