@@ -11,10 +11,6 @@ dist
 dist-ssr
 *.local
 .env
-
-.dockerignore
-docker-compose.yml
-Dockerfile
 .vscode/*
 !.vscode/extensions.json
 .idea

@@ -1,14 +1,6 @@
 import { configureStore, createSlice } from '@reduxjs/toolkit';
 import type {PayloadAction} from '@reduxjs/toolkit';
-
-type DateRange = {
-  start: Date | null;
-  end: Date | null;
-};
-
-interface TransportState {
-  selectedDates: DateRange | null;
-}
+import type { TransportState, DateRange } from './types/interfaces/TransportState';
 
 const initialState: TransportState = {
   selectedDates: null,
