@@ -5,9 +5,9 @@ import Loading from './components/Loading'
 import './i18n'
 
 export default function App() {
- return(
+  return (
     <BrowserRouter>
-      <Suspense fallback={<Loading/>}>
+       <Suspense fallback={<Loading/>}>
         <AppRouter />
       </Suspense>
     </BrowserRouter>
