@@ -5,17 +5,22 @@ import '../redux/slices/Statuses';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-
-interface RootState {
-  options: {
-    status: 'today' | 'opens' | 'archive';
-  };
+interface Status {
+    id: number;
+    description: string;
 }
+
+interface Statuses {
+    status: any;
+    statuses: Status[];
+}
+
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   const { location, date, status, color } = delivery;
   const localDate = new Date(date).toLocaleDateString();
   const localTime = new Date(date).toLocaleTimeString();
-  const state = useSelector((state: RootState) => state.options.status);
+  const statuses = useSelector((state: Statuses) => state.status.statuses);
+  const statusDescription = statuses.find((s: Status) => s.id === status)?.description || 'Unknown';
   const navigate = useNavigate();
 
   return (
@@ -29,8 +34,8 @@ const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
         </button>
 
         <div className="flex flex-1 justify-center">
-          <span className={`${color} rounded-2xl p-1 mb-2 font-bold text-lg ${status === 6 ? 'animate-pulse' : ''}`}>
-            {state}
+          <span className={`${color} rounded-2xl p-1 mb-2 font-bold text-md ${status === 6 ? 'animate-pulse' : ''}`}>
+            {statusDescription}
           </span>
         </div>
 
