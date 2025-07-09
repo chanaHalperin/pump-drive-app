@@ -6,12 +6,13 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 interface Status {
+    statuses: Status[];
     id: number;
     description: string;
 }
 
 interface Statuses {
-    status: any;
+    status: Status;
     statuses: Status[];
 }
 
