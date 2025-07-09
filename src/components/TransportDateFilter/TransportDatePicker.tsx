@@ -3,7 +3,6 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch } from 'react-redux';
 import { setSelectedDates } from '../../redux/slices/TransportSelectedDates';
-import SelectedDates from './SelectedDates';
 
 const TransportDatePicker: React.FC = () => {
   const dispatch = useDispatch();
