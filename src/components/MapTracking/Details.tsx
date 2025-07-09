@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import ExternalNavigation from "./ExternalNavigation";
+import type { LatLng } from "../../types/interfaces/LatLng";
 
 interface DetailsProps {
   destinationName: string;
   destinationAddress: string;
   eta: string;
-  origin: { lat: number; lng: number } | null;
-  destination: { lat: number; lng: number } | null;
+  origin: LatLng | null;
+  destination: LatLng | null;
 }
 
 const Details = React.memo(({ destinationName, destinationAddress, eta, origin, destination }: DetailsProps) => {
@@ -30,7 +31,7 @@ const Details = React.memo(({ destinationName, destinationAddress, eta, origin, 
 
           {origin && destination && (
             <div className="mt-4">
-              <ExternalNavigation origin={origin} destination={destination} />
+              {ExternalNavigation(origin, destination)}
             </div>
           )}
         </div>

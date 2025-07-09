@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import useTransportCoordinates from "../../hooks/useTransportCoordinates";
 import Loading from "../Loading";
 import LocationErrorModal from "./LocationErrorModal";
+import useCurrentLocation from "../../hooks/useCurrentLocation";
 import Details from "./Details";
 import MapView from "./MapView";
 
@@ -11,9 +12,10 @@ const MapTracking = () => {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
   const { origin, destination, destinationName, loading, error } = useTransportCoordinates();
   const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
-
+  const { currentLocation, error: geoError } = useCurrentLocation();
   const { isLoaded } = useJsApiLoader({ googleMapsApiKey: apiKey });
 
+  const currentPosition = currentLocation ?? origin!;
   const leg = useMemo(() => directions?.routes?.[0]?.legs?.[0], [directions]);
   const destinationAddress = leg?.end_address ?? "";
   const eta = leg?.duration?.text ?? "";
@@ -24,7 +26,7 @@ const MapTracking = () => {
   return (
     <div className="relative">
       <MapView
-        origin={origin}
+        origin={currentPosition}
         destination={destination}
         directions={directions}
         onDirectionsReady={(result, status) => {
@@ -41,7 +43,7 @@ const MapTracking = () => {
           destinationName={destinationName}
           destinationAddress={destinationAddress}
           eta={eta}
-          origin={origin}
+          origin={currentPosition}
           destination={destination}
         />
       )}

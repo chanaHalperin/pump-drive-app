@@ -1,4 +1,6 @@
-const getCoordinatesFromAddress = async (address: string): Promise<{ lat: number; lng: number }> => {
+import type { LatLng } from "../types/interfaces/LatLng";
+
+const getCoordinatesFromAddress = async (address: string): Promise<LatLng> => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
     const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}`

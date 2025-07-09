@@ -1,11 +1,7 @@
 import { useState } from "react";
+import type { LatLng } from "../../types/interfaces/LatLng";
 
-interface ExternalNavigationProps {
-  origin: { lat: number; lng: number };
-  destination: { lat: number; lng: number };
-}
-
-const ExternalNavigation = ({ origin, destination }: ExternalNavigationProps) => {
+const ExternalNavigation = (origin: LatLng, destination: LatLng) => {
   const [provider, setProvider] = useState<'google' | 'waze'>('google');
 
   const openInNavigation = () => {

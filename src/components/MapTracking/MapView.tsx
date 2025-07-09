@@ -4,10 +4,11 @@ import {
   DirectionsService,
   DirectionsRenderer,
 } from "@react-google-maps/api";
+import type { LatLng } from "../../types/interfaces/LatLng";
 
 interface MapViewProps {
-  origin: { lat: number; lng: number };
-  destination: { lat: number; lng: number };
+  origin: LatLng;
+  destination: LatLng;
   directions: google.maps.DirectionsResult | null;
   onDirectionsReady: (
     result: google.maps.DirectionsResult | null,
@@ -23,7 +24,7 @@ const containerStyle = {
 const MapView = ({ origin, destination, directions, onDirectionsReady }: MapViewProps) => (
   <GoogleMap
     mapContainerStyle={containerStyle}
-    center={origin}
+    center={origin!}
     zoom={13}
     options={{
       gestureHandling: "greedy",
@@ -37,8 +38,8 @@ const MapView = ({ origin, destination, directions, onDirectionsReady }: MapView
     {!directions && (
       <DirectionsService
         options={{
-          origin,
-          destination,
+          origin: origin,
+          destination: destination,
           travelMode: google.maps.TravelMode.DRIVING,
         }}
         callback={onDirectionsReady}

@@ -2,13 +2,14 @@ import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from "../redux/store/srore";
 import getCoordinatesFromAddress from '../utils/mapHelpers';
+import type { LatLng } from '../types/interfaces/LatLng';
 
 const useTransportCoordinates = () => {
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
   const transports = useSelector((s: RootState) => s.transports.transportList);
 
-  const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
-  const [destination, setDestination] = useState<{ lat: number; lng: number } | null>(null);
+  const [origin, setOrigin] = useState<LatLng | null>(null);
+  const [destination, setDestination] = useState<LatLng | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [destinationName, setDestinationName] = useState("");
