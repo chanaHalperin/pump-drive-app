@@ -3,10 +3,12 @@ import { useSelector } from 'react-redux';
 import type { RootState } from "../redux/store/srore";
 import getCoordinatesFromAddress from '../utils/mapHelpers';
 import type { LatLng } from '../types/interfaces/LatLng';
+import { useTranslation } from 'react-i18next';
 
 const useTransportCoordinates = () => {
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
   const transports = useSelector((s: RootState) => s.transports.transportList);
+  const { t } = useTranslation();
 
   const [origin, setOrigin] = useState<LatLng | null>(null);
   const [destination, setDestination] = useState<LatLng | null>(null);
@@ -27,7 +29,7 @@ const useTransportCoordinates = () => {
         setDestination(destCoords);
         setDestinationName(t.destination || "");
       } catch {
-        setError("שגיאה בהמרת כתובות");
+        setError(t('MapTracking.error.failConvertAddress'));
       } finally {
         setLoading(false);
       }

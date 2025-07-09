@@ -80,7 +80,8 @@
     "error": {
       "noLocation": "No location available, Please enable location.",
       "permissionDenied": "Please allow location access.",
-      "continueFromDefault": "Continuing with default origin."
+      "continueFromDefault": "Continuing with default origin.",
+      "failConvertAddress": "Failed to convert address to coordinates."
     }
   }
 }
