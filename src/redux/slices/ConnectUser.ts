@@ -1,7 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 interface User {
-    name: string
+    name: string,
+    id: string,
+    transportId: string,
 }
 
 interface UserState {
@@ -9,7 +11,7 @@ interface UserState {
 }
 
 const initialState: UserState = {
-    user: null,
+    user: { name: "moshe", id: "105" , transportId: "8" }
 };
 
 const connectUserSlice = createSlice({
