@@ -6,7 +6,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-       <Suspense fallback={<div>loading...</div>}>
+       <Suspense fallback={<Loading/>}>
         <AppRouter />
       </Suspense>
     </BrowserRouter>
