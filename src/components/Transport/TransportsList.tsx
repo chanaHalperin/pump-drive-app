@@ -6,12 +6,7 @@ import TransportDatePicker from "../TransportDateFilter/TransportDatePicker";
 import ErrorMessage from "./ErrorMessage";
 import DeliveryCard from "../DeliveryCard";
 import type { Delivery } from '../..//types/interfaces/IDeliveryCard';
-
-interface RootState {
-    options: {
-        status: 'today' | 'opens' | 'archive';
-    };
-}
+import type { RootState } from "../../types/interfaces/TransportList";
 
 const TransportList = () => {
     const state = useSelector((state: RootState) => state.options.status);
@@ -23,31 +18,33 @@ const TransportList = () => {
         setLoading(true);
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList`);
-            if (!res.ok) throw new Error("Failed to fetch transports");
+            if (!res.ok) setError("Failed to fetch transports");
 
             const data: Delivery[] = await res.json();
 
             const today = new Date().toISOString().split("T")[0];
 
-            if (state === "today") {
-                const filtered = data.filter((item) => {
-                    const itemDate = new Date(item.date).toISOString().split("T")[0];
-                    return itemDate === today;
-                });
-                console.log("Today filtered:", filtered);
-                setFiltered(filtered);
-            } else if (state === "opens") {
-                const filtered = data.filter((item) => item.status >= 2 && item.status < 5);
-                console.log("Opens filtered:", filtered);
-                setFiltered(filtered);
-            } else if (state === "archive") {
-                const filtered = data.filter((item) => {
-                    const itemDate = new Date(item.date).toISOString().split("T")[0];
-                    return itemDate < today;
-                });
-                console.log("Archive filtered:", filtered);
-                setFiltered(filtered);
-            }
+            const filterData = () => {
+                switch (state) {
+                    case "today":
+                        return data.filter((item) => {
+                            const itemDate = new Date(item.date).toISOString().split("T")[0];
+                            return itemDate === today;
+                        });
+                    case "opens":
+                        return data.filter((item) => item.status >= 2 && item.status < 5);
+                    case "archive":
+                        return data.filter((item) => {
+                            const itemDate = new Date(item.date).toISOString().split("T")[0];
+                            return itemDate < today;
+                        });
+                    default:
+                        return [];
+                }
+            };
+            const filtered = filterData();
+            setFiltered(filtered);
+
         } catch (error) {
             setError(error instanceof Error ? error.message : "An unexpected error occurred");
         } finally {
