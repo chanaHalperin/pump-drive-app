@@ -1,5 +1,5 @@
 import React from 'react';
-// import { LuMapPin } from "react-icons/lu";
+import { LuMapPin } from "react-icons/lu";
 import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
 import '../redux/slices/Statuses';
 import { useSelector } from 'react-redux';
@@ -14,7 +14,7 @@ const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
     <div className="flex justify-center"> 
       <div className="m-2 p-4 border-2 border-green-600 rounded-3xl shadow-md flex flex-row w-96 h-24">
         <button className='flex-none'>
-          {/* <LuMapPin className="text-green-600 text-5xl" /> */}
+          <LuMapPin className="text-green-600 text-5xl" />
           <span className="text-gray-800 text-lg">{location}</span>
         </button>
 
