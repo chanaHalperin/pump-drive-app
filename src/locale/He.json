@@ -78,7 +78,9 @@
       "startNavigation": "התחל ניווט"
     },
     "error": {
-      "noLocation": "אין מיקום זמין, אנא אפשר שירותי מיקום."
+      "noLocation": "אין מיקום זמין, אנא אפשר שירותי מיקום.",
+      "permissionDenied": "אנא אפשר גישה למיקום.",
+      "continueFromDefault": "ממשיך מהמיקום ברירת מחדל."
     },
     "time": {
       "day": "יום",

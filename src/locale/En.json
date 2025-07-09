@@ -78,7 +78,9 @@
       "startNavigation": "Start Navigation"
     },
     "error": {
-      "noLocation": "No location available, Please enable location services."
+      "noLocation": "No location available, Please enable location.",
+      "permissionDenied": "Please allow location access.",
+      "continueFromDefault": "Continuing with default origin."
     }
   }
 }

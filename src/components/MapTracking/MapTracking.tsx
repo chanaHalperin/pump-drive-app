@@ -1,50 +1,75 @@
+import React, { useState, useMemo } from "react";
 import { useJsApiLoader } from "@react-google-maps/api";
-import { useState, useMemo } from "react";
-
+import { useTranslation } from "react-i18next";
 import useTransportCoordinates from "../../hooks/useTransportCoordinates";
+import useCurrentLocation from "../../hooks/useCurrentLocation";
 import Loading from "../Loading";
 import LocationErrorModal from "./LocationErrorModal";
-import useCurrentLocation from "../../hooks/useCurrentLocation";
-import Details from "./Details";
 import MapView from "./MapView";
+import Details from "./Details";
 
-const MapTracking = () => {
+const MapTracking: React.FC = () => {
+  const { t } = useTranslation();
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-  const { origin, destination, destinationName, loading, error } = useTransportCoordinates();
+
+  const {
+    origin: defaultOrigin,
+    destination,
+    destinationName,
+    loading: transportLoading,
+    error: transportError,
+  } = useTransportCoordinates();
+
+  const {
+    currentLocation,
+    status: geoStatus,
+    error: geoError,
+    defaultPosition,
+  } = useCurrentLocation(defaultOrigin!);
+
+  const [useFallback, setUseFallback] = useState(false);
+  const originPosition = currentLocation || (useFallback ? defaultPosition : null);
+
   const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
-  const { currentLocation, error: geoError } = useCurrentLocation();
   const { isLoaded } = useJsApiLoader({ googleMapsApiKey: apiKey });
 
-  const currentPosition = currentLocation ?? origin!;
   const leg = useMemo(() => directions?.routes?.[0]?.legs?.[0], [directions]);
   const destinationAddress = leg?.end_address ?? "";
   const eta = leg?.duration?.text ?? "";
 
-  if (!isLoaded || loading) return <Loading />;
-  if (error || !origin || !destination) return <LocationErrorModal message={error} />;
+  if (!isLoaded || transportLoading) return <Loading />;
+
+  if ((geoStatus === 'denied' && !useFallback) || transportError) {
+    const message = transportError || geoError;
+    return (
+      <LocationErrorModal
+        message={message}
+        action={
+          geoStatus === 'denied'
+            ? { label: t('MapTracking.error.continueFromDefault'), onClick: () => setUseFallback(true) }
+            : undefined
+        }
+      />
+    );
+  }
 
   return (
     <div className="relative">
       <MapView
-        origin={currentPosition}
-        destination={destination}
+        origin={originPosition!}
+        destination={destination!}
         directions={directions}
         onDirectionsReady={(result, status) => {
-          if (status === "OK" && result) {
-            setDirections(result);
-          } else {
-            console.error("Directions request failed. Status:", status);
-          }
+          if (status === 'OK' && result) setDirections(result);
         }}
       />
-
       {directions && (
         <Details
           destinationName={destinationName}
           destinationAddress={destinationAddress}
           eta={eta}
-          origin={currentPosition}
-          destination={destination}
+          origin={originPosition!}
+          destination={destination!}
         />
       )}
     </div>

@@ -1,28 +1,44 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import type { LatLng } from "../types/interfaces/LatLng";
+import { useTranslation } from "react-i18next";
 
-export default function useCurrentLocation() {
+export default function useCurrentLocation(defaultPosition: LatLng) {
   const [currentLocation, setCurrentLocation] = useState<LatLng | null>(null);
   const [error, setError] = useState<string>("");
+  const [status, setStatus] = useState<"idle" | "requesting" | "granted" | "denied">("idle");
+  const { t } = useTranslation();
 
-  useEffect(() => {
+  const requestPermission = useCallback(() => {
     if (!navigator.geolocation) {
-      setError("המכשיר אינו תומך בגישה למיקום");
+      setError(t("MapTracking.error.noLocation"));
+      setStatus("denied");
       return;
     }
+    setStatus("requesting");
     navigator.geolocation.getCurrentPosition(
-      pos => {
-        setCurrentLocation({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-        });
+      (pos) => {
+        setCurrentLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setStatus("granted");
       },
-      err => {
-        setError("יש לאפשר גישה למיקום כדי לראות את המפה");
+      () => {
+        setError(t("MapTracking.error.noLocation"));
+        setStatus("denied");
       },
       { enableHighAccuracy: true }
     );
-  }, []);
+  }, [t]);
 
-  return { currentLocation, error };
+  useEffect(() => {
+    if (status === "idle") {
+      requestPermission();
+    }
+  }, [status, requestPermission]);
+
+  return {
+    currentLocation: status === "granted" ? currentLocation : null,
+    status,
+    error,
+    requestPermission,
+    defaultPosition
+  };
 }
