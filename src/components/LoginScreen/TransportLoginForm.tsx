@@ -3,14 +3,14 @@ import { Input } from "../../components/ui/input";
 import { Button } from "../../components/ui/button";
 import { useDispatch, useSelector } from "react-redux";
 import { loginDriver } from "../../redux/slices/authSlice";
-import type { RootState } from "../../redux/store/srore";
+import type { AppDispatch, RootState } from "../../redux/store/srore";
 import type { TransportLoginFormProps } from "../../types/interfaces/TransportLoginFormProps";
 
 
 const TransportLoginForm: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
   const [driverId, setDriverId] = useState("");
   const [password, setPassword] = useState("");
-  const dispatch = useDispatch<any>();
+  const dispatch = useDispatch<AppDispatch>();
   const { loading, error } = useSelector((state: RootState) => state.auth);
 
   const handleSubmit = async (e: React.FormEvent) => {

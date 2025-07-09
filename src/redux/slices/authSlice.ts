@@ -25,7 +25,7 @@ export const loginDriver = createAsyncThunk<
         return thunkAPI.rejectWithValue('Invalid credentials');
       }
       
-    } catch (error) {
+    } catch (_error) {
       return thunkAPI.rejectWithValue('Network error');
     }
   }
