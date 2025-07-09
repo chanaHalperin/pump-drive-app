@@ -45,7 +45,7 @@ const TransportDatePicker: React.FC = () => {
           endDate={rangeDates[1]}
           onChange={handleRangeChange}
           isClearable
-          placeholderText="בחר טווח תאריכים"
+          placeholderText="Select a date range"
           dateFormat="dd/MM/yyyy"
           className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
@@ -54,7 +54,7 @@ const TransportDatePicker: React.FC = () => {
           selected={singleDate}
           onChange={handleSingleChange}
           isClearable
-          placeholderText="בחר תאריך בודד"
+          placeholderText="Select a single date"
           dateFormat="dd/MM/yyyy"
           className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />

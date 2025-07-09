@@ -10,11 +10,11 @@ const SelectedDates: React.FC = () => {
     date ? format(new Date(date), 'dd/MM/yyyy') : null;
 
     if (!selectedDates || !selectedDates.start) {
-        return <p>לא נבחרו תאריכים</p>;
+        return <p>No dates selected</p>;
       }
       return (
         <div className="bg-white p-6 rounded-xl shadow-md space-y-2">
-          <h3 className="text-lg font-semibold text-gray-800">תאריכים שנבחרו:</h3>
+          <h3 className="text-lg font-semibold text-gray-800">Selected dates:</h3>
           {selectedDates.end ? (
             <p className="text-gray-600">
               {formatDate(selectedDates.start)} - {formatDate(selectedDates.end)}
