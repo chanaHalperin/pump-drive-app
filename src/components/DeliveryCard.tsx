@@ -1,29 +1,33 @@
 import React from 'react';
-import { LuMapPin } from "react-icons/lu";
+// import { LuMapPin } from "react-icons/lu";
 import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
+import '../redux/slices/Statuses';
+import { useSelector } from 'react-redux';
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   const { location, date, status, color } = delivery;
   const localDate = new Date(date).toLocaleDateString();
-  const localTime = new Date(date).toLocaleTimeString(); 
+  const localTime = new Date(date).toLocaleTimeString();
+  const op = useSelector((state: any) => state.options.status);
 
   return (
-    <div className="m-2 p-4 border-2 border-green-600 rounded-3xl shadow-md flex flex-row max-w-sm h-24">
+    <div className="flex justify-center"> 
+      <div className="m-2 p-4 border-2 border-green-600 rounded-3xl shadow-md flex flex-row w-96 h-24">
+        <button className='flex-none'>
+          {/* <LuMapPin className="text-green-600 text-5xl" /> */}
+          <span className="text-gray-800 text-lg">{location}</span>
+        </button>
 
-      <button className='flex-none'>
-        <LuMapPin className="text-green-600 text-5xl" />
-        <span className="text-gray-800 text-lg">{location}</span>
-      </button>
+        <div className="flex flex-1 justify-center">
+          <span className={`${color} rounded-2xl p-1 mb-2 font-bold text-lg ${status === 6 ? 'animate-pulse' : ''}`}>
+            {op}
+          </span>
+        </div>
 
-      <div className="flex flex-1 justify-center">
-        <span className={`${color} rounded-2xl p-1 mb-2 font-bold text-2xl ${status === 'active' ? 'animate-pulse' : ''}`}>
-          {status}
-        </span>
-      </div>
-      
-      <div className="text-right flex-none">
-        <div className="font-bold text-lg">{localDate}</div>
-        <div className="text-gray-600">{localTime}</div>
+        <div className="text-right flex-none">
+          <div className="font-bold text-lg">{localDate}</div>
+          <div className="text-gray-600">{localTime}</div>
+        </div>
       </div>
     </div>
   );

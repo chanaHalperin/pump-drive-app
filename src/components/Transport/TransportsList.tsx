@@ -5,23 +5,12 @@ import Loading from "../Loading";
 import { NoTransports } from "../NoTransports";
 import TransportDatePicker from "./TransportDatePicker";
 import ErrorMessage from "./ErrorMessage";
-import DeliveryCard from "./DeliveryCard";
-
-interface Delivery {
-    id: string,
-    driverId: string,
-    status: number,
-    origin: string,
-    destination: string,
-    date: string,
-    cargo: string,
-    documents: string[],
-    mapTracking: { lat: number, lng: number, timestamp: string }[]
-}
+import DeliveryCard from "../DeliveryCard";
+import type { Delivery } from '../..//types/interfaces/IDeliveryCard';
 
 interface RootState {
     options: {
-        status: 'today' | 'opens' | 'archive'; 
+        status: 'today' | 'opens' | 'archive';
     };
 }
 
@@ -36,24 +25,33 @@ const TransportList = () => {
         setLoading(true);
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList`);
-            // if (!res.ok) throw new Error("Failed to fetch transports");
+            if (!res.ok) throw new Error("Failed to fetch transports");
 
             const data: Delivery[] = await res.json();
 
             const today = new Date().toISOString().split("T")[0];
 
             if (status === "today") {
-                const filtered = data.filter((item) => item.date === today);
+                const filtered = data.filter((item) => {
+                    const itemDate = new Date(item.date).toISOString().split("T")[0];
+                    return itemDate === today;
+                });
+                console.log("Today filtered:", filtered);
                 setFiltered(filtered);
             } else if (status === "opens") {
                 const filtered = data.filter((item) => item.status >= 2 && item.status < 5);
+                console.log("Opens filtered:", filtered);
                 setFiltered(filtered);
             } else if (status === "archive") {
-                const filtered = data.filter((item) => item.date < today);
+                const filtered = data.filter((item) => {
+                    const itemDate = new Date(item.date).toISOString().split("T")[0];
+                    return itemDate < today;
+                });
+                console.log("Archive filtered:", filtered);
                 setFiltered(filtered);
             }
-        } catch {
-            setError("Failed to fetch transports");
+        } catch (error) {
+            setError(error instanceof Error ? error.message : "An unexpected error occurred");
         } finally {
             setLoading(false);
         }
@@ -75,8 +73,8 @@ const TransportList = () => {
             <TransportDatePicker />
             {filtered.length > 0 ? (
                 <ul>
-                    {filtered.map((item, idx) => (
-                        <DeliveryCard key={item.id || idx} delivery={item} />
+                    {filtered.map((item) => (
+                        <DeliveryCard key={item.id} delivery={item} />
                     ))}
                 </ul>
             ) : (
