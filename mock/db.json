@@ -10,13 +10,15 @@
       "name": "moshe",
       "id": "105",
       "password": "user234",
-      "transportId": "8"
+      "transportId": "8",
+      "token": "token-moshe-abc123"
     },
     {
       "name": "natan",
       "id": "101",
       "password": "user456",
-      "transportId": "7"
+      "transportId": "7",
+      "token": "token-natan-xyz456"
     }
   ],
   "transportsList": [

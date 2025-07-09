@@ -16,16 +16,15 @@ export const loginDriver = createAsyncThunk<
   'auth/loginDriver',
   async (credentials, thunkAPI) => {
     try {
-      // כאן אמור להיות קריאה ל-API אמיתי, לדוגמה:
-      // const response = await fetch('/api/login', {...});
-      // const data = await response.json();
-
-      // לדוגמה בלבד, נניח שהתחברות מוצלחת מחזירה טוקן:
-      if (credentials.driverId === 'driver123' && credentials.password === 'password') {
-        return 'fake-jwt-token-123456';
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/drivers?driverId=${credentials.driverId}&password=${credentials.password}`);
+      const data = await response.json();
+      
+      if (data.length > 0) {
+        return data[0].token; 
       } else {
         return thunkAPI.rejectWithValue('Invalid credentials');
       }
+      
     } catch (error) {
       return thunkAPI.rejectWithValue('Network error');
     }
