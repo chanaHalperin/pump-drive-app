@@ -4,14 +4,19 @@ import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
 import '../redux/slices/Statuses';
 import { useSelector } from 'react-redux';
 
+interface RootState {
+  options: {
+    status: 'today' | 'opens' | 'archive';
+  };
+}
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   const { location, date, status, color } = delivery;
   const localDate = new Date(date).toLocaleDateString();
   const localTime = new Date(date).toLocaleTimeString();
-  const op = useSelector((state: any) => state.options.status);
+  const state = useSelector((state: RootState) => state.options.status);
 
   return (
-    <div className="flex justify-center"> 
+    <div className="flex justify-center">
       <div className="m-2 p-4 border-2 border-green-600 rounded-3xl shadow-md flex flex-row w-96 h-24">
         <button className='flex-none'>
           <LuMapPin className="text-green-600 text-5xl" />
@@ -20,7 +25,7 @@ const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
 
         <div className="flex flex-1 justify-center">
           <span className={`${color} rounded-2xl p-1 mb-2 font-bold text-lg ${status === 6 ? 'animate-pulse' : ''}`}>
-            {op}
+            {state}
           </span>
         </div>
 
