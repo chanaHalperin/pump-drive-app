@@ -35,7 +35,7 @@ const TransportDatePicker: React.FC = () => {
             dispatch(setSelectedDates({ start: null, end: null }));
           }}
         />
-        <span>בחירת טווח תאריכים</span>
+        <span>Select a date range</span>
       </label>
   
       {isRange ? (
