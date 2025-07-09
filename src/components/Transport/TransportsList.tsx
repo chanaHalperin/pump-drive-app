@@ -1,75 +1,59 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
+// import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
-import DeliveryItem from "./DeliveryCard";
 import Loading from "../Loading";
 import { NoTransports } from "../NoTransports";
-import ErrorMessage from "./ErrorMessage";
 import TransportDatePicker from "./TransportDatePicker";
+import ErrorMessage from "./ErrorMessage";
 import DeliveryCard from "./DeliveryCard";
 
+interface Delivery {
+    id: string,
+    driverId: string,
+    status: number,
+    origin: string,
+    destination: string,
+    date: string,
+    cargo: string,
+    documents: string[],
+    mapTracking: { lat: number, lng: number, timestamp: string }[]
+}
+
+interface RootState {
+    options: {
+        status: 'today' | 'opens' | 'archive'; 
+    };
+}
+
 const TransportList = () => {
-    const { t } = useTranslation();
-    const status = useSelector((state: any) => state.options.status);
-    const [filtered, setFiltered] = useState<any[]>([]);
-    const [loading, setLoading] = useState(false);
+    // const { t } = useTranslation();
+    const status = useSelector((state: RootState) => state.options.status);
+    const [filtered, setFiltered] = useState<Delivery[]>([]);
+    const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
+
     const fetchAndFilterTransports = async () => {
         setLoading(true);
-        setError(null);
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList`);
-            if (!res.ok) {
-                if (res.status === 404) setError(t('error_not_found'));
-                else if (res.status === 401) setError(t('error_unauthorized'));
-                else if (res.status === 500) setError(t('error_server'));
-                else setError(t('error_unexpected'));
+            // if (!res.ok) throw new Error("Failed to fetch transports");
 
-                return; 
-            }
-
-
-            let data;
-            try {
-                data = await res.json();
-            } catch (jsonErr) {
-                setError(t('error_parse'));
-            }
-
-            if (!Array.isArray(data)) {
-                setError(t('error_format', 'הפורמט שהתקבל מהשרת אינו תקין'));
-            }
+            const data: Delivery[] = await res.json();
 
             const today = new Date().toISOString().split("T")[0];
 
             if (status === "today") {
-                const filtered = data.filter((item: any) => {
-                    const d = item.date || item.SupplyDate;
-                    return d?.startsWith(today);
-                });
+                const filtered = data.filter((item) => item.date === today);
+                setFiltered(filtered);
+            } else if (status === "opens") {
+                const filtered = data.filter((item) => item.status >= 2 && item.status < 5);
+                setFiltered(filtered);
+            } else if (status === "archive") {
+                const filtered = data.filter((item) => item.date < today);
                 setFiltered(filtered);
             }
-
-            else if (status === "opens") {
-                const filtered = data.filter((item: any) => item.status >= 2 && item.status < 5);
-                setFiltered(filtered);
-            }
-
-            else if (status === "archive") {
-                const filtered = data.filter((item: any) => {
-                    const d = item.date || item.SupplyDate;
-                    return d && d < today;
-                });
-                setFiltered(filtered);
-            }
-
-        } catch (err: any) {
-            if (err.name === "TypeError" && err.message.includes("Failed to fetch")) {
-                setError(t('error_network'));
-            } else {
-                setError(err?.message || t('error_loading'));
-            }
-            setFiltered([]);
+        } catch {
+            setError("Failed to fetch transports");
         } finally {
             setLoading(false);
         }
@@ -83,15 +67,16 @@ const TransportList = () => {
         return <Loading />;
     }
     if (error) {
-        return <ErrorMessage message={error} onRetry={fetchAndFilterTransports} />;
+        return <ErrorMessage message={error} />;
     }
+
     return (
         <>
             <TransportDatePicker />
-            {filtered && filtered.length > 0 ? (
+            {filtered.length > 0 ? (
                 <ul>
-                    {filtered.map((item: any) => (
-                        <DeliveryCard key={item.id} delivery={item} />
+                    {filtered.map((item, idx) => (
+                        <DeliveryCard key={item.id || idx} delivery={item} />
                     ))}
                 </ul>
             ) : (
