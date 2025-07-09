@@ -1,8 +1,10 @@
 import React from 'react';
 import { LuMapPin } from "react-icons/lu";
+import { useNavigate } from 'react-router-dom';
 import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
+  const navigation = useNavigate();
   const { location, date, status, color } = delivery;
   const localDate = new Date(date).toLocaleDateString();
   const localTime = new Date(date).toLocaleTimeString(); 
@@ -10,7 +12,7 @@ const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   return (
     <div className="m-2 p-4 border-2 border-green-600 rounded-3xl shadow-md flex flex-row max-w-sm h-24">
 
-      <button className='flex-none'>
+      <button className='flex-none' onClick={() => navigation('/map-tracking')}>
         <LuMapPin className="text-green-600 text-5xl" />
         <span className="text-gray-800 text-lg">{location}</span>
       </button>
