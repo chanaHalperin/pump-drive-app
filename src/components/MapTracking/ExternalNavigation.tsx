@@ -1,9 +1,15 @@
 import { useState } from "react";
 import type { LatLng } from "../../types/interfaces/LatLng";
+import { useTranslation } from "react-i18next";
 
-const ExternalNavigation = (origin: LatLng, destination: LatLng) => {
+ interface ExternalNavigationProps {
+   origin: LatLng;
+   destination: LatLng;
+ }
+
+ const ExternalNavigation: React.FC<ExternalNavigationProps> = ({ origin, destination }) => {
   const [provider, setProvider] = useState<'google' | 'waze'>('google');
-
+  const { t } = useTranslation();
   const openInNavigation = () => {
     const url =
       provider === 'google'
@@ -15,12 +21,6 @@ const ExternalNavigation = (origin: LatLng, destination: LatLng) => {
 
   return (
     <div className="w-full text-sm mt-4 flex flex-col items-start gap-2">
-      {/* {provider === 'waze' && (
-        <span className="text-xs text-gray-500">
-          ⚠️ Waze תמיד יתחיל מהמיקום הנוכחי בלבד.
-        </span>
-      )} */}
-
       <div className="w-full flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <label className="flex items-center gap-1 cursor-pointer">
@@ -30,7 +30,7 @@ const ExternalNavigation = (origin: LatLng, destination: LatLng) => {
               checked={provider === 'google'}
               onChange={() => setProvider('google')}
             />
-            Google
+            {t('MapTracking.ExternalNavigation.googleMaps')}
           </label>
           <label className="flex items-center gap-1 cursor-pointer">
             <input
@@ -39,12 +39,12 @@ const ExternalNavigation = (origin: LatLng, destination: LatLng) => {
               checked={provider === 'waze'}
               onChange={() => setProvider('waze')}
             />
-            Waze
+            {t('MapTracking.ExternalNavigation.waze')}
           </label>
         </div>
 
         <button onClick={openInNavigation} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-          🚗 פתח ניווט
+          🚗 {t('MapTracking.ExternalNavigation.startNavigation')}
         </button>
       </div>
     </div>
