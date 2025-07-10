@@ -1,16 +1,14 @@
 import { useState } from "react";
-import type { LatLng } from "../../types/interfaces/LatLng";
+import type {OriginDestination} from "../../types/interfaces/MapTracking";
 import { useTranslation } from "react-i18next";
 
- interface ExternalNavigationProps {
-   origin: LatLng;
-   destination: LatLng;
- }
-
- const ExternalNavigation: React.FC<ExternalNavigationProps> = ({ origin, destination }) => {
+ const ExternalNavigation: React.FC<OriginDestination> = ({ origin, destination }) => {
   const [provider, setProvider] = useState<'google' | 'waze'>('google');
   const { t } = useTranslation();
   const openInNavigation = () => {
+    if (!origin) {
+      return;
+    }
     const url =
       provider === 'google'
         ? `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${destination.lat},${destination.lng}&travelmode=driving`

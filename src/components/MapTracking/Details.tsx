@@ -1,17 +1,13 @@
 import React, { useState } from "react";
 import ExternalNavigation from "./ExternalNavigation";
-import type { LatLng } from "../../types/interfaces/LatLng";
+import type { DetailsOnMap } from "../../types/interfaces/MapTracking";
 import { useTranslation } from "react-i18next";
 
-interface DetailsProps {
-  destinationName: string;
-  destinationAddress: string;
-  eta: string;
-  origin: LatLng | null;
-  destination: LatLng | null;
-}
 
-const Details = React.memo(({ destinationName, destinationAddress, eta, origin, destination }: DetailsProps) => {
+
+const Details = React.memo((props: DetailsOnMap) => {
+  const { destinationName, destinationAddress, eta, OriginDestination } = props;
+  const { origin, destination } = OriginDestination;
   const [isOpen, setIsOpen] = useState(false);
   const { t, i18n } = useTranslation();
 

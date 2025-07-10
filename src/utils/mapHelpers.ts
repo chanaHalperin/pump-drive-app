@@ -1,4 +1,4 @@
-import type { LatLng } from "../types/interfaces/LatLng";
+import type { LatLng } from "../types/interfaces/MapTracking";
 
 const getCoordinatesFromAddress = async (address: string): Promise<LatLng> => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;

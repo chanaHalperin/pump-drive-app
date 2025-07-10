@@ -56,8 +56,7 @@ const MapTracking: React.FC = () => {
   return (
     <div className="relative">
       <MapView
-        origin={originPosition!}
-        destination={destination!}
+        OriginDestination={{ origin: originPosition!, destination: destination! }}
         directions={directions}
         onDirectionsReady={(result, status) => {
           if (status === 'OK' && result) setDirections(result);
@@ -68,8 +67,7 @@ const MapTracking: React.FC = () => {
           destinationName={destinationName}
           destinationAddress={destinationAddress}
           eta={eta}
-          origin={originPosition!}
-          destination={destination!}
+          OriginDestination={{ origin: originPosition!, destination: destination! }}
         />
       )}
     </div>

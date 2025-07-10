@@ -1,12 +1,5 @@
 import React from "react";
-
-interface LocationErrorModalProps {
-  message: string;
-  action?: {
-    label: string;
-    onClick: () => void;
-  };
-}
+import type { LocationErrorModalProps } from "../../types/interfaces/MapTracking";
 
 const LocationErrorModal: React.FC<LocationErrorModalProps> = ({ message, action }) => (
   <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import type { LatLng } from "../types/interfaces/LatLng";
+import type { LatLng } from "../types/interfaces/MapTracking";
 import { useTranslation } from "react-i18next";
 
 export default function useCurrentLocation(defaultPosition: LatLng) {
