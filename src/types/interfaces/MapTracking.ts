@@ -1,5 +1,5 @@
-export interface LatLng { lat: number; lng: number; }
-export interface OriginDestination { origin?: LatLng | null; destination: LatLng; }
+export interface PointOnMap { lat: number; lng: number; }
+export interface OriginDestination { origin?: PointOnMap | null; destination: PointOnMap; }
 
 export interface DetailsOnMap {
     destinationName: string;

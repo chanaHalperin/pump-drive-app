@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from "../redux/store/srore";
 import getCoordinatesFromAddress from '../utils/mapHelpers';
-import type { LatLng } from '../types/interfaces/MapTracking';
+import type { PointOnMap } from '../types/interfaces/MapTracking';
 import { useTranslation } from 'react-i18next';
 
 const useTransportCoordinates = () => {
@@ -10,7 +10,7 @@ const useTransportCoordinates = () => {
   const transports = useSelector((s: RootState) => s.transports.transportList);
   const { t } = useTranslation();
 
-  const [destination, setDestination] = useState<LatLng | null>(null);
+  const [destination, setDestination] = useState<PointOnMap | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [destinationName, setDestinationName] = useState("");

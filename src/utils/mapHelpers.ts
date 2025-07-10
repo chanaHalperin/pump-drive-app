@@ -1,6 +1,6 @@
-import type { LatLng } from "../types/interfaces/MapTracking";
+import type { PointOnMap } from "../types/interfaces/MapTracking";
 
-const getCoordinatesFromAddress = async (address: string): Promise<LatLng> => {
+const getCoordinatesFromAddress = async (address: string): Promise<PointOnMap> => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
     const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}`

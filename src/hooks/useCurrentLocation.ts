@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
-import type { LatLng } from "../types/interfaces/MapTracking";
+import type { PointOnMap } from "../types/interfaces/MapTracking";
 import { useTranslation } from "react-i18next";
 
 export default function useCurrentLocation() {
-  const [currentLocation, setCurrentLocation] = useState<LatLng | null>(null);
+  const [currentLocation, setCurrentLocation] = useState<PointOnMap | null>(null);
   const [error, setError] = useState<string>("");
   const [status, setStatus] = useState<"idle" | "requesting" | "granted" | "denied">("idle");
   const { t } = useTranslation();

@@ -5,7 +5,7 @@ import useTransportCoordinates from "../../hooks/useTransportCoordinates";
 import useCurrentLocation from "../../hooks/useCurrentLocation";
 import Loading from "../Loading";
 import LocationErrorModal from "./LocationErrorModal";
-import type { LatLng } from "../../types/interfaces/MapTracking";
+import type { PointOnMap } from "../../types/interfaces/MapTracking";
 import MapView from "./MapView";
 import Details from "./Details";
 
@@ -19,7 +19,7 @@ const MapTracking: React.FC = () => {
     loading: transportLoading,
     error: transportError,
   }: {
-    destination: LatLng | null;
+    destination: PointOnMap | null;
     destinationName: string;
     loading: boolean;
     error: string | null;
