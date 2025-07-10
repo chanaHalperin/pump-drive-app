@@ -7,6 +7,7 @@ import ErrorMessage from "./ErrorMessage";
 import DeliveryCard from "../DeliveryCard";
 import type { Delivery } from '../..//types/interfaces/IDeliveryCard';
 import type { RootState } from "../../types/interfaces/TransportList";
+import filterData  from "./filterData";
 
 const TransportList = () => {
     const state = useSelector((state: RootState) => state.options.status);
@@ -22,27 +23,7 @@ const TransportList = () => {
 
             const data: Delivery[] = await res.json();
 
-            const today = new Date().toISOString().split("T")[0];
-
-            const filterData = () => {
-                switch (state) {
-                    case "today":
-                        return data.filter((item) => {
-                            const itemDate = new Date(item.date).toISOString().split("T")[0];
-                            return itemDate === today;
-                        });
-                    case "opens":
-                        return data.filter((item) => item.status >= 2 && item.status < 5);
-                    case "archive":
-                        return data.filter((item) => {
-                            const itemDate = new Date(item.date).toISOString().split("T")[0];
-                            return itemDate < today;
-                        });
-                    default:
-                        return [];
-                }
-            };
-            const filtered = filterData();
+            const filtered = filterData(state, data);
             setFiltered(filtered);
 
         } catch (error) {
