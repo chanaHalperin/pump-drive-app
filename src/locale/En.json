@@ -1,6 +1,16 @@
 {
     "CompanyLogin": {},
-  "Login": {},
+  "Login": {
+      "loginDrivers": "Login Drivers",
+      "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
+      "privacyPolicy": "privacy policy",
+      "driverId": "Driver ID",
+      "password": "Password",
+      "login": "Login",
+      "loading": "Loading...",
+      "Invalid credentials": "Invalid credentials",
+      "Network error": "Network error"
+  },
   "TransportsList": {},
   "ArchiveTransports": {},
   "Transport": {},
