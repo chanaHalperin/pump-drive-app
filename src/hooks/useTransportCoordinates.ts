@@ -10,7 +10,6 @@ const useTransportCoordinates = () => {
   const transports = useSelector((s: RootState) => s.transports.transportList);
   const { t } = useTranslation();
 
-  const [origin, setOrigin] = useState<LatLng | null>(null);
   const [destination, setDestination] = useState<LatLng | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -22,10 +21,8 @@ const useTransportCoordinates = () => {
         const t = transports.find(t => t.id === transportId);
         if (!t) return;
 
-        const originCoords = await getCoordinatesFromAddress(t.origin);
         const destCoords = await getCoordinatesFromAddress(t.destination);
 
-        setOrigin(originCoords);
         setDestination(destCoords);
         setDestinationName(t.destination || "");
       } catch {
@@ -38,6 +35,6 @@ const useTransportCoordinates = () => {
     if (transportId && transports.length) fetchCoordinates();
   }, [transportId, transports]);
 
-  return { origin, destination, destinationName, loading, error };
+  return { destination, destinationName, loading, error };
 };
 export default useTransportCoordinates;

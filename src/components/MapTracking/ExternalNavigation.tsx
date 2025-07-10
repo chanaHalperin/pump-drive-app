@@ -6,12 +6,9 @@ import { useTranslation } from "react-i18next";
   const [provider, setProvider] = useState<'google' | 'waze'>('google');
   const { t } = useTranslation();
   const openInNavigation = () => {
-    if (!origin) {
-      return;
-    }
     const url =
       provider === 'google'
-        ? `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${destination.lat},${destination.lng}&travelmode=driving`
+        ? `https://www.google.com/maps/dir/?api=1&origin=${origin?.lat},${origin?.lng}&destination=${destination.lat},${destination.lng}&travelmode=driving`
         : `https://waze.com/ul?ll=${destination.lat},${destination.lng}&navigate=yes`;
 
     window.open(url, '_blank');

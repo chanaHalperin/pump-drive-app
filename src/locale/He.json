@@ -80,7 +80,7 @@
     "error": {
       "noLocation": "אין מיקום זמין, אנא אפשר שירותי מיקום.",
       "permissionDenied": "אנא אפשר גישה למיקום.",
-      "continueFromDefault": "ממשיך מהמיקום ברירת מחדל.",
+      "continueFromDefault": "המשך בכל זאת.",
       "failConvertAddress": "נכשל בהמרת כתובת לקואורדינטות."
     },
     "time": {

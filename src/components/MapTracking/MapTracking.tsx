@@ -5,33 +5,40 @@ import useTransportCoordinates from "../../hooks/useTransportCoordinates";
 import useCurrentLocation from "../../hooks/useCurrentLocation";
 import Loading from "../Loading";
 import LocationErrorModal from "./LocationErrorModal";
+import type { LatLng } from "../../types/interfaces/MapTracking";
 import MapView from "./MapView";
 import Details from "./Details";
 
 const MapTracking: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
   const {
-    origin: defaultOrigin,
     destination,
     destinationName,
     loading: transportLoading,
     error: transportError,
+  }: {
+    destination: LatLng | null;
+    destinationName: string;
+    loading: boolean;
+    error: string | null;
   } = useTransportCoordinates();
 
   const {
     currentLocation,
     status: geoStatus,
-    error: geoError,
-    defaultPosition,
-  } = useCurrentLocation(defaultOrigin!);
+    error: geoError
+  } = useCurrentLocation();
 
   const [useFallback, setUseFallback] = useState(false);
-  const originPosition = currentLocation || (useFallback ? defaultPosition : null);
-
+  const originPosition = currentLocation || null;
   const [directions, setDirections] = useState<google.maps.DirectionsResult | null>(null);
-  const { isLoaded } = useJsApiLoader({ googleMapsApiKey: apiKey });
+  const lan = i18n.language || "en";
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey: apiKey,
+    language: lan,
+  });
 
   const leg = useMemo(() => directions?.routes?.[0]?.legs?.[0], [directions]);
   const destinationAddress = leg?.end_address ?? "";
@@ -56,22 +63,22 @@ const MapTracking: React.FC = () => {
   return (
     <div className="relative">
       <MapView
-        OriginDestination={{ origin: originPosition!, destination: destination! }}
+        OriginDestination={{ origin: originPosition ?? undefined, destination: destination! }}
         directions={directions}
         onDirectionsReady={(result, status) => {
           if (status === 'OK' && result) setDirections(result);
         }}
       />
-      {directions && (
-        <Details
-          destinationName={destinationName}
-          destinationAddress={destinationAddress}
-          eta={eta}
-          OriginDestination={{ origin: originPosition!, destination: destination! }}
-        />
-      )}
+
+      <Details
+        destinationName={destinationName}
+        destinationAddress={destinationAddress}
+        eta={eta}
+        OriginDestination={{ origin: originPosition ?? null, destination: destination! }}
+      />
     </div>
   );
+
 };
 
 export default MapTracking;

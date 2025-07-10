@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { LatLng } from "../types/interfaces/MapTracking";
 import { useTranslation } from "react-i18next";
 
-export default function useCurrentLocation(defaultPosition: LatLng) {
+export default function useCurrentLocation() {
   const [currentLocation, setCurrentLocation] = useState<LatLng | null>(null);
   const [error, setError] = useState<string>("");
   const [status, setStatus] = useState<"idle" | "requesting" | "granted" | "denied">("idle");
@@ -38,7 +38,6 @@ export default function useCurrentLocation(defaultPosition: LatLng) {
     currentLocation: status === "granted" ? currentLocation : null,
     status,
     error,
-    requestPermission,
-    defaultPosition
+    requestPermission
   };
 }

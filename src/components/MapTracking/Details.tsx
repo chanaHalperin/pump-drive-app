@@ -28,11 +28,11 @@ const Details = React.memo((props: DetailsOnMap) => {
       {isOpen && (
         <div className="mt-2 bg-white shadow-lg rounded-xl p-4 transition-all duration-300 ease-in-out">
           {i18n.language === 'he' && <div><strong>{t("MapTracking.details.name")}:</strong> {destinationName}</div>}
-          {i18n.language === 'en' && <div><strong>{t("MapTracking.details.address")}:</strong> {destinationAddress}</div>}
-          {i18n.language === 'en' && <div><strong>{t("MapTracking.details.ETA")}:</strong> {eta}</div>}
-          {i18n.language === 'he' && <div><strong>{t("MapTracking.details.ETA")}:</strong> {translatedEta}</div>}
+          {i18n.language === 'en' && <div><strong>{t("MapTracking.details.address")}:</strong> {destinationAddress? destinationAddress:destinationName}</div>}
+          {eta && i18n.language === 'en' && <div><strong>{t("MapTracking.details.ETA")}:</strong> {eta}</div>}
+          {eta && i18n.language === 'he' && <div><strong>{t("MapTracking.details.ETA")}:</strong> {translatedEta}</div>}
 
-          {origin && destination && (
+          {destination && (
             <div className="mt-4">
               <ExternalNavigation origin={origin} destination={destination} />
             </div>
