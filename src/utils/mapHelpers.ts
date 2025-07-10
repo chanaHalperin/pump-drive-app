@@ -10,7 +10,7 @@ const getCoordinatesFromAddress = async (address: string): Promise<LatLng> => {
     if (data.status === "OK") {
         return data.results[0].geometry.location;
     } else {
-        throw new Error("לא ניתן למצוא את הכתובת.");
+        throw new Error("cannot get coordinates from address");
     }
 };
 
