@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 
   const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
-    const [driverId, setDriverId] = useState("");
+    const [id, setId] = useState("");
     const [password, setPassword] = useState("");
     const dispatch = useDispatch<AppDispatch>();
     const { loading, error } = useSelector((state: RootState) => state.auth);
@@ -17,9 +17,8 @@ import { useTranslation } from 'react-i18next';
   
     const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
-      console.log("Trying to login with:", driverId, password);
   
-      const result = await dispatch(loginDriver({ driverId, password }));
+      const result = await dispatch(loginDriver({ id, password }));
       if (result.meta.requestStatus === "fulfilled") {
         onSuccess?.();
       }
@@ -29,8 +28,8 @@ import { useTranslation } from 'react-i18next';
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           placeholder={t("Login.driverId")}
-          value={driverId}
-          onChange={(e) => setDriverId(e.target.value)}
+          value={id}
+          onChange={(e) => setId(e.target.value)}
           required
         />
         <Input

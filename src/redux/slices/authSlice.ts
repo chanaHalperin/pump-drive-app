@@ -10,14 +10,13 @@ const initialState: AuthState = {
 
 export const loginDriver = createAsyncThunk<
   string, 
-  { driverId: string; password: string }, 
+  { id: string; password: string }, 
   { rejectValue: string } 
 >(
   'auth/loginDriver',
   async (credentials, thunkAPI) => {
-    console.log("API URL:", import.meta.env.VITE_API_URL);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/users?driverId=${credentials.driverId}&password=${credentials.password}`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/users?id=${credentials.id}&password=${credentials.password}`);
       const data = await response.json();
       
       if (data.length > 0) {
