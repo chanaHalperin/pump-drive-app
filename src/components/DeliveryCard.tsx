@@ -1,20 +1,11 @@
 import React from 'react';
 import { LuMapPin } from "react-icons/lu";
-import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
+import type { DeliveryCardProps,Status,Statuses } from '../types/interfaces/IDeliveryCard';
 import '../redux/slices/Statuses';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-interface Status {
-    statuses: Status[];
-    id: number;
-    description: string;
-}
 
-interface Statuses {
-    status: Status;
-    statuses: Status[];
-}
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   const { location, date, status, color } = delivery;
