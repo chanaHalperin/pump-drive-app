@@ -40,7 +40,7 @@ import { useTranslation } from 'react-i18next';
           required
         />
         {error && <div className="text-red-500 text-sm">{t(`Login.${error}`)}</div>}
-        <Button type="submit" disabled={loading} className="w-full">
+        <Button onClick={handleSubmit} disabled={loading} className="w-full">
           {loading ? t("Login.loading") : t("Login.login")}
         </Button>
       </form>
