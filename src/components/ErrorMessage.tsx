@@ -1,16 +1,10 @@
 import { useTranslation } from "react-i18next";
-
-interface ErrorMessageProps {
-  message: string;
-  onRetry?: () => void;
-  color?: string; 
-  buttonText?: string; 
-}
+import type { ErrorMessageProps } from "../types/interfaces/Error";
 
 const ErrorMessage: React.FC<ErrorMessageProps> = ({
   message,
   onRetry,
-  color = "text-red-600", 
+  color = "text-red-600",
   buttonText,
 }) => {
   const { t } = useTranslation();
@@ -22,7 +16,7 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
           className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded"
           onClick={onRetry}
         >
-          {buttonText || t("retry")} 
+          {buttonText || t("retry")}
         </button>
       )}
     </div>
