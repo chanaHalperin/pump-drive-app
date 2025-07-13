@@ -1,4 +1,4 @@
-import type { Delivery } from "../../types/interfaces/IDeliveryCard";
+import type { Delivery } from "../types/interfaces/IDeliveryCard";
 
 const filterData = (state: string, data: Delivery[]) => {
     const today = new Date().toISOString().split("T")[0];
