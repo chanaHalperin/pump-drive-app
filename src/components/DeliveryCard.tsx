@@ -1,6 +1,7 @@
 import React from 'react';
 import { LuMapPin } from "react-icons/lu";
-import type { DeliveryCardProps,Status,Statuses } from '../types/interfaces/IDeliveryCard';
+import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
+import type { Status, Statuses } from '../types/interfaces/status';
 import '../redux/slices/Statuses';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';

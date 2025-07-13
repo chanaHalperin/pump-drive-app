@@ -3,11 +3,11 @@ import { useSelector } from "react-redux";
 import Loading from "../Loading";
 import { NoTransports } from "../NoTransports";
 import TransportDatePicker from "../TransportDateFilter/TransportDatePicker";
-import ErrorMessage from "./ErrorMessage";
+import ErrorMessage from "../ErrorMessage";
 import DeliveryCard from "../DeliveryCard";
 import type { Delivery } from '../..//types/interfaces/IDeliveryCard';
 import type { RootState } from "../../types/interfaces/TransportList";
-import filterData  from "./filterData";
+import filterData  from "../../utils/filterData";
 
 const TransportList = () => {
     const state = useSelector((state: RootState) => state.options.status);
