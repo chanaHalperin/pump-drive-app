@@ -3,7 +3,7 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
 import en from "./locale/En.json";
-import he from "./locale/he.json";
+import he from "./locale/He.json";
 
 const resources = {
   en: {

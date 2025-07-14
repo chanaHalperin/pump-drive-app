@@ -9,6 +9,7 @@ import type { DeliveryCardProps } from "../types/interfaces/IDeliveryCard";
 import type { Status, Statuses } from "../types/interfaces/status";
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
+  const navigation = useNavigate();
   const { location, date, status, color } = delivery;
   const localDate = new Date(date).toLocaleDateString();
   const localTime = new Date(date).toLocaleTimeString();
@@ -23,7 +24,10 @@ const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
         className="m-2 p-4 border-2 border-green-600 rounded-3xl shadow-md flex flex-row w-96 h-24"
         onClick={() => navigate(`/transport/${delivery.id}`)}
       >
-        <button className="flex-none">
+        <button
+          className="flex-none"
+          onClick={() => navigation("/map-tracking")}
+        >
           <LuMapPin className="text-green-600 text-5xl" />
           <span className="text-gray-800 text-lg">{location}</span>
         </button>
