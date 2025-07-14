@@ -295,5 +295,8 @@
     "id": "12345",
     "password": "password",
     "transportId": "transport123"
+  },
+  "drivers_api_pumps_logout": {
+    "message": "User logged out successfully"
   }
 }

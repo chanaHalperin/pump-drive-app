@@ -5,7 +5,7 @@ import type { Data } from '../../types/interfaces/Data';
 const API_URL = import.meta.env.VITE_API_URL;
 const sign='_'
 
-// POST /drivers/api/pumps/login/check
+// POST /drivers/api/pumps/login/check   🚩
 export const checkLogin = async (data: Data['user']): Promise<AxiosResponse> => {
     try {
         return await axios.post(`${API_URL}/drivers_api_pumps_login_check`, data, {
@@ -18,7 +18,7 @@ export const checkLogin = async (data: Data['user']): Promise<AxiosResponse> => 
     }
 };
 
-// POST /drivers/api/pumps/logout
+// POST /drivers/api/pumps/logout 🚩
 export const logout = async (): Promise<AxiosResponse> => {
     return await axios.post(`${API_URL}/drivers_api_pumps_logout`, {}, {
         headers: {
@@ -36,7 +36,7 @@ export const getItemsList = async (): Promise<AxiosResponse> => {
     });
 };
 
-// GET /drivers/api/pumps/driver-transport-list
+// GET /drivers/api/pumps/driver-transport-list 🚩
 export const getDriverTransportList = async (): Promise<AxiosResponse> => {
     return await axios.get(`${API_URL}/drivers_api_pumps_driver_transport_list`, {
         headers: {
