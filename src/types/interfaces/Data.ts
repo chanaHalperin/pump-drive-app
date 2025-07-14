@@ -18,9 +18,15 @@ export interface Order {
     customerName: string;
     customerPhone: string;
 }
+export interface Transport {
+    id: string;
+    driverId: string,
+    statusId: number
+}
 
 export interface Data {
     user: User;
     tracking: Tracking;
     order: Order;
+    transport: Transport;
 }

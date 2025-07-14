@@ -5,7 +5,7 @@ import type { Data } from '../../types/interfaces/Data';
 const API_URL = import.meta.env.VITE_API_URL;
 const dataName = "transportsList";
 
-export const createData = async (data: Data): Promise<AxiosResponse> => {
+export const createData = async (data: Data['order']): Promise<AxiosResponse> => {
     return await axios.post(`${API_URL}/${dataName}`, data, {
         headers: {
             'Content-Type': 'application/json',
@@ -30,7 +30,7 @@ export const getDataById = async (id: string): Promise<AxiosResponse> => {
     return await axios.get(`${API_URL}/${dataName}/${id}`);
 };
 
-export const updateData = async (id: string, data: any): Promise<AxiosResponse> => {
+export const updateData = async (id: string, data: Data['order']): Promise<AxiosResponse> => {
     return await axios.put(`${API_URL}/${dataName}/${id}`, data);
 };
 

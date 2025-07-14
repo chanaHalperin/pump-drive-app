@@ -54,7 +54,7 @@ export const changeTransportStatus = async (id: string, status: string): Promise
     return await axios.get(`${API_URL}/drivers${sign}api${sign}pumps${sign}change-transport-status/${id}/${status}`);
 };
 
-export const updateData = async (id: string, data: any): Promise<AxiosResponse> => {
+export const updateTransport = async (id: string, data: Data['transport']): Promise<AxiosResponse> => {
     return await axios.post(`${API_URL}/drivers${sign}api${sign}pumps${sign}update-transport/${id}`, data);
 };
 
