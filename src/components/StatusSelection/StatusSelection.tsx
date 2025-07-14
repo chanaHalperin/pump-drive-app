@@ -68,7 +68,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
     }
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/TransportsList/${transportId}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList/${transportId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: selectedStatus }),
