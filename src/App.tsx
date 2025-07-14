@@ -7,7 +7,7 @@ import './i18n'
 export default function App() {  
   return (
     <BrowserRouter>
-       <Suspense fallback={<Loading/>}>
+      <Suspense fallback={<Loading />}>
         <AppRouter />
       </Suspense>
     </BrowserRouter>

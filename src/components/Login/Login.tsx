@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
     const [password, setPassword] = useState("");
     const dispatch = useDispatch<AppDispatch>();
     const { loading, error } = useSelector((state: RootState) => state.auth);
-    const { t } = useTranslation(''); 
+    const { t } = useTranslation('');
   
     const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault();

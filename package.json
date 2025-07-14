@@ -16,7 +16,11 @@
     "@react-icons/all-files": "^4.1.0",
     "@reduxjs/toolkit": "^2.8.2",
     "class-variance-authority": "^0.7.1",
+<<<<<<< HEAD
     "clsx": "^2.1.1",
+=======
+    "fdir": "^6.4.6",
+>>>>>>> origin/dev
     "i18next": "^25.2.1",
     "i18next-browser-languagedetector": "^8.2.0",
     "i18next-locize-backend": "^7.0.4",
@@ -31,8 +35,12 @@
     "react-redux": "^9.2.0",
     "react-router-dom": "^6.23.0",
     "redux": "^5.0.1",
+<<<<<<< HEAD
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7"
+=======
+    "tailwind-merge": "^3.3.1"
+>>>>>>> origin/dev
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",
