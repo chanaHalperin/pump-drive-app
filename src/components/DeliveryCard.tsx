@@ -1,6 +1,6 @@
 import React from 'react';
 import { LuMapPin } from "react-icons/lu";
-import type { DeliveryCardProps } from '../types/interfaces/IDeliveryCard';
+import type { DeliveryCardProps } from '../types/interfaces/DeliveryCard';
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   const { location, date, status, color } = delivery;

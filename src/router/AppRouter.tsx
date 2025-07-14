@@ -4,6 +4,8 @@ import { lazy } from 'react'
 import NavigationTester from '../components/NavigationTester'
 import Login from '../components/Login/Login'
 import TransportsList from '../components/Transport/TransportsList'
+import TransportButtons from '../components/TransportButtons';
+
 
 const ArchiveTransports = lazy(() => import('../components/Transport/ArchiveTransports'))
 const Transport = lazy(() => import('../components/Transport/Transport'))
@@ -26,6 +28,7 @@ export default function AppRouter() {
         <Route path="/map-tracking" element={<MapTracking />} />
         <Route path="/doc-displayer" element={<DocDisplayer />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/transport-buttons" element={<TransportButtons status={2} />} />
     </Routes>
   )
 }

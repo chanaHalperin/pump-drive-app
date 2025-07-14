@@ -14,6 +14,7 @@ export default function NavigationTester() {
         <li><Link to="/doc-displayer">/doc-displayer</Link></li>
         <li><Link to="/privacy-policy">/privacy-policy</Link></li>
         <li><Link to="/status-selection">/status-selection popup</Link></li>
+        <li><Link to="/transport-buttons">/transport-buttons</Link></li>
       </ul>
     </div>
   )
