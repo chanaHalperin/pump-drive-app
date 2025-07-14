@@ -42,8 +42,12 @@ const UpdateTransport: React.FC = () => {
 
         setTransport(transportData);
         setPumps(pumpsData);
-      } catch (e: any) {
-        setError(e.message || 'Error');
+      } catch (e: unknown) {
+        if (e instanceof Error) {
+          setError(e.message);
+        } else {
+          setError('Unknown error occurred');
+        }
       }
     }
 
@@ -67,8 +71,12 @@ const UpdateTransport: React.FC = () => {
 
       if (!res.ok) throw new Error('Failed to save transport');
       navigate('/transport');
-    } catch (e: any) {
-      setError(e.message);
+    } catch (e: unknown) {
+        if (e instanceof Error) {
+          setError(e.message);
+        } else {
+          setError('Unknown error occurred');
+        }
     } finally {
       setSaving(false);
     }
@@ -77,7 +85,7 @@ const UpdateTransport: React.FC = () => {
   if (!transport) return <Loading />;
   if (saving) return <Loading />;
   if (error) return <div className="text-red-500 text-center p-4">{error}</div>;
-  
+
   return (
     <div className="max-w-md mx-auto p-4 bg-white shadow-md rounded-lg border border-gray-200 mt-6">
       <h2 className="text-xl font-semibold text-gray-800 mb-4 border-b pb-2 text-center">עדכון פרטי הובלה</h2>
