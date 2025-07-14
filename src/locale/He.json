@@ -1,6 +1,16 @@
 {
   "CompanyLogin": {},
-  "Login": {},
+  "Login": {
+    "loginDrivers": "כניסת נהגים",
+        "byClickingLoginYouAgreeTo": "בלחיצה על התחברות, את/ה מאשר/ת את",
+        "privacyPolicy": "מדיניות הפרטיות",
+        "driverId": "מספר זהות נהג",
+        "password": "סיסמה",
+        "login": "התחברות",
+        "loading": "טוען...",
+        "Invalid credentials": "פרטי התחברות לא נכונים",
+        "Network error": "שגיאת רשת, נסה שוב"
+  },
   "TransportsList": {
     "ErrorMessage": {
       "retry": "נסה שוב",
