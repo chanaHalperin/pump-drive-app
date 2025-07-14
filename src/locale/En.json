@@ -102,5 +102,24 @@
     "Today": "Today",
     "Open": "Open",
     "Archived": "Archived"
+  },
+  "MapTracking": {
+    "details": {
+      "title": "Details and Navigation",
+      "address": "address",
+      "name": "name",
+      "ETA": "ETA"
+    },
+    "ExternalNavigation": {
+      "googleMaps": "Open in Google Maps",
+      "waze": "Open in Waze",
+      "startNavigation": "Start Navigation"
+    },
+    "error": {
+      "noLocation": "No location available, Please enable location.",
+      "permissionDenied": "Please allow location access.",
+      "continueFromDefault": "Continuing anyway.",
+      "failConvertAddress": "Failed to convert address to coordinates."
+    }
   }
 }
