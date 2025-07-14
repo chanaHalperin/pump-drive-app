@@ -1,7 +1,32 @@
 {
   "CompanyLogin": {},
-  "Login": {},
-  "TransportsList": {},
+  "Login": {
+    "loginDrivers": "Login Drivers",
+      "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
+      "privacyPolicy": "privacy policy",
+      "driverId": "Driver ID",
+      "password": "Password",
+      "login": "Login",
+      "loading": "Loading...",
+      "Invalid credentials": "Invalid credentials",
+      "Network error": "Network error"
+  },
+  "TransportsList": {
+    "ErrorMessage": {
+      "retry": "retry",
+      "no_transports_found": "No transports found.",
+      "loading": "Loading...",
+      "error": "An error occurred.",
+      "error_not_found": "Resource not found (404)",
+      "error_unauthorized": "Unauthorized (401)",
+      "error_server": "Server error (500)",
+      "error_unexpected": "Unexpected error: {{status}}",
+      "error_parse": "Error parsing data from server",
+      "error_format": "The format received from the server is invalid",
+      "error_network": "Unable to connect to the server. Check network connection.",
+      "error_loading": "Error loading data"
+    }
+  },
   "ArchiveTransports": {},
   "Transport": {},
   "UpdateTransport": {},
@@ -83,5 +108,7 @@
       "continueFromDefault": "Continuing anyway.",
       "failConvertAddress": "Failed to convert address to coordinates."
     }
+=======
+>>>>>>> 441397c41df04cfe967375f0ed1fc659473f7d2c
   }
 }

@@ -1,7 +1,32 @@
 {
   "CompanyLogin": {},
-  "Login": {},
-  "TransportsList": {},
+  "Login": {
+    "loginDrivers": "כניסת נהגים",
+        "byClickingLoginYouAgreeTo": "בלחיצה על התחברות, את/ה מאשר/ת את",
+        "privacyPolicy": "מדיניות הפרטיות",
+        "driverId": "מספר זהות נהג",
+        "password": "סיסמה",
+        "login": "התחברות",
+        "loading": "טוען...",
+        "Invalid credentials": "פרטי התחברות לא נכונים",
+        "Network error": "שגיאת רשת, נסה שוב"
+  },
+  "TransportsList": {
+    "ErrorMessage": {
+      "retry": "נסה שוב",
+      "no_transports_found": "לא נמצאו שיבוצים.",
+      "loading": "טוען...",
+      "error": "אירעה שגיאה.",
+      "error_not_found": "המשאב לא נמצא (404)",
+      "error_unauthorized": "אין הרשאה (401)",
+      "error_server": "שגיאת שרת (500)",
+      "error_unexpected": "שגיאה לא צפויה: {{status}}",
+      "error_parse": "שגיאה בפענוח נתונים מהשרת",
+      "error_format": "הפורמט שהתקבל מהשרת אינו תקין",
+      "error_network": "לא ניתן להתחבר לשרת. בדוק חיבור רשת.",
+      "error_loading": "שגיאה בטעינת נתונים"
+    }
+  },
   "ArchiveTransports": {},
   "Transport": {},
   "UpdateTransport": {},
@@ -91,5 +116,7 @@
       "min": "דקה",
       "mins": "דקות"
     }
+=======
+>>>>>>> 441397c41df04cfe967375f0ed1fc659473f7d2c
   }
 }
