@@ -29,7 +29,19 @@
   },
   "ArchiveTransports": {},
   "Transport": {},
-  "UpdateTransport": {},
+  "UpdateTransport": {
+      "title": "עדכון פרטי הובלה",
+      "quantity": "כמות בטון (במ\"ק):",
+      "pump": "משאבה:",
+      "selectPump": "בחר משאבה",
+      "rubberHose": "אורך צינור גומי:",
+      "waiting": "זמן המתנה:",
+      "transfer": "זמן העברה:",
+      "vibrationAmount": "רטט:",
+      "driverNotes": "הערות לנהג:",
+      "save": "שמור שינויים",
+      "saving": "שומר..."
+  },
   "MapTracking": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {

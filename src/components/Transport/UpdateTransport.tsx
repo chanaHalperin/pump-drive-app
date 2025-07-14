@@ -1,39 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import Loading from '../Loading';
-import { useNavigate, useParams } from 'react-router-dom';
-
-interface Transport {
-  id: string;
-  quantity: number;
-  pump: string;
-  rubberHose: string;
-  waiting: string;
-  transfer: string;
-  vibrationAmount: string;
-  driverNotes: string;
-}
-
-interface Pump {
-  id: string;
-  name: string;
-}
+import { useNavigate } from 'react-router-dom';
+import type {Transport, Pump} from '../../types/interfaces/updateTransport';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../../redux/store/srore';
+import { useTranslation } from 'react-i18next';
 
 const UpdateTransport: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const id = useSelector((state: RootState) => state.transport.id);
   const [transport, setTransport] = useState<Transport | null>(null);
   const [pumps, setPumps] = useState<Pump[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const { t } = useTranslation('updateTransport');
 
   const navigate = useNavigate();
 
-  // טוען את הפרטים של הטרנספורט וה־pumps
   useEffect(() => {
     async function loadData() {
       try {
         const [transportRes, pumpsRes] = await Promise.all([
-          fetch(`http://localhost:5000/transportsList/${id}`),
-          fetch(`http://localhost:5000/pumps`)
+            fetch(`${import.meta.env.VITE_API_URL}/transportsList/${id}`),
+            fetch(`${import.meta.env.VITE_API_URL}/pumps`)
         ]);
         if (!transportRes.ok || !pumpsRes.ok) throw new Error('Failed to load data');
 
@@ -63,7 +51,7 @@ const UpdateTransport: React.FC = () => {
     if (!transport) return;
     setSaving(true);
     try {
-      const res = await fetch(`http://localhost:5000/transportsList/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(transport),
@@ -88,11 +76,11 @@ const UpdateTransport: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto p-4 bg-white shadow-md rounded-lg border border-gray-200 mt-6">
-      <h2 className="text-xl font-semibold text-gray-800 mb-4 border-b pb-2 text-center">עדכון פרטי הובלה</h2>
+      <h2 className="text-xl font-semibold text-gray-800 mb-4 border-b pb-2 text-center">{t("title")}</h2>
   
       <div className="grid grid-cols-1 gap-3">
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">כמות בטון (במ"ק):</span>
+          <span className="mb-1 text-gray-700">{t("quantity")}</span>
           <input
             type="number"
             value={transport.quantity}
@@ -102,13 +90,13 @@ const UpdateTransport: React.FC = () => {
         </label>
   
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">משאבה:</span>
+          <span className="mb-1 text-gray-700">{t("pump")}</span>
           <select
             value={transport.pump}
             onChange={(e) => handleChange('pump', e.target.value)}
             className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            <option value="">בחר משאבה</option>
+            <option value="">{t("selectPump")}</option>
             {pumps.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -118,7 +106,7 @@ const UpdateTransport: React.FC = () => {
         </label>
   
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">אורך צינור גומי:</span>
+          <span className="mb-1 text-gray-700">{t("rubberHose")}</span>
           <input
             type="text"
             value={transport.rubberHose}
@@ -128,7 +116,7 @@ const UpdateTransport: React.FC = () => {
         </label>
   
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">זמן המתנה:</span>
+          <span className="mb-1 text-gray-700">{t("waiting")}</span>
           <input
             type="text"
             value={transport.waiting}
@@ -138,7 +126,7 @@ const UpdateTransport: React.FC = () => {
         </label>
   
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">זמן העברה:</span>
+          <span className="mb-1 text-gray-700">{t("transfer")}</span>
           <input
             type="text"
             value={transport.transfer}
@@ -148,7 +136,7 @@ const UpdateTransport: React.FC = () => {
         </label>
   
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">רטט:</span>
+          <span className="mb-1 text-gray-700">{t("vibrationAmount")}</span>
           <input
             type="text"
             value={transport.vibrationAmount}
@@ -158,7 +146,7 @@ const UpdateTransport: React.FC = () => {
         </label>
   
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">הערות לנהג:</span>
+          <span className="mb-1 text-gray-700">{t("driverNotes")}</span>
           <textarea
             value={transport.driverNotes}
             onChange={(e) => handleChange('driverNotes', e.target.value)}
@@ -172,7 +160,7 @@ const UpdateTransport: React.FC = () => {
           disabled={saving}
           className="bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition disabled:opacity-50"
         >
-          {saving ? 'שומר...' : 'שמור שינויים'}
+          {saving ? t("saving") : t("save")}
         </button>
       </div>
     </div>

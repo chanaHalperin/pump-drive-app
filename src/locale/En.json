@@ -29,7 +29,19 @@
   },
   "ArchiveTransports": {},
   "Transport": {},
-  "UpdateTransport": {},
+  "UpdateTransport": {
+    "title": "Update Transport Details",
+    "quantity": "Concrete Quantity (m³):",
+    "pump": "Pump:",
+    "selectPump": "Select pump",
+    "rubberHose": "Rubber hose length:",
+    "waiting": "Waiting time:",
+    "transfer": "Transfer time:",
+    "vibrationAmount": "Vibration:",
+    "driverNotes": "Driver notes:",
+    "save": "Save Changes",
+    "saving": "Saving..."
+  },
   "MapTracking": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
