@@ -30,7 +30,6 @@
   "ArchiveTransports": {},
   "Transport": {},
   "UpdateTransport": {},
-  "MapTracking": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "מדיניות פרטיות",
@@ -90,5 +89,32 @@
     "Today": "היום",
     "Open": "פתוחים",
     "Archived": "ארכיון"
+  },
+  "MapTracking": {
+    "details": {
+      "title": "פרטים וניווט",
+      "address": "כתובת",
+      "name": "שם",
+      "ETA": "זמן הגעה משוער"
+    },
+    "ExternalNavigation": {
+      "googleMaps": "פתח במפות גוגל",
+      "waze": "פתח בוויז",
+      "startNavigation": "התחל ניווט"
+    },
+    "error": {
+      "noLocation": "אין מיקום זמין, אנא אפשר שירותי מיקום.",
+      "permissionDenied": "אנא אפשר גישה למיקום.",
+      "continueFromDefault": "המשך בכל זאת.",
+      "failConvertAddress": "נכשל בהמרת כתובת לקואורדינטות."
+    },
+    "time": {
+      "day": "יום",
+      "days": "ימים",
+      "hour": "שעה",
+      "hours": "שעות",
+      "min": "דקה",
+      "mins": "דקות"
+    }
   }
 }
