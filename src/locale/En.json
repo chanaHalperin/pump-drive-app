@@ -1,8 +1,7 @@
 {
-<<<<<<< HEAD
-    "CompanyLogin": {},
+  "CompanyLogin": {},
   "Login": {
-      "loginDrivers": "Login Drivers",
+    "loginDrivers": "Login Drivers",
       "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
       "privacyPolicy": "privacy policy",
       "driverId": "Driver ID",
@@ -12,10 +11,6 @@
       "Invalid credentials": "Invalid credentials",
       "Network error": "Network error"
   },
-  "TransportsList": {},
-=======
-  "CompanyLogin": {},
-  "Login": {},
   "TransportsList": {
     "ErrorMessage": {
       "retry": "retry",
@@ -32,7 +27,6 @@
       "error_loading": "Error loading data"
     }
   },
->>>>>>> origin/dev
   "ArchiveTransports": {},
   "Transport": {},
   "UpdateTransport": {},
