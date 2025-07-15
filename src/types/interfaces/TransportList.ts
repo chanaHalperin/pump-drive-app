@@ -1,5 +1,5 @@
 export interface RootState {
-    options: {
-        status: 'today' | 'opens' | 'archive';
-    };
+  options: {
+    status: "today" | "opens" | "archive";
+  };
 }

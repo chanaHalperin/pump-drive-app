@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, useState } from "react";
+
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+
 import type { RootState } from "../redux/store/srore";
-import getCoordinatesFromAddress from '../utils/mapHelpers';
-import type { PointOnMap } from '../types/interfaces/MapTracking';
-import { useTranslation } from 'react-i18next';
+import type { PointOnMap } from "../types/interfaces/MapTracking";
+import getCoordinatesFromAddress from "../utils/mapHelpers";
 
 const useTransportCoordinates = () => {
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
@@ -16,9 +18,9 @@ const useTransportCoordinates = () => {
   const [destinationName, setDestinationName] = useState("");
 
   useEffect(() => {
-    const fetchCoordinates  = async () => {
+    const fetchCoordinates = async () => {
       try {
-        const t = transports.find(t => t.id === transportId);
+        const t = transports.find((t) => t.id === transportId);
         if (!t) return;
 
         const destCoords = await getCoordinatesFromAddress(t.destination);
@@ -26,7 +28,7 @@ const useTransportCoordinates = () => {
         setDestination(destCoords);
         setDestinationName(t.destination || "");
       } catch {
-        setError(t('MapTracking.error.failConvertAddress'));
+        setError(t("MapTracking.error.failConvertAddress"));
       } finally {
         setLoading(false);
       }

@@ -27,18 +27,17 @@ export const loginDriver = createAsyncThunk<
     } catch (_error) { // eslint-disable-line @typescript-eslint/no-unused-vars
       return thunkAPI.rejectWithValue('Network error');
     }
-  }
-);
+});
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     logout(state) {
       state.token = null;
       state.error = null;
       state.loading = false;
-      localStorage.removeItem('token');
+      localStorage.removeItem("token");
     },
   },
   extraReducers: (builder) => {
@@ -47,14 +46,17 @@ const authSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(loginDriver.fulfilled, (state, action: PayloadAction<string>) => {
-        state.loading = false;
-        state.token = action.payload;
-        localStorage.setItem('token', action.payload);
-      })
+      .addCase(
+        loginDriver.fulfilled,
+        (state, action: PayloadAction<string>) => {
+          state.loading = false;
+          state.token = action.payload;
+          localStorage.setItem("token", action.payload);
+        },
+      )
       .addCase(loginDriver.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || 'Unknown error';
+        state.error = action.payload || "Unknown error";
       });
   },
 });

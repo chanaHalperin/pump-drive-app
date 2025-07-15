@@ -1,6 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
-import type { Transport } from '../../types/interfaces/transport';
+import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+
+import type { Transport } from "../../types/interfaces/transport";
 
 const mockTransportList: Transport[] = [
   {
@@ -66,40 +67,50 @@ const mockTransportList: Transport[] = [
     origin: "רחוב עמק החולה 24, מודיעין",
     destination: "רחוב ויצמן 3, עכו",
     date: new Date("2025-06-17"),
-  }
+  },
 ];
 
 interface TransportState {
-    transportList: Transport[];
+  transportList: Transport[];
 }
 const initialState: TransportState = {
-    transportList: mockTransportList,
+  transportList: mockTransportList,
 };
 const transportListSlice = createSlice({
-    name: 'transportList',
-    initialState,
-    reducers: {
-        addTransport: (state, action: PayloadAction<Transport>) => {
-            state.transportList.push(action.payload);
-        },
-        updateTransport: (state, action: PayloadAction<Transport>) => {
-            const index = state.transportList.findIndex(t => t.id === action.payload.id);
-            if (index !== -1) {
-                state.transportList[index] = action.payload;
-            }
-        },
-        deleteTransport: (state, action: PayloadAction<string>) => {
-            state.transportList = state.transportList.filter(t => t.id !== action.payload);
-        },
-        createTransportList: (state, action: PayloadAction<Transport[]>) => {
-            state.transportList = action.payload;
-        },
-        readTranspotrList: (state) => {
-            return state;
-        }
+  name: "transportList",
+  initialState,
+  reducers: {
+    addTransport: (state, action: PayloadAction<Transport>) => {
+      state.transportList.push(action.payload);
     },
+    updateTransport: (state, action: PayloadAction<Transport>) => {
+      const index = state.transportList.findIndex(
+        (t) => t.id === action.payload.id,
+      );
+      if (index !== -1) {
+        state.transportList[index] = action.payload;
+      }
+    },
+    deleteTransport: (state, action: PayloadAction<string>) => {
+      state.transportList = state.transportList.filter(
+        (t) => t.id !== action.payload,
+      );
+    },
+    createTransportList: (state, action: PayloadAction<Transport[]>) => {
+      state.transportList = action.payload;
+    },
+    readTranspotrList: (state) => {
+      return state;
+    },
+  },
 });
 
-export const { addTransport, updateTransport, deleteTransport, createTransportList, readTranspotrList } = transportListSlice.actions;
+export const {
+  addTransport,
+  updateTransport,
+  deleteTransport,
+  createTransportList,
+  readTranspotrList,
+} = transportListSlice.actions;
 
 export default transportListSlice.reducer;

@@ -1,10 +1,15 @@
 import type React from "react";
+
 import refresh from "../assets/images/Refresh arrow.png";
 
 type RefreshButtonProps = {
-    onRefresh: () => void;
+  onRefresh: () => void;
 };
 
-export const RefreshButton = ({ onRefresh }: RefreshButtonProps) =>{
-    return <button onClick={onRefresh}><img className='w-[5vw] m-20' src={refresh}/></button>
-}
+export const RefreshButton = ({ onRefresh }: RefreshButtonProps) => {
+  return (
+    <button onClick={onRefresh}>
+      <img className="w-[5vw] m-20" src={refresh} />
+    </button>
+  );
+};
