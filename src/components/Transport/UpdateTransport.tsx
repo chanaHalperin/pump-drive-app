@@ -1,31 +1,23 @@
 import React, { useEffect, useState } from "react";
+
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import { Label } from "../../components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/select";
+import { Textarea } from "../../components/ui/textarea";
 import type { RootState } from "../../redux/store/srore";
 import type { Pump, Transport } from "../../types/interfaces/updateTransport";
 import Loading from "../Loading";
-
-import {
-  Input,
-} from "../../components/ui/input";
-import {
-  Textarea,
-} from "../../components/ui/textarea";
-import {
-  Button,
-} from "../../components/ui/button";
-import {
-  Label,
-} from "../../components/ui/label";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "../../components/ui/select";
 
 const UpdateTransport: React.FC = () => {
   const id = useSelector((state: RootState) => state.transport.id);
@@ -105,9 +97,7 @@ const UpdateTransport: React.FC = () => {
             id="quantity"
             type="number"
             value={transport.quantity}
-            onChange={(e) =>
-              handleChange("quantity", Number(e.target.value))
-            }
+            onChange={(e) => handleChange("quantity", Number(e.target.value))}
           />
         </div>
 
@@ -167,9 +157,7 @@ const UpdateTransport: React.FC = () => {
           <Input
             type="text"
             value={transport.vibrationAmount}
-            onChange={(e) =>
-              handleChange("vibrationAmount", e.target.value)
-            }
+            onChange={(e) => handleChange("vibrationAmount", e.target.value)}
           />
         </div>
 
@@ -178,18 +166,14 @@ const UpdateTransport: React.FC = () => {
           <Label>{t("UpdateTransport.driverNotes")}</Label>
           <Textarea
             value={transport.driverNotes}
-            onChange={(e) =>
-              handleChange("driverNotes", e.target.value)
-            }
+            onChange={(e) => handleChange("driverNotes", e.target.value)}
             rows={2}
           />
         </div>
 
         {/* Save Button */}
         <Button onClick={handleSave} disabled={saving}>
-          {saving
-            ? t("UpdateTransport.saving")
-            : t("UpdateTransport.save")}
+          {saving ? t("UpdateTransport.saving") : t("UpdateTransport.save")}
         </Button>
       </div>
     </div>
