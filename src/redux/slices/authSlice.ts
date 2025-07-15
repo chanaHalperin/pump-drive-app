@@ -1,30 +1,29 @@
 import type { AuthState } from '../../types/interfaces/auth';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import type {PayloadAction} from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import { checkLogin } from '../../services/api/Mock';
 
 const initialState: AuthState = {
-  token:  localStorage.getItem('token'),
+  token: localStorage.getItem('token'),
   loading: false,
   error: null,
 };
 
 export const loginDriver = createAsyncThunk<
-  string, 
-  { id: string; password: string }, 
-  { rejectValue: string } 
+  string,
+  { id: string; password: string },
+  { rejectValue: string }
 >(
   'auth/loginDriver',
   async (credentials, thunkAPI) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/users?id=${credentials.id}&password=${credentials.password}`);
-      const data = await response.json();
-      
-      if (data.length > 0) {
-        return data[0].token; 
+      const response = await checkLogin(credentials);
+      if (response) {
+        return response;
       } else {
         return thunkAPI.rejectWithValue('Invalid credentials');
       }
-      
+
     } catch (_error) { // eslint-disable-line @typescript-eslint/no-unused-vars
       return thunkAPI.rejectWithValue('Network error');
     }
