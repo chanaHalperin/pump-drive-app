@@ -4,7 +4,7 @@ import AppRouter from './router/AppRouter'
 import Loading from './components/Loading'
 import './i18n'
 
-export default function App() {  
+export default function App() {
   return (
     <BrowserRouter>
       <Suspense fallback={<Loading />}>

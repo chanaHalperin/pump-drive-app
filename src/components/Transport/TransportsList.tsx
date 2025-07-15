@@ -7,7 +7,8 @@ import ErrorMessage from "../ErrorMessage";
 import DeliveryCard from "../DeliveryCard";
 import type { Delivery } from '../..//types/interfaces/IDeliveryCard';
 import type { RootState } from "../../types/interfaces/TransportList";
-import filterData  from "../../utils/filterData";
+import filterData from "../../utils/filterData";
+import { getDriverTransportList } from "../../services/api/Mock";
 
 const TransportList = () => {
     const state = useSelector((state: RootState) => state.options.status);
@@ -18,20 +19,21 @@ const TransportList = () => {
     const fetchAndFilterTransports = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList`);
-            if (!res.ok) setError("Failed to fetch transports");
-
-            const data: Delivery[] = await res.json();
-
+            const res = await getDriverTransportList();
+            if (res.status !== 200) {
+                setError("Failed to fetch transports");
+                return;
+            }
+            const data: Delivery[] = res.data;
             const filtered = filterData(state, data);
             setFiltered(filtered);
-
         } catch (error) {
             setError(error instanceof Error ? error.message : "An unexpected error occurred");
         } finally {
             setLoading(false);
         }
     };
+
 
     useEffect(() => {
         fetchAndFilterTransports();
