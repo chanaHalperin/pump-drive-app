@@ -1,6 +1,6 @@
 export interface ErrorMessageProps {
   message: string;
   onRetry?: () => void;
-  color?: string; 
-  buttonText?: string; 
+  color?: string;
+  buttonText?: string;
 }

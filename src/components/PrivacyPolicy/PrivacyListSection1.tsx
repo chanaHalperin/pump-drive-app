@@ -1,5 +1,6 @@
-import { PrivacySection, PrivacyList } from "./PrivacySubComponents";
 import { useTranslation } from "react-i18next";
+
+import { PrivacyList, PrivacySection } from "./PrivacySubComponents";
 
 const PrivacyListSection1 = () => {
   const { t } = useTranslation();
