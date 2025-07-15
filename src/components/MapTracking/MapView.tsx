@@ -1,9 +1,10 @@
 import {
+  DirectionsRenderer,
+  DirectionsService,
   GoogleMap,
   Marker,
-  DirectionsService,
-  DirectionsRenderer,
 } from "@react-google-maps/api";
+
 import type { MapViewProps } from "../../types/interfaces/MapTracking";
 
 const containerStyle = {

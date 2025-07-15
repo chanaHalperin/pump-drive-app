@@ -1,8 +1,10 @@
-import { BrowserRouter } from 'react-router-dom'
-import { Suspense } from 'react'
-import AppRouter from './router/AppRouter'
-import Loading from './components/Loading'
-import './i18n'
+import { Suspense } from "react";
+
+import { BrowserRouter } from "react-router-dom";
+
+import Loading from "./components/Loading";
+import "./i18n";
+import AppRouter from "./router/AppRouter";
 
 export default function App() {
   return (
@@ -11,5 +13,5 @@ export default function App() {
         <AppRouter />
       </Suspense>
     </BrowserRouter>
-  )
+  );
 }

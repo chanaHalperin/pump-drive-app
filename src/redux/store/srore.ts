@@ -6,6 +6,7 @@ import authReducer from '../slices/authSlice';
 import optionsReducer from '../slices/OptionBarSelected';
 import transportReducer from '../slices/transportSlice';
 
+
 export const store = configureStore({
   reducer: {
     status: statusesReducer,
