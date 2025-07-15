@@ -6,17 +6,23 @@ import type { Data } from "../../types/interfaces/Data";
 const API_URL = import.meta.env.VITE_API_URL;
 const sign = "_";
 
-export const checkLogin = async (data: Data['user']): Promise<string | false> => {
-    try {
-        const response: AxiosResponse<{ token: string }> = await axios.post(`${API_URL}/drivers${sign}api${sign}pumps${sign}login-check`, data, {
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        });
-        return response.data.token;
-    } catch {
-        return false;
-    }
+export const checkLogin = async (
+  data: Data["user"],
+): Promise<string | false> => {
+  try {
+    const response: AxiosResponse<{ token: string }> = await axios.post(
+      `${API_URL}/drivers${sign}api${sign}pumps${sign}login-check`,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+    return response.data.token;
+  } catch {
+    return false;
+  }
 };
 
 export const logout = async (): Promise<AxiosResponse> => {

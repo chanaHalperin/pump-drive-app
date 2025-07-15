@@ -5,9 +5,9 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { updateTransport } from "../../redux/slices/TransportList";
 import type { RootState } from "../../redux/store/srore";
+import { changeTransportStatus } from "../../services/api/Mock";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
-import { changeTransportStatus } from "../../services/api/Mock";
 
 interface StatusSelectionProps {
   onClose: () => void;
@@ -76,7 +76,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
 
     try {
       const res = changeTransportStatus(transportId, String(selectedStatus));
-      if(!res) {
+      if (!res) {
         showToast(t("StatusSelection.errors.updateFailed"));
         return;
       }

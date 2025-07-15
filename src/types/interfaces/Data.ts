@@ -1,6 +1,6 @@
 export interface User {
-    id: string;
-    password: string;
+  id: string;
+  password: string;
 }
 export interface Tracking {
   lat: number;
