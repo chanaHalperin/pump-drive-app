@@ -1,16 +1,12 @@
 import React from "react";
 
 import { LuMapPin } from "react-icons/lu";
-<<<<<<< HEAD
-import type { DeliveryCardProps } from '../types/interfaces/DeliveryCard';
-=======
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import "../redux/slices/Statuses";
-import type { DeliveryCardProps } from "../types/interfaces/IDeliveryCard";
+import type { DeliveryCardProps } from "../types/interfaces/DeliveryCard";
 import type { Status, Statuses } from "../types/interfaces/status";
->>>>>>> efc9f6eb26d43f7288a2f8d9cfba36a5f0b66de8
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
   const navigation = useNavigate();
