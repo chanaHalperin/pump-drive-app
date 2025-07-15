@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import { useDispatch } from 'react-redux';
-import { setSelectedDates } from '../../redux/slices/TransportSelectedDates';
+import React, { useState } from "react";
+
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { useDispatch } from "react-redux";
+
+import { setSelectedDates } from "../../redux/slices/TransportSelectedDates";
 
 const TransportDatePicker: React.FC = () => {
   const dispatch = useDispatch();
   const [isRange, setIsRange] = useState(false);
   const [singleDate, setSingleDate] = useState<Date | null>(null);
-  const [rangeDates, setRangeDates] = useState<[Date | null, Date | null]>([null, null]);
+  const [rangeDates, setRangeDates] = useState<[Date | null, Date | null]>([
+    null,
+    null,
+  ]);
 
   const handleSingleChange = (date: Date | null) => {
     setSingleDate(date);
@@ -36,7 +41,7 @@ const TransportDatePicker: React.FC = () => {
         />
         <span>Select a date range</span>
       </label>
-  
+
       {isRange ? (
         <DatePicker
           selectsRange
@@ -60,6 +65,6 @@ const TransportDatePicker: React.FC = () => {
       )}
     </div>
   );
-}
+};
 
 export default TransportDatePicker;
