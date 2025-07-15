@@ -5,6 +5,7 @@ import { updateTransport } from "../../redux/slices/TransportList";
 import { useTranslation } from "react-i18next";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
+import { changeTransportStatus } from "../../services/api/Mock";
 
 interface StatusSelectionProps {
   onClose: () => void;
@@ -68,15 +69,9 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
     }
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList/${transportId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: selectedStatus }),
-      });
-
-      if (!res.ok) {
-        const errorText = await res.text();
-        showToast(t("StatusSelection.errors.server", { status: res.status, error: errorText }));
+      const res = changeTransportStatus(transportId, String(selectedStatus));
+      if(!res) {
+        showToast(t("StatusSelection.errors.updateFailed"));
         return;
       }
 
