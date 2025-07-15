@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -8,14 +7,33 @@ import type { RootState } from "../../redux/store/srore";
 import type { Pump, Transport } from "../../types/interfaces/updateTransport";
 import Loading from "../Loading";
 
+import {
+  Input,
+} from "../../components/ui/input";
+import {
+  Textarea,
+} from "../../components/ui/textarea";
+import {
+  Button,
+} from "../../components/ui/button";
+import {
+  Label,
+} from "../../components/ui/label";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "../../components/ui/select";
+
 const UpdateTransport: React.FC = () => {
   const id = useSelector((state: RootState) => state.transport.id);
   const [transport, setTransport] = useState<Transport | null>(null);
   const [pumps, setPumps] = useState<Pump[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const { t } = useTranslation("");
-
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -63,11 +81,7 @@ const UpdateTransport: React.FC = () => {
       if (!res.ok) throw new Error("Failed to save transport");
       navigate("/transport");
     } catch (e: unknown) {
-      if (e instanceof Error) {
-        setError(e.message);
-      } else {
-        setError("Unknown error occurred");
-      }
+      setError(e instanceof Error ? e.message : "Unknown error occurred");
     } finally {
       setSaving(false);
     }
@@ -78,109 +92,105 @@ const UpdateTransport: React.FC = () => {
   if (error) return <div className="text-red-500 text-center p-4">{error}</div>;
 
   return (
-    <div className="max-w-md mx-auto p-4 bg-white shadow-md rounded-lg border border-gray-200 mt-6">
-      <h2 className="text-xl font-semibold text-gray-800 mb-4 border-b pb-2 text-center">
+    <div className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-6 mt-6 border border-gray-200">
+      <h2 className="text-2xl font-bold text-center text-gray-800 border-b pb-2">
         {t("UpdateTransport.title")}
       </h2>
 
-      <div className="grid grid-cols-1 gap-3">
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.quantity")}
-          </span>
-          <input
+      <div className="space-y-4">
+        {/* Quantity */}
+        <div className="grid gap-1.5">
+          <Label htmlFor="quantity">{t("UpdateTransport.quantity")}</Label>
+          <Input
+            id="quantity"
             type="number"
             value={transport.quantity}
-            onChange={(e) => handleChange("quantity", Number(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              handleChange("quantity", Number(e.target.value))
+            }
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.pump")}
-          </span>
-          <select
+        {/* Pump */}
+        <div className="grid gap-1.5">
+          <Label>{t("UpdateTransport.pump")}</Label>
+          <Select
             value={transport.pump}
-            onChange={(e) => handleChange("pump", e.target.value)}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            onValueChange={(value) => handleChange("pump", value)}
           >
-            <option value="">{t("UpdateTransport.selectPump")}</option>
-            {pumps.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger>
+              <SelectValue placeholder={t("UpdateTransport.selectPump")} />
+            </SelectTrigger>
+            <SelectContent>
+              {pumps.map((p) => (
+                <SelectItem key={p.id} value={p.id}>
+                  {p.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.rubberHose")}
-          </span>
-          <input
+        {/* Rubber Hose */}
+        <div className="grid gap-1.5">
+          <Label>{t("UpdateTransport.rubberHose")}</Label>
+          <Input
             type="text"
             value={transport.rubberHose}
             onChange={(e) => handleChange("rubberHose", e.target.value)}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.waiting")}
-          </span>
-          <input
+        {/* Waiting */}
+        <div className="grid gap-1.5">
+          <Label>{t("UpdateTransport.waiting")}</Label>
+          <Input
             type="text"
             value={transport.waiting}
             onChange={(e) => handleChange("waiting", e.target.value)}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.transfer")}
-          </span>
-          <input
+        {/* Transfer */}
+        <div className="grid gap-1.5">
+          <Label>{t("UpdateTransport.transfer")}</Label>
+          <Input
             type="text"
             value={transport.transfer}
             onChange={(e) => handleChange("transfer", e.target.value)}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.vibrationAmount")}
-          </span>
-          <input
+        {/* Vibration Amount */}
+        <div className="grid gap-1.5">
+          <Label>{t("UpdateTransport.vibrationAmount")}</Label>
+          <Input
             type="text"
             value={transport.vibrationAmount}
-            onChange={(e) => handleChange("vibrationAmount", e.target.value)}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              handleChange("vibrationAmount", e.target.value)
+            }
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col text-sm">
-          <span className="mb-1 text-gray-700">
-            {t("UpdateTransport.driverNotes")}
-          </span>
-          <textarea
+        {/* Driver Notes */}
+        <div className="grid gap-1.5">
+          <Label>{t("UpdateTransport.driverNotes")}</Label>
+          <Textarea
             value={transport.driverNotes}
-            onChange={(e) => handleChange("driverNotes", e.target.value)}
-            className="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              handleChange("driverNotes", e.target.value)
+            }
             rows={2}
           />
-        </label>
+        </div>
 
-        <button
-          onClick={handleSave}
-          disabled={saving}
-          className="bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition disabled:opacity-50"
-        >
-          {saving ? t("UpdateTransport.saving") : t("UpdateTransport.save")}
-        </button>
+        {/* Save Button */}
+        <Button onClick={handleSave} disabled={saving}>
+          {saving
+            ? t("UpdateTransport.saving")
+            : t("UpdateTransport.save")}
+        </Button>
       </div>
     </div>
   );
