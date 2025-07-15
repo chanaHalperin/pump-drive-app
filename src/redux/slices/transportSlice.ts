@@ -7,7 +7,7 @@ interface TransportState {
 }
 
 const initialState: TransportState = {
-  id: "3",
+  id: "null",
   userId: null,
 };
 
