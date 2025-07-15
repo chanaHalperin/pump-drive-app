@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 import type { Delivery } from "../..//types/interfaces/IDeliveryCard";
+import { getDriverTransportList } from "../../services/api/Mock";
 import type { RootState } from "../../types/interfaces/TransportList";
 import filterData from "../../utils/filterData";
 import DeliveryCard from "../DeliveryCard";
@@ -20,11 +21,12 @@ const TransportList = () => {
   const fetchAndFilterTransports = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList`);
-      if (!res.ok) setError("Failed to fetch transports");
-
-      const data: Delivery[] = await res.json();
-
+      const res = await getDriverTransportList();
+      if (res.status !== 200) {
+        setError("Failed to fetch transports");
+        return;
+      }
+      const data: Delivery[] = res.data;
       const filtered = filterData(state, data);
       setFiltered(filtered);
     } catch (error) {
