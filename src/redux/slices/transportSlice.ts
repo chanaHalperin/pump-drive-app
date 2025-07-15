@@ -1,5 +1,5 @@
-import type { PayloadAction } from '@reduxjs/toolkit';
-import {createSlice} from '@reduxjs/toolkit';
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 interface TransportState {
   id: string | null;
@@ -7,12 +7,12 @@ interface TransportState {
 }
 
 const initialState: TransportState = {
-  id: null,
+  id: "3",
   userId: null,
 };
 
 const transportSlice = createSlice({
-  name: 'transport',
+  name: "transport",
   initialState,
   reducers: {
     setId(state, action: PayloadAction<string>) {

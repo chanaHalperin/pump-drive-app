@@ -30,8 +30,8 @@ export default function AppRouter() {
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/transports-list" element={<TransportsList />} />
       <Route path="/archive-transports" element={<ArchiveTransports />} />
-      <Route path="/transport/:id" element={<Transport />} />
-      <Route path="/update-transport/:id" element={<UpdateTransport />} />
+      <Route path="/transport" element={<Transport />} />
+      <Route path="/update-transport" element={<UpdateTransport />} />
       <Route path="/map-tracking" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
