@@ -13,7 +13,7 @@ export const checkLogin = async (data: Data['user']): Promise<string | false> =>
             }
         });
         return response.data.token;
-    } catch (error) {
+    } catch {
         return false;
     }
 };
