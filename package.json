@@ -34,7 +34,8 @@
     "react-redux": "^9.2.0",
     "react-router-dom": "^6.23.0",
     "redux": "^5.0.1",
-    "tailwind-merge": "^3.3.1"
+    "tailwind-merge": "^3.3.1",
+    "wrap-ansi": "^7.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",

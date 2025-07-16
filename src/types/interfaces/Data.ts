@@ -30,3 +30,11 @@ export interface Data {
   order: Order;
   transport: Transport;
 }
+
+export interface deliveryTrackingLocation {
+  OrderId: string;
+  PumpTruckId?: number;
+  Lat: number;
+  Lng: number;
+  Date: string;
+}

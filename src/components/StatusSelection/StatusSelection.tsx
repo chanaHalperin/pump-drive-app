@@ -75,7 +75,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
 
     try {
       const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/transportsList/${transportId}`,
+        `${import.meta.env.VITE_API_URL}/drivers_api_pumps_driver-transport-list/${transportId}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -97,10 +97,8 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
       const updated = transports.find((t) => t.id === transportId)!;
       dispatch(
         updateTransport({
-          ...updated,
           statusId: selectedStatus,
-          id: String(updated.id),
-          driverId: updated.driverId ? String(updated.driverId) : "",
+          id: String(updated.id)
         }),
       );
 

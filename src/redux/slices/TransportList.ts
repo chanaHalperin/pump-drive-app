@@ -6,69 +6,95 @@ import type { Transport } from "../../types/interfaces/transport";
 const mockTransportList: Transport[] = [
   {
     id: "1",
+    PumpTruckId: 1,
+    Lat: 32.0853,
+    Lng: 34.7818,
     driverId: "100",
     statusId: 1,
     origin: "רחוב אבן גבירול 30, תל אביב",
     destination: "רחוב המלך ג'ורג' 5, ירושלים",
-    date: new Date("2025-06-10"),
+    date: new Date("2025-06-10").toISOString(),
   },
   {
     id: "2",
+    PumpTruckId: 1,
+    Lat: 32.7940,
+    Lng: 34.9896,
     driverId: "101",
     statusId: 2,
     origin: "שדרות בן גוריון 14, חיפה",
     destination: "רחוב ויצמן 20, באר שבע",
-    date: new Date("2025-06-11"),
+    date: new Date("2025-06-11").toISOString(),
   },
   {
     id: "3",
+    PumpTruckId: 1,
+    Lat: 29.5581,
+    Lng: 34.9482,
     driverId: "100",
     statusId: 3,
     origin: "שדרות התמרים 8, אילת",
     destination: "רחוב הרצל 15, נתניה",
-    date: new Date("2025-06-12"),
+    date: new Date("2025-06-12").toISOString(),
   },
   {
     id: "4",
+    PumpTruckId: 1,
+    Lat: 31.8014,
+    Lng: 34.6435,
     driverId: "102",
     statusId: 1,
     origin: "רחוב הבנים 5, אשדוד",
     destination: "רחוב הרצל 102, ראשון לציון",
-    date: new Date("2025-06-13"),
+    date: new Date("2025-06-13").toISOString(),
   },
   {
     id: "5",
+    PumpTruckId: 1,
+    Lat: 0,
+    Lng: 0,
     driverId: "103",
     statusId: 4,
     origin: "רחוב שטמפפר 12, פתח תקווה",
     destination: "רחוב סוקולוב 45, חולון",
-    date: new Date("2025-06-14"),
+    date: new Date("2025-06-14").toISOString(),
   },
   {
     id: "6",
+    PumpTruckId: 1,
+    Lat: 0,
+    Lng: 0,
     driverId: "104",
     statusId: 5,
     origin: "רחוב יוספטל 30, בת ים",
     destination: "רחוב ירושלים 33, כפר סבא",
-    date: new Date("2025-06-15"),
+    date: new Date("2025-06-15").toISOString(),
   },
   {
     id: "7",
+    PumpTruckId: 1,
+    Lat: 32.1650,
+    Lng: 34.8447,
     driverId: "101",
     statusId: 6,
     origin: "שדרות שבעת הכוכבים 2, הרצליה",
     destination: "רחוב אחוזה 77, רעננה",
-    date: new Date("2025-06-16"),
+    date: new Date("2025-06-16").toISOString(),
   },
   {
     id: "8",
+    PumpTruckId: 1,
+    Lat: 31.8935,
+    Lng: 34.8116,
     driverId: "105",
-    statusId: 1,
+    statusId: 3,
     origin: "רחוב עמק החולה 24, מודיעין",
     destination: "רחוב ויצמן 3, עכו",
-    date: new Date("2025-06-17"),
+    date: new Date("2025-06-17").toISOString(),
   },
 ];
+
+
 
 interface TransportState {
   transportList: Transport[];
@@ -83,14 +109,26 @@ const transportListSlice = createSlice({
     addTransport: (state, action: PayloadAction<Transport>) => {
       state.transportList.push(action.payload);
     },
-    updateTransport: (state, action: PayloadAction<Transport>) => {
+    // updateTransport: (state, action: PayloadAction<Transport>) => {
+    //   const index = state.transportList.findIndex(
+    //     (t) => t.id === action.payload.id,
+    //   );
+    //   if (index !== -1) {
+    //     state.transportList[index] = action.payload;
+    //   }
+    // },
+    updateTransport: ( state, action: PayloadAction<{ id: string } & Partial<Transport>> ) => {
       const index = state.transportList.findIndex(
-        (t) => t.id === action.payload.id,
-      );
+        (t) => t.id === action.payload.id);
       if (index !== -1) {
-        state.transportList[index] = action.payload;
+        state.transportList[index] = {
+          ...state.transportList[index],
+          ...action.payload,
+        };
       }
     },
+
+
     deleteTransport: (state, action: PayloadAction<string>) => {
       state.transportList = state.transportList.filter(
         (t) => t.id !== action.payload,

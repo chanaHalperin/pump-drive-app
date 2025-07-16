@@ -5,6 +5,7 @@ import optionsReducer from "../slices/OptionBarSelected";
 import statusesReducer from "../slices/Statuses";
 import transportListReducer from "../slices/TransportList";
 import authReducer from "../slices/authSlice";
+import activeOrder from "../slices/ActiveOrder"
 
 export const store = configureStore({
   reducer: {
@@ -13,6 +14,7 @@ export const store = configureStore({
     user: connectUserReducer,
     auth: authReducer,
     options: optionsReducer,
+    activeOrder: activeOrder,
   },
 });
 

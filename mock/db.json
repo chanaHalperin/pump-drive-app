@@ -175,7 +175,7 @@
       "driverId": "105",
       "location": "Modiin",
       "color": "blue",
-      "status": 3,
+      "status": 2,
       "origin": "A",
       "destination": "B",
       "date": "2025-06-05",
@@ -317,9 +317,11 @@
     "isOpen": "true"
   },
   "drivers_api_pumps_add-pump-track-row": {
-    "lat": 32.0853,
-    "lng": 34.7818,
-    "timestamp": "2025-07-14T09:55:22.690Z"
+    "PumpTruckId": 1,
+    "OrderId": "8",
+    "Lat": 32.19456,
+    "Lng": 34.8880896,
+    "Date": "2025-07-16T21:57:28.782Z"
   },
   "drivers_api_pumps_change-transport-status": {
     "id": "1",
