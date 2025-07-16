@@ -2,42 +2,41 @@ import type { ButtonConfig } from "../types/interfaces/ButtonConfig";
 
 const buttonConfigs: ButtonConfig[] = [
   {
-    name: "Get Started",
+    name: "TransportButtons.Get_Started",
     validStatuses: [0, 1],
-    message: "Only if status is Order/Awaiting Execution",
+    message: "TransportButtons.Get_Started_mes",
     action: (navigate) => {
       alert("Get Started action");
     },
   },
   {
-    name: "Change Status",
+    name: "TransportButtons.Change_Status",
     validStatuses: [0, 1, 2, 3, 4, 5],
-    message: "Not possible after completion",
+    message: "TransportButtons.Change_Status_mes",
     action: (navigate) => {
       navigate("/status-selection");
     },
   },
   {
-    name: "Edit",
+    name: "TransportButtons.Edit",
     validStatuses: [4, 5],
-    message: 'Only in "Settled" or "Start Pumping" status',
+    message: 'TransportButtons.Edit_mes',
     action: (navigate) => {
       alert("Edit action");
     },
   },
   {
-    name: "Signature",
+    name: "TransportButtons.Signature",
     validStatuses: [6],
-    message:
-      '"Finished" status required; after signing – "Order already signed" message is displayed',
+    message: 'TransportButtons.Signature_mes',
     action: (navigate) => {
       alert("Signature action");
     },
   },
   {
-    name: "Map",
+    name: "TransportButtons.Map",
     validStatuses: [2],
-    message: 'Only when status is "Get Started"',
+    message: 'TransportButtons.Map_mes',
     action: (navigate) => {
       navigate("/map-tracking");
     },
