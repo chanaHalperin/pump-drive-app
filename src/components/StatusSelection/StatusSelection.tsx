@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { updateTransport } from "../../redux/slices/TransportList";
+import { setActiveOrder, clearActiveOrder } from "../../redux/slices/ActiveOrder"
 import type { RootState } from "../../redux/store/srore";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
@@ -101,6 +102,11 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
           id: String(updated.id)
         }),
       );
+
+      if (selectedStatus === 2) 
+        dispatch(setActiveOrder(updated));
+      else if (selectedStatus === 6) 
+        dispatch(clearActiveOrder());    
 
       showToast(t("StatusSelection.messages.statusUpdated"));
       setTimeout(onClose, 2000);
