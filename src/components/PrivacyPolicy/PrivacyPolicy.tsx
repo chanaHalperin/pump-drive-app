@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+
 import { Button } from "../ui/button";
 import PrivacyListSection1 from "./PrivacyListSection1";
 import PrivacyListSection2 from "./PrivacyListSection2";
 import PrivacyTextSection from "./PrivacyTextSection";
-
 
 const PrivacyPolicy = () => {
   const { t, i18n } = useTranslation();
@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
           className="absolute top-[3vw] ltr:right-[3vw] rtl:left-[3vw] bg-[#3b5998] text-white border-none rounded-[1vw] py-[1vw] px-[3vw] cursor-pointer font-semibold min-w-[12vw] hover:bg-[#2b3a55]"
           style={{
             [direction === "rtl" ? "left" : "right"]: "3vw",
-            [direction === "rtl" ? "right" : "left"]: "auto"
+            [direction === "rtl" ? "right" : "left"]: "auto",
           }}
         >
           {t("PrivacyPolicy.BackToHome")}
