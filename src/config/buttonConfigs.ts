@@ -5,7 +5,7 @@ const buttonConfigs: ButtonConfig[] = [
     name: "TransportButtons.Get_Started",
     validStatuses: [0, 1],
     message: "TransportButtons.Get_Started_mes",
-    action: (navigate) => {
+    action: () => {
       alert("Get Started action");
     },
   },
@@ -21,7 +21,7 @@ const buttonConfigs: ButtonConfig[] = [
     name: "TransportButtons.Edit",
     validStatuses: [4, 5],
     message: 'TransportButtons.Edit_mes',
-    action: (navigate) => {
+    action: () => {
       alert("Edit action");
     },
   },
@@ -29,7 +29,7 @@ const buttonConfigs: ButtonConfig[] = [
     name: "TransportButtons.Signature",
     validStatuses: [6],
     message: 'TransportButtons.Signature_mes',
-    action: (navigate) => {
+    action: () => {
       alert("Signature action");
     },
   },
