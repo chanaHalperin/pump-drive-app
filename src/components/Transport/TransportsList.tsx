@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 import { useSelector } from "react-redux";
 
-import type { Delivery } from "../../types/interfaces/DeliveryCard";
 import { getDriverTransportList } from "../../services/api/Mock";
+import type { Delivery } from "../../types/interfaces/DeliveryCard";
 import type { RootState } from "../../types/interfaces/TransportList";
 import filterData from "../../utils/filterData";
 import DeliveryCard from "../DeliveryCard";

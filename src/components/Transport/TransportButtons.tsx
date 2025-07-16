@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
 
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import buttonConfigs from "../../config/buttonConfigs";
@@ -41,7 +41,7 @@ const TransportButtons: React.FC<{ status: number }> = ({ status }) => {
                   : "bg-green-600 text-white rounded-xl"
               } p-2`}
             >
-             { t(name)}
+              {t(name)}
             </Button>
           );
         })}
