@@ -27,7 +27,7 @@ const UpdateTransport: React.FC<UpdateTransportProps> = ({
   onSave,
 }) => {
   const { t } = useTranslation();
-  const [transport, setTransport] = useState<Transport>(initialTransport);
+  const [transport, setTransport] = useState<Transport>(() => initialTransport);
   const [saving, setSaving] = useState(false);
 
   const handleChange = (field: keyof Transport, value: string | number) => {
@@ -64,7 +64,7 @@ const UpdateTransport: React.FC<UpdateTransportProps> = ({
               value={transport.pump}
               onValueChange={(value) => handleChange("pump", value)}
             >
-              <SelectTrigger className="h-10 w-full bg-white border border-gray-300 rounded-md">
+              <SelectTrigger className="h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
                 <SelectValue placeholder={t("UpdateTransport.selectPump")} />
               </SelectTrigger>
               <SelectContent className="bg-white z-50 border border-gray-200 shadow-lg">
