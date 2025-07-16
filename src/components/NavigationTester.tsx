@@ -34,9 +34,6 @@ export default function NavigationTester() {
         <li>
           <Link to="/status-selection">/status-selection popup</Link>
         </li>
-        <li>
-          <Link to="/transport-buttons">/transport-buttons</Link>
-        </li>
       </ul>
     </div>
   );

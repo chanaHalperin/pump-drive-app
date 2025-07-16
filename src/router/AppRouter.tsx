@@ -5,7 +5,6 @@ import { Route, Routes } from "react-router-dom";
 import Login from "../components/Login/Login";
 import NavigationTester from "../components/NavigationTester";
 import TransportsList from "../components/Transport/TransportsList";
-import TransportButtons from "../components/Transport/TransportButtons";
 
 const ArchiveTransports = lazy(
   () => import("../components/Transport/ArchiveTransports"),
@@ -36,7 +35,6 @@ export default function AppRouter() {
       <Route path="/map-tracking" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/transport-buttons" element={<TransportButtons status={2} />} />
     </Routes>
   );
 }
