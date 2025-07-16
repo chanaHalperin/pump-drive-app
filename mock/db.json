@@ -54,7 +54,7 @@
     },
     {
       "id": "2",
-      "quantity": 3,
+      "quantity": 5,
       "pump": "Pump B",
       "rubberHose": "15m",
       "waiting": "10min",
@@ -64,13 +64,13 @@
     },
     {
       "id": "3",
-      "quantity": 4,
-      "pump": "Pump D",
-      "rubberHose": "20m",
+      "quantity": 22,
+      "pump": "pump2",
+      "rubberHose": "yes",
       "waiting": "5min",
-      "transfer": "4min",
-      "vibrationAmount": "Low",
-      "driverNotes": ""
+      "transfer": "smooth",
+      "vibrationAmount": "high",
+      "driverNotes": "Test note"
     },
     {
       "id": "4",
@@ -113,7 +113,7 @@
       "driverNotes": "Wait for site manager"
     }
   ],
-    "drivers_api_pumps_driver-transport-list": [
+  "drivers_api_pumps_driver-transport-list": [
     {
       "id": "4",
       "driverId": "102",
@@ -301,4 +301,3 @@
     "isOpen": true
   }
 }
-  

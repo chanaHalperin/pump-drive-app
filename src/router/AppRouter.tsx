@@ -10,8 +10,8 @@ const ArchiveTransports = lazy(
   () => import("../components/Transport/ArchiveTransports"),
 );
 const Transport = lazy(() => import("../components/Transport/Transport"));
-const UpdateTransport = lazy(
-  () => import("../components/Transport/UpdateTransport"),
+const UpdateTransportPage = lazy(
+  () => import("../components/Transport/UpdateTransportPage"),
 );
 const MapTracking = lazy(() => import("../components/MapTracking/MapTracking"));
 const DocDisplayer = lazy(() => import("../components/DocDisplayer"));
@@ -31,8 +31,8 @@ export default function AppRouter() {
       <Route path="/transports-list" element={<TransportsList />} />
       <Route path="/archive-transports" element={<ArchiveTransports />} />
       <Route path="/transport" element={<Transport />} />
-      <Route path="/update-transport" element={<UpdateTransport />} />
-      <Route path="/map-tracking" element={<MapTracking />} />
+      <Route path="/update-transport/:id" element={<UpdateTransportPage/>} />
+      <Route path="/map-tracking/:id" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
     </Routes>

@@ -13,3 +13,9 @@ export interface Pump {
   id: string;
   name: string;
 }
+
+export interface UpdateTransportProps {
+    transport: Transport;
+    pumps: Pump[];
+    onSave: (updatedTransport: Transport) => Promise<void>;
+  }

@@ -1,7 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
@@ -13,69 +11,32 @@ import {
   SelectValue,
 } from "../../components/ui/select";
 import { Textarea } from "../../components/ui/textarea";
-import type { RootState } from "../../redux/store/srore";
 import type { Pump, Transport } from "../../types/interfaces/updateTransport";
-import Loading from "../Loading";
 
-const UpdateTransport: React.FC = () => {
-  const id = useSelector((state: RootState) => state.transport.id);
-  const [transport, setTransport] = useState<Transport | null>(null);
-  const [pumps, setPumps] = useState<Pump[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+interface UpdateTransportProps {
+  transport: Transport;
+  pumps: Pump[];
+  onSave: (updatedTransport: Transport) => Promise<void>;
+}
+
+const UpdateTransport: React.FC<UpdateTransportProps> = ({
+  transport: initialTransport,
+  pumps,
+  onSave,
+}) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const [transportRes, pumpsRes] = await Promise.all([
-          fetch(`${import.meta.env.VITE_API_URL}/transportsList`),
-          fetch(`${import.meta.env.VITE_API_URL}/pumps`),
-        ]);
-        if (!transportRes.ok || !pumpsRes.ok)
-          throw new Error("Failed to load data");
-
-        const transportData = await transportRes.json();
-        const pumpsData = await pumpsRes.json();
-
-        setTransport(transportData);
-        setPumps(pumpsData);
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : "Unknown error occurred");
-      }
-    }
-
-    loadData();
-  }, [id]);
+  const [transport, setTransport] = useState<Transport>(initialTransport);
+  const [saving, setSaving] = useState(false);
 
   const handleChange = (field: keyof Transport, value: string | number) => {
-    if (!transport) return;
     setTransport({ ...transport, [field]: value });
   };
 
-  const handleSave = async () => {
-    if (!transport) return;
+  const handleSaveClick = async () => {
     setSaving(true);
-    try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(transport),
-      });
-
-      if (!res.ok) throw new Error("Failed to save transport");
-      navigate("/transport");
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Unknown error occurred");
-    } finally {
-      setSaving(false);
-    }
+    await onSave(transport);
+    setSaving(false);
   };
-
-  if (!transport) return <Loading />;
-  if (saving) return <Loading />;
-  if (error) return <div className="text-red-500 text-center p-4">{error}</div>;
 
   return (
     <div className="min-h-screen bg-[#f9f9f9] flex items-center justify-center px-4">
@@ -104,7 +65,7 @@ const UpdateTransport: React.FC = () => {
               <SelectTrigger className="h-10 w-full bg-white border border-gray-300 rounded-md">
                 <SelectValue placeholder={t("UpdateTransport.selectPump")} />
               </SelectTrigger>
-              <SelectContent className="bg-white shadow-md border border-gray-200 z-50">
+              <SelectContent className="bg-white z-50 border border-gray-200 shadow-lg">
                 {pumps.map((p) => (
                   <SelectItem key={p.id} value={p.id}>
                     {p.name}
@@ -114,57 +75,43 @@ const UpdateTransport: React.FC = () => {
             </Select>
           </div>
 
-          <div className="grid gap-1.5">
-            <Label>{t("UpdateTransport.rubberHose")}</Label>
-            <Input
-              type="text"
-              value={transport.rubberHose}
-              onChange={(e) => handleChange("rubberHose", e.target.value)}
-            />
-          </div>
-
-          <div className="grid gap-1.5">
-            <Label>{t("UpdateTransport.waiting")}</Label>
-            <Input
-              type="text"
-              value={transport.waiting}
-              onChange={(e) => handleChange("waiting", e.target.value)}
-            />
-          </div>
-
-          <div className="grid gap-1.5">
-            <Label>{t("UpdateTransport.transfer")}</Label>
-            <Input
-              type="text"
-              value={transport.transfer}
-              onChange={(e) => handleChange("transfer", e.target.value)}
-            />
-          </div>
-
-          <div className="grid gap-1.5">
-            <Label>{t("UpdateTransport.vibrationAmount")}</Label>
-            <Input
-              type="text"
-              value={transport.vibrationAmount}
-              onChange={(e) => handleChange("vibrationAmount", e.target.value)}
-            />
-          </div>
+          {[
+            "rubberHose",
+            "waiting",
+            "transfer",
+            "vibrationAmount",
+          ].map((field) => (
+            <div className="grid gap-1.5" key={field}>
+              <Label>{t(`UpdateTransport.${field}`)}</Label>
+              <Input
+                type="text"
+                value={transport[field as keyof Transport] as string}
+                onChange={(e) =>
+                  handleChange(field as keyof Transport, e.target.value)
+                }
+              />
+            </div>
+          ))}
 
           <div className="grid gap-1.5">
             <Label>{t("UpdateTransport.driverNotes")}</Label>
             <Textarea
               value={transport.driverNotes}
-              onChange={(e) => handleChange("driverNotes", e.target.value)}
+              onChange={(e) =>
+                handleChange("driverNotes", e.target.value)
+              }
               rows={2}
             />
           </div>
 
           <Button
-            onClick={handleSave}
+            onClick={handleSaveClick}
             disabled={saving}
             className="w-full bg-gray-600 hover:bg-gray-700"
           >
-            {saving ? t("UpdateTransport.saving") : t("UpdateTransport.save")}
+            {saving
+              ? t("UpdateTransport.saving")
+              : t("UpdateTransport.save")}
           </Button>
         </div>
       </div>

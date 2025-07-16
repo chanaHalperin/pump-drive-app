@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,7 +14,13 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
   const [password, setPassword] = useState("");
   const dispatch = useDispatch<AppDispatch>();
   const { loading, error } = useSelector((state: RootState) => state.auth);
+  const token = useSelector((state: RootState) => state.auth.token); // ⬅️ חדש
   const { t } = useTranslation("");
+
+  // הדפסה לקונסולה בכל שינוי טוקן
+  useEffect(() => {
+    console.log("🔐 טוקן מעודכן מ־Redux:", token);
+  }, [token]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,27 +32,36 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Input
-        placeholder={t("Login.driverId")}
-        value={id}
-        onChange={(e) => setId(e.target.value)}
-        required
-      />
-      <Input
-        type="password"
-        placeholder={t("Login.password")}
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        required
-      />
-      {error && (
-        <div className="text-red-500 text-sm">{t(`Login.${error}`)}</div>
+    <>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          placeholder={t("Login.driverId")}
+          value={id}
+          onChange={(e) => setId(e.target.value)}
+          required
+        />
+        <Input
+          type="password"
+          placeholder={t("Login.password")}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        {error && (
+          <div className="text-red-500 text-sm">{t(`Login.${error}`)}</div>
+        )}
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? t("Login.loading") : t("Login.login")}
+        </Button>
+      </form>
+
+      {/* הצגת הטוקן במסך */}
+      {token && (
+        <div className="text-xs text-green-700 mt-4 break-all">
+          ✅ Token: {token}
+        </div>
       )}
-      <Button onSubmit={handleSubmit} disabled={loading} className="w-full">
-        {loading ? t("Login.loading") : t("Login.login")}
-      </Button>
-    </form>
+    </>
   );
 };
 
