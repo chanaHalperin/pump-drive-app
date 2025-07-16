@@ -26,7 +26,7 @@ const TransportButtons: React.FC<{ status: number }> = ({ status }) => {
 
   return (
     <div className="flex flex-col items-center space-y-2" style={{ direction }}>
-      <div className="mt-5 flex flex-col items-center space-y-2">
+      <div className="mt-5 flex flex-row items-center space-y-2">
         {buttonConfigs.map(({ name, validStatuses, message: msg, action }) => {
           const isDisabled = !validStatuses.includes(status);
           return (
