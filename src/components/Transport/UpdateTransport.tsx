@@ -1,5 +1,7 @@
 import React, { useState } from "react";
+
 import { useTranslation } from "react-i18next";
+
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
@@ -75,31 +77,26 @@ const UpdateTransport: React.FC<UpdateTransportProps> = ({
             </Select>
           </div>
 
-          {[
-            "rubberHose",
-            "waiting",
-            "transfer",
-            "vibrationAmount",
-          ].map((field) => (
-            <div className="grid gap-1.5" key={field}>
-              <Label>{t(`UpdateTransport.${field}`)}</Label>
-              <Input
-                type="text"
-                value={transport[field as keyof Transport] as string}
-                onChange={(e) =>
-                  handleChange(field as keyof Transport, e.target.value)
-                }
-              />
-            </div>
-          ))}
+          {["rubberHose", "waiting", "transfer", "vibrationAmount"].map(
+            (field) => (
+              <div className="grid gap-1.5" key={field}>
+                <Label>{t(`UpdateTransport.${field}`)}</Label>
+                <Input
+                  type="text"
+                  value={transport[field as keyof Transport] as string}
+                  onChange={(e) =>
+                    handleChange(field as keyof Transport, e.target.value)
+                  }
+                />
+              </div>
+            ),
+          )}
 
           <div className="grid gap-1.5">
             <Label>{t("UpdateTransport.driverNotes")}</Label>
             <Textarea
               value={transport.driverNotes}
-              onChange={(e) =>
-                handleChange("driverNotes", e.target.value)
-              }
+              onChange={(e) => handleChange("driverNotes", e.target.value)}
               rows={2}
             />
           </div>
@@ -109,9 +106,7 @@ const UpdateTransport: React.FC<UpdateTransportProps> = ({
             disabled={saving}
             className="w-full bg-gray-600 hover:bg-gray-700"
           >
-            {saving
-              ? t("UpdateTransport.saving")
-              : t("UpdateTransport.save")}
+            {saving ? t("UpdateTransport.saving") : t("UpdateTransport.save")}
           </Button>
         </div>
       </div>

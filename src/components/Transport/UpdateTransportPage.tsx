@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import UpdateTransport from "./UpdateTransport";
-import type { Transport, Pump } from "../../types/interfaces/transport";
+
+import { useNavigate, useParams } from "react-router-dom";
+
+import type { Pump, Transport } from "../../types/interfaces/transport";
 import Loading from "../Loading";
+import UpdateTransport from "./UpdateTransport";
 
 const UpdateTransportPage: React.FC = () => {
   const { id } = useParams();
@@ -17,10 +19,11 @@ const UpdateTransportPage: React.FC = () => {
       try {
         const [transportRes, pumpsRes] = await Promise.all([
           fetch(`${import.meta.env.VITE_API_URL}/transportsList/${id}`),
-          fetch(`${import.meta.env.VITE_API_URL}/pumps`)
+          fetch(`${import.meta.env.VITE_API_URL}/pumps`),
         ]);
 
-        if (!transportRes.ok || !pumpsRes.ok) throw new Error("Failed to load data");
+        if (!transportRes.ok || !pumpsRes.ok)
+          throw new Error("Failed to load data");
 
         const transportData = await transportRes.json();
         const pumpsData = await pumpsRes.json();
@@ -43,11 +46,14 @@ const UpdateTransportPage: React.FC = () => {
 
   const handleSave = async (updatedTransport: Transport): Promise<void> => {
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/transportsList/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTransport),
-      });
+      const res = await fetch(
+        `${import.meta.env.VITE_API_URL}/transportsList/${id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedTransport),
+        },
+      );
 
       if (!res.ok) throw new Error("Failed to save");
 
@@ -62,11 +68,7 @@ const UpdateTransportPage: React.FC = () => {
   if (!transport) return null;
 
   return (
-    <UpdateTransport
-      transport={transport}
-      pumps={pumps}
-      onSave={handleSave}
-    />
+    <UpdateTransport transport={transport} pumps={pumps} onSave={handleSave} />
   );
 };
 

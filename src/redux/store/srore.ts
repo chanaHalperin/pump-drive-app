@@ -12,7 +12,7 @@ export const store = configureStore({
     transports: transportListReducer,
     user: connectUserReducer,
     auth: authReducer,
-    options: optionsReducer
+    options: optionsReducer,
   },
 });
 
