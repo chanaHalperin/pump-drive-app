@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import UpdateTransport from "./UpdateTransport";
-import type { Transport, Pump } from "../../types/interfaces/updateTransport";
+import type { Transport, Pump } from "../../types/interfaces/transport";
 import Loading from "../Loading";
 
 const UpdateTransportPage: React.FC = () => {
@@ -27,8 +27,12 @@ const UpdateTransportPage: React.FC = () => {
 
         setTransport(transportData);
         setPumps(pumpsData);
-      } catch (e: any) {
-        setError(e.message || "Unknown error");
+      } catch (e: unknown) {
+        if (e instanceof Error) {
+          setError(e.message);
+        } else {
+          setError("Unknown error");
+        }
       } finally {
         setLoading(false);
       }
