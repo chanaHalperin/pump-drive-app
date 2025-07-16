@@ -1,14 +1,11 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-
 import type { AuthState } from "../../types/interfaces/auth";
-
 const initialState: AuthState = {
   token: localStorage.getItem("token"),
   loading: false,
   error: null,
 };
-
 export const loginDriver = createAsyncThunk<
   string,
   { id: string; password: string },
@@ -19,7 +16,6 @@ export const loginDriver = createAsyncThunk<
       `${import.meta.env.VITE_API_URL}/users?id=${credentials.id}&password=${credentials.password}`,
     );
     const data = await response.json();
-
     if (data.length > 0) {
       return data[0].token;
     } else {
@@ -30,7 +26,6 @@ export const loginDriver = createAsyncThunk<
     return thunkAPI.rejectWithValue("Network error");
   }
 });
-
 const authSlice = createSlice({
   name: "auth",
   initialState,
@@ -54,6 +49,7 @@ const authSlice = createSlice({
           state.loading = false;
           state.token = action.payload;
           localStorage.setItem("token", action.payload);
+          console.log("Login successful, token set:", action.payload);
         },
       )
       .addCase(loginDriver.rejected, (state, action) => {
@@ -62,7 +58,5 @@ const authSlice = createSlice({
       });
   },
 });
-
 export const { logout } = authSlice.actions;
-
 export default authSlice.reducer;
