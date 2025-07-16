@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
+import { checkLogin } from "../../services/api/Mock";
 import type { AuthState } from "../../types/interfaces/auth";
 
 const initialState: AuthState = {
@@ -15,13 +16,9 @@ export const loginDriver = createAsyncThunk<
   { rejectValue: string }
 >("auth/loginDriver", async (credentials, thunkAPI) => {
   try {
-    const response = await fetch(
-      `${import.meta.env.VITE_API_URL}/users?id=${credentials.id}&password=${credentials.password}`,
-    );
-    const data = await response.json();
-
-    if (data.length > 0) {
-      return data[0].token;
+    const response = await checkLogin(credentials);
+    if (response) {
+      return response;
     } else {
       return thunkAPI.rejectWithValue("Invalid credentials");
     }
