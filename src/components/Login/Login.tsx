@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { loginDriver } from "../../redux/slices/authSlice";
 import type { AppDispatch, RootState } from "../../redux/store/srore";
-import type { TransportLoginFormProps } from "../../types/interfaces/TransportLoginFormProps";
+import type { TransportLoginFormProps } from "../../types/interfaces/transport";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
