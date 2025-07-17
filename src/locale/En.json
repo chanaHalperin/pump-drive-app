@@ -40,7 +40,25 @@
     "Change_Status_mes": "Not possible after completion"
   },
   "ArchiveTransports": {},
-  "Transport": {},
+  "Transport": {
+    "title":"Order Details",
+    "date": "Date:",
+    "location": "Location:",
+    "contact": "Contact:",
+    "customer": "Customer:",
+    "transportNumber": "Transport Number:",
+    "pumpStatus": "Pump Status:",
+    "quantityBefore": "Quantity Before:",
+    "quantityPlus": "Quantity Plus:",
+    "pumpType": "Pump Type:",
+    "rubberHose": "Rubber Hose:",
+    "concreteType": "Concrete Type:",
+    "waiting": "Waiting:",
+    "transfer": "Transfer:",
+    "vibrationAmount": "Vibration Amount:",
+    "driverNotes": "Driver Notes:",
+    "operationNotes": "Operation Notes:"
+  },
   "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {

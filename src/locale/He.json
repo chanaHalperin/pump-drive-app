@@ -40,7 +40,25 @@
     "Change_Status_mes": "לא אפשרי לאחר השלמה"
   },
   "ArchiveTransports": {},
-  "Transport": {},
+  "Transport": {
+    "title": "פרטי הזמנה",
+    "date": "תאריך:",
+    "location": "מיקום:",
+    "contact": "איש קשר:",
+    "customer": "לקוח:",
+    "transportNumber": "מספר הובלה:",
+    "pumpStatus": "סטטוס משאבה:",
+    "quantityBefore": "כמות לפני:",
+    "quantityPlus": "כמות פלוס:",
+    "pumpType": "סוג משאבה:",
+    "rubberHose": "צינור גומי:",
+    "concreteType": "סוג בטון:",
+    "waiting": "ממתין:",
+    "transfer": "העברה:",
+    "vibrationAmount": "כמות רטט:",
+    "driverNotes": "הערות נהג:",
+    "operationNotes": "הערות פעולה:"
+  },
   "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {

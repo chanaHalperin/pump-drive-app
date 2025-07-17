@@ -15,7 +15,7 @@ export default function NavigationTester() {
           <Link to="/archive-transports">/archive-transports</Link>
         </li>
         <li>
-          <Link to="/transport/123">/transport/:id (example with id 123)</Link>
+          <Link to="/transport/2">/transport/:id (example with id 123)</Link>
         </li>
         <li>
           <Link to="/update-transport/123">

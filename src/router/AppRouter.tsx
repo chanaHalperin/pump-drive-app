@@ -23,6 +23,31 @@ const StatusSelection = lazy(
 );
 
 export default function AppRouter() {
+  const order = {
+    date: '2023-10-01',
+    location: 'Location A',
+    contact: {
+      name: 'John Doe',
+      phone: '123-456-7890',
+    },
+    customer: {
+      name: 'Jane Smith',
+      phone: '098-765-4321',
+    },
+    transportNumber: 'TN12345',
+    pumpStatus: 'Operational',
+    quantityBefore: 100,
+    quantityPlus: 50,
+    pumpType: 'Type A',
+    rubberHose: 'Yes',
+    concreteType: 'Type B',
+    waiting: false,
+    transfer: true,
+    vibrationAmount: 5,
+    driverNotes: 'Driver is on time.',
+    operationNotes: 'All systems go.',
+  };
+
   return (
     <Routes>
       <Route path="/" element={<NavigationTester />} />
@@ -30,7 +55,7 @@ export default function AppRouter() {
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/transports-list" element={<TransportsList />} />
       <Route path="/archive-transports" element={<ArchiveTransports />} />
-      <Route path="/transport/:id" element={<Transport />} />
+      <Route path="/transport/:id" element={<Transport order={order}/>} />
       <Route path="/update-transport/:id" element={<UpdateTransport />} />
       <Route path="/map-tracking" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />
