@@ -13,7 +13,10 @@ import {
   SelectValue,
 } from "../../components/ui/select";
 import { Textarea } from "../../components/ui/textarea";
-import type { UpdateTransportProps, Transport } from "../../types/interfaces/transport";
+import type {
+  Transport,
+  UpdateTransportProps,
+} from "../../types/interfaces/transport";
 
 const UpdateTransport: React.FC<UpdateTransportProps> = ({
   transport: initialTransport,
