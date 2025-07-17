@@ -108,5 +108,10 @@
       "continueFromDefault": "Continuing anyway.",
       "failConvertAddress": "Failed to convert address to coordinates."
     }
+  },
+  "ActiveDeliveryTracking": {
+    "LocationError": "Location error: {{error}}",
+    "banner": "You have a delivery in progress, tracking is starting. Please ensure location services are enabled.",
+    "navigation": "Go to active delivery"
   }
 }

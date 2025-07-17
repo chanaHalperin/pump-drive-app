@@ -5,7 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import Loading from "./components/Loading";
 import "./i18n";
 import AppRouter from "./router/AppRouter";
-import ActiveDeliveryTracker from "./components/ActiveDeliveryTracker";
+import ActiveDeliveryTracker from "./components/ActiveOrder/ActiveDeliveryTracker";
 
 
 export default function App() {

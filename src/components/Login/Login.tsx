@@ -7,6 +7,7 @@ import { loginDriver } from "../../redux/slices/authSlice";
 import { store, type AppDispatch, type RootState } from "../../redux/store/srore";
 import type { TransportLoginFormProps } from "../../types/interfaces/TransportLoginFormProps";
 import { setActiveOrderAfterLogin }  from "../../hooks/IsActiveOrder"
+import {updateJustLogin} from "../../redux/slices/ActiveOrder";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
@@ -24,6 +25,7 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
     if (result.meta.requestStatus === "fulfilled") {
       const getState = () => store.getState();
       setActiveOrderAfterLogin(dispatch, getState);
+      dispatch(updateJustLogin(true));
       onSuccess?.();
     }
   };

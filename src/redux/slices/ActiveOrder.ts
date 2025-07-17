@@ -3,10 +3,12 @@ import type { Transport } from "../../types/interfaces/transport";
 
 interface ActiveOrderState {
   activeOrder: Transport | null;
+  justLogin: false;
 }
 
 const initialState: ActiveOrderState = {
   activeOrder: null,
+  justLogin: false,
 };
 
 const activeOrderSlice = createSlice({
@@ -19,11 +21,14 @@ const activeOrderSlice = createSlice({
     updateActiveOrder: (state, action) => {
       state.activeOrder = { ...state.activeOrder, ...action.payload };
     },
+    updateJustLogin: (state, action) => {
+      state.justLogin = action.payload;
+    },
     clearActiveOrder: (state) => {
       state.activeOrder = null;
     },
   },
 });
 
-export const { setActiveOrder,updateActiveOrder, clearActiveOrder } = activeOrderSlice.actions;
+export const { setActiveOrder,updateActiveOrder,updateJustLogin, clearActiveOrder } = activeOrderSlice.actions;
 export default activeOrderSlice.reducer;

@@ -116,5 +116,10 @@
       "min": "דקה",
       "mins": "דקות"
     }
+  },
+  "ActiveDeliveryTracking": {
+    "LocationError": "שגיאה : {{error}}",
+    "banner": " יש לך הזמנה פעילה, המעקב מתחיל. אנא ודא ששירותי המיקום מופעלים.",
+    "navigation": "עבור להזמנה פעילה"
   }
 }
