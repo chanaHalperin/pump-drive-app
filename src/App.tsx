@@ -12,7 +12,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Suspense fallback={<Loading />}>
-      <ActiveDeliveryTracker />
+        <ActiveDeliveryTracker />
         <AppRouter />
       </Suspense>
     </BrowserRouter>

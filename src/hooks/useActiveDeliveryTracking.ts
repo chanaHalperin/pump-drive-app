@@ -1,41 +1,85 @@
 import { useEffect, useRef, useState } from "react";
-import useCurrentLocation from "./useCurrentLocation";
 import { useTranslation } from "react-i18next";
 import { sendLocationToApi } from "../services/api/Mock";
 import type { deliveryTrackingLocation } from "../types/interfaces/Data";
 import { useDispatch, useSelector } from "react-redux";
 import { updateTransport } from "../redux/slices/TransportList";
+import { updateActiveOrder } from "../redux/slices/ActiveOrder";
 import type { RootState } from "../redux/store/srore";
 import type { AppDispatch } from "../redux/store/srore";
 
 const useDeliveryTracking = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { t } = useTranslation();
-  const { status, requestPermission } = useCurrentLocation();
-  const [locationError, setLocationError] = useState<string | null>(null);
-
   const activeOrder = useSelector((s: RootState) => s.activeOrder.activeOrder);
-  const shouldTrack = status === "granted" && activeOrder !== null;
 
+  const [locationError, setLocationError] = useState<string | null>(null);
+  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
+  const [hasRequested, setHasRequested] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const prevPermissionRef = useRef<PermissionState | null>(null);
 
-  useEffect(() => {
-    if (status === "idle") {
-      requestPermission();
+  const checkPermission = async () => {
+    try {
+      const status = await navigator.permissions.query({ name: "geolocation" as PermissionName });
+      const current = status.state;
+      const prev = prevPermissionRef.current;
+
+      if (prev === "granted" && current === "denied")
+        setHasRequested(false);
+
+      prevPermissionRef.current = current;
+      setHasPermission(current === "granted");
+
+      status.onchange = () => {
+        const newState = status.state;
+        if (prevPermissionRef.current === "granted" && newState === "denied")
+          setHasRequested(false);
+
+        prevPermissionRef.current = newState;
+        setHasPermission(newState === "granted");
+      };
+    } catch {
+      setHasPermission(null);
     }
-  }, [status, requestPermission]);
+  };
+
+  const requestPermission = () => {
+    if (hasRequested) return;
+
+    setHasRequested(true);
+
+    navigator.geolocation.getCurrentPosition(
+      () => {
+        setHasPermission(true);
+      },
+      () => {
+        setHasPermission(false);
+        setLocationError(t("MapTracking.error.noLocation"));
+      },
+      { enableHighAccuracy: true }
+    );
+  };
 
   useEffect(() => {
-    if (!shouldTrack || !activeOrder) {
+    if (activeOrder) {
+      checkPermission();
+    }
+  }, [activeOrder]);
+
+  useEffect(() => {
+    if (activeOrder && hasPermission === false && !hasRequested) 
+      requestPermission();
+  }, [activeOrder, hasPermission, hasRequested]);
+
+  useEffect(() => {
+    if (!activeOrder || !hasPermission) {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
-        console.log("Stopped tracking due to condition change");
       }
       return;
     }
-
-    console.log("Started tracking order:", activeOrder.id);
 
     const sendLocation = async (pos: GeolocationPosition) => {
       const { latitude, longitude } = pos.coords;
@@ -50,8 +94,7 @@ const useDeliveryTracking = () => {
 
       try {
         await sendLocationToApi(locationPayload);
-        console.log("Location sent:", locationPayload);
-      } catch (error) {
+      } catch {
         setLocationError(t("MapTracking.error.generic"));
       }
 
@@ -59,14 +102,16 @@ const useDeliveryTracking = () => {
         updateTransport({
           id: activeOrder.id,
           Lat: latitude,
-          Lng: longitude,
-        })
-      );
-    };
+          Lng: longitude, })  );
+      dispatch(
+        updateActiveOrder({
+          Lat: latitude,
+          Lng: longitude, }) ); };
 
     const handleError = (error: GeolocationPositionError) => {
       if (error.code === error.PERMISSION_DENIED) {
         setLocationError(t("MapTracking.error.noLocation"));
+        setHasPermission(false);
       } else {
         setLocationError(t("MapTracking.error.generic"));
       }
@@ -79,20 +124,15 @@ const useDeliveryTracking = () => {
     };
 
     getAndSendLocation();
-
-    intervalRef.current = setInterval(() => {
-      console.log("Sending location (interval)...");
-      getAndSendLocation();
-    }, 30_000);
+    intervalRef.current = setInterval(getAndSendLocation, 5_000);
 
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
-        console.log("Cleaned up tracking interval");
       }
     };
-  }, [shouldTrack, activeOrder?.id, t, dispatch]);
+  }, [activeOrder, hasPermission, t, dispatch]);
 
   return {
     locationError,
@@ -101,4 +141,3 @@ const useDeliveryTracking = () => {
 };
 
 export default useDeliveryTracking;
-

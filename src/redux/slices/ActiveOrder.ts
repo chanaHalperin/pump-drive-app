@@ -16,11 +16,14 @@ const activeOrderSlice = createSlice({
     setActiveOrder: (state, action) => {
       state.activeOrder = action.payload;
     },
+    updateActiveOrder: (state, action) => {
+      state.activeOrder = { ...state.activeOrder, ...action.payload };
+    },
     clearActiveOrder: (state) => {
       state.activeOrder = null;
     },
   },
 });
 
-export const { setActiveOrder, clearActiveOrder } = activeOrderSlice.actions;
+export const { setActiveOrder,updateActiveOrder, clearActiveOrder } = activeOrderSlice.actions;
 export default activeOrderSlice.reducer;
