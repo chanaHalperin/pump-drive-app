@@ -10,8 +10,9 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
   const { id } = useParams<{ id: string }>();
   const status = Number(id);
   const { t } = useTranslation();
-  const formatValue = (value: any) => (value === 0 || !value ? 'None' : value);
-
+  const formatValue = (value: string | Date | number | null | undefined): string => 
+    value == null || value === 0 ? 'None' : String(value);
+  
   return (
     <Card>
       <div className="sticky top-0 bg-white z-10">
@@ -21,7 +22,7 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
         <p className='text-xl font-bold'>{t("Transport.title")}</p>
         <div className="mt-2 grid gap-2">
           <p className='font-bold'>{t("Transport.date")}
-            <p className='font-thin'> {order.date}</p>
+            <p className='font-thin'> {formatValue(order.date)}</p>
           </p>
           <p className='font-bold'>{t("Transport.location")}
             <p className='font-thin'> {formatValue(order.location)}</p>
