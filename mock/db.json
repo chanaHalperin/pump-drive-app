@@ -384,16 +384,14 @@
     "id": 1,
     "content": "This is the privacy policy for the app. Your data is safe with us."
   },
-  "drivers_api_pumps_login_check": {
-    "name": "testUser",
-    "id": "12345",
-    "password": "password",
-    "transportId": "transport123"
+  "drivers_api_pumps_login-check": {
+    "id": "105",
+    "password": "user234"
   },
   "drivers_api_pumps_logout": {
     "message": "User logged out successfully"
   },
-  "drivers_api_data_items_list": {
+  "drivers_api_data_items-list": {
     "items": [
       {
         "id": "1",
