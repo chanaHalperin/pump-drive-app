@@ -28,3 +28,7 @@ export interface UpdateTransportProps {
   pumps: Pump[];
   onSave: (updatedTransport: Transport) => Promise<void>;
 }
+
+export interface TransportLoginFormProps {
+  onSuccess?: () => void;
+}
