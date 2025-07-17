@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
-import useDeliveryTracking from "../../hooks/useActiveDeliveryTracking";
-import ActiveOrderBanner from "../ActiveOrder/ActiveOrderBanner";
+
 import { useDispatch, useSelector } from "react-redux";
+
+import useDeliveryTracking from "../../hooks/useActiveDeliveryTracking";
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
 import type { RootState } from "../../redux/store/srore";
+import ActiveOrderBanner from "../ActiveOrder/ActiveOrderBanner";
 
 const ActiveDeliveryTracker = () => {
   const dispatch = useDispatch();
   const { locationError, clearLocationError } = useDeliveryTracking();
-  const activeOrderAfterLogin = useSelector((state: RootState) => state.activeOrder);
+  const activeOrderAfterLogin = useSelector(
+    (state: RootState) => state.activeOrder,
+  );
 
   const [showBanner, setShowBanner] = useState(false);
 

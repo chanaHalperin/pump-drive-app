@@ -3,8 +3,12 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+
+import {
+  clearActiveOrder,
+  setActiveOrder,
+} from "../../redux/slices/ActiveOrder";
 import { updateTransport } from "../../redux/slices/TransportList";
-import { setActiveOrder, clearActiveOrder } from "../../redux/slices/ActiveOrder"
 import type { RootState } from "../../redux/store/srore";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
@@ -99,17 +103,14 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
       dispatch(
         updateTransport({
           statusId: selectedStatus,
-          id: String(updated.id)
+          id: String(updated.id),
         }),
       );
 
-      if (selectedStatus === 2)
-      {
+      if (selectedStatus === 2) {
         dispatch(setActiveOrder(updated));
         navigation("/map-tracking");
-      }
-      else if (selectedStatus === 3) 
-        dispatch(clearActiveOrder());    
+      } else if (selectedStatus === 3) dispatch(clearActiveOrder());
 
       showToast(t("StatusSelection.messages.statusUpdated"));
       setTimeout(onClose, 2000);

@@ -1,7 +1,10 @@
 import axios from "axios";
 import type { AxiosResponse } from "axios";
 
-import type { Data, deliveryTrackingLocation } from "../../types/interfaces/Data";
+import type {
+  Data,
+  deliveryTrackingLocation,
+} from "../../types/interfaces/Data";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const sign = "_";

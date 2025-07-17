@@ -3,11 +3,15 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
+import { setActiveOrderAfterLogin } from "../../hooks/IsActiveOrder";
+import { updateJustLogin } from "../../redux/slices/ActiveOrder";
 import { loginDriver } from "../../redux/slices/authSlice";
-import { store, type AppDispatch, type RootState } from "../../redux/store/srore";
+import {
+  type AppDispatch,
+  type RootState,
+  store,
+} from "../../redux/store/srore";
 import type { TransportLoginFormProps } from "../../types/interfaces/TransportLoginFormProps";
-import { setActiveOrderAfterLogin }  from "../../hooks/IsActiveOrder"
-import {updateJustLogin} from "../../redux/slices/ActiveOrder";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 

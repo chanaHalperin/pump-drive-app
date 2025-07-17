@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+
 import { useTranslation } from "react-i18next";
-import { sendLocationToApi } from "../services/api/Mock";
-import type { deliveryTrackingLocation } from "../types/interfaces/Data";
 import { useDispatch, useSelector } from "react-redux";
-import { updateTransport } from "../redux/slices/TransportList";
+
 import { updateActiveOrder } from "../redux/slices/ActiveOrder";
+import { updateTransport } from "../redux/slices/TransportList";
 import type { RootState } from "../redux/store/srore";
 import type { AppDispatch } from "../redux/store/srore";
+import { sendLocationToApi } from "../services/api/Mock";
+import type { deliveryTrackingLocation } from "../types/interfaces/Data";
 
 const useDeliveryTracking = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -19,7 +21,9 @@ const useDeliveryTracking = () => {
 
   useEffect(() => {
     const checkPermissionAndSetShouldTrack = async () => {
-      const permission = await navigator.permissions.query({ name: "geolocation" as PermissionName });
+      const permission = await navigator.permissions.query({
+        name: "geolocation" as PermissionName,
+      });
       setShouldTrack(permission.state === "granted" && !!activeOrder);
 
       permission.onchange = () => {
@@ -53,16 +57,23 @@ const useDeliveryTracking = () => {
       try {
         await sendLocationToApi(locationPayload);
       } catch (error) {
-        setlocationError(t("ActiveDeliveryTracking.LocationError", {error: error instanceof Error ? error.message : String(error),}) );
+        setlocationError(
+          t("ActiveDeliveryTracking.LocationError", {
+            error: error instanceof Error ? error.message : String(error),
+          }),
+        );
       }
 
-      dispatch(updateTransport({ id: activeOrder!.id, Lat: latitude, Lng: longitude }));
+      dispatch(
+        updateTransport({ id: activeOrder!.id, Lat: latitude, Lng: longitude }),
+      );
       dispatch(updateActiveOrder({ Lat: latitude, Lng: longitude }));
     };
 
     const tryGetLocation = () => {
-      navigator.geolocation.getCurrentPosition(sendLocation, () => {
-      }, { enableHighAccuracy: true });
+      navigator.geolocation.getCurrentPosition(sendLocation, () => {}, {
+        enableHighAccuracy: true,
+      });
     };
 
     tryGetLocation();
@@ -78,7 +89,7 @@ const useDeliveryTracking = () => {
 
   return {
     locationError,
-    clearLocationError: () => setlocationError(null)
+    clearLocationError: () => setlocationError(null),
   };
 };
 

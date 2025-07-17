@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+
 import type { Transport } from "../../types/interfaces/transport";
 
 interface ActiveOrderState {
@@ -30,5 +31,10 @@ const activeOrderSlice = createSlice({
   },
 });
 
-export const { setActiveOrder,updateActiveOrder,updateJustLogin, clearActiveOrder } = activeOrderSlice.actions;
+export const {
+  setActiveOrder,
+  updateActiveOrder,
+  updateJustLogin,
+  clearActiveOrder,
+} = activeOrderSlice.actions;
 export default activeOrderSlice.reducer;

@@ -18,7 +18,7 @@ const mockTransportList: Transport[] = [
   {
     id: "2",
     PumpTruckId: 1,
-    Lat: 32.7940,
+    Lat: 32.794,
     Lng: 34.9896,
     driverId: "101",
     statusId: 2,
@@ -73,7 +73,7 @@ const mockTransportList: Transport[] = [
   {
     id: "7",
     PumpTruckId: 1,
-    Lat: 32.1650,
+    Lat: 32.165,
     Lng: 34.8447,
     driverId: "101",
     statusId: 6,
@@ -93,8 +93,6 @@ const mockTransportList: Transport[] = [
     date: new Date("2025-06-17").toISOString(),
   },
 ];
-
-
 
 interface TransportState {
   transportList: Transport[];
@@ -117,9 +115,13 @@ const transportListSlice = createSlice({
     //     state.transportList[index] = action.payload;
     //   }
     // },
-    updateTransport: ( state, action: PayloadAction<{ id: string } & Partial<Transport>> ) => {
+    updateTransport: (
+      state,
+      action: PayloadAction<{ id: string } & Partial<Transport>>,
+    ) => {
       const index = state.transportList.findIndex(
-        (t) => t.id === action.payload.id);
+        (t) => t.id === action.payload.id,
+      );
       if (index !== -1) {
         state.transportList[index] = {
           ...state.transportList[index],
@@ -127,7 +129,6 @@ const transportListSlice = createSlice({
         };
       }
     },
-
 
     deleteTransport: (state, action: PayloadAction<string>) => {
       state.transportList = state.transportList.filter(
