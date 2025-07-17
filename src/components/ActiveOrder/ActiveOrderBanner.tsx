@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 import type { RootState } from "../../redux/store/srore";
 
-const ActiveDeliveryBanner: React.FC = () => {
+const ActiveOrderBanner: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const activeOrderId = useSelector(
@@ -28,4 +28,4 @@ const ActiveDeliveryBanner: React.FC = () => {
   );
 };
 
-export default ActiveDeliveryBanner;
+export default ActiveOrderBanner;

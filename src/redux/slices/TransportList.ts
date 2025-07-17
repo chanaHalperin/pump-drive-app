@@ -107,14 +107,6 @@ const transportListSlice = createSlice({
     addTransport: (state, action: PayloadAction<Transport>) => {
       state.transportList.push(action.payload);
     },
-    // updateTransport: (state, action: PayloadAction<Transport>) => {
-    //   const index = state.transportList.findIndex(
-    //     (t) => t.id === action.payload.id,
-    //   );
-    //   if (index !== -1) {
-    //     state.transportList[index] = action.payload;
-    //   }
-    // },
     updateTransport: (
       state,
       action: PayloadAction<{ id: string } & Partial<Transport>>,

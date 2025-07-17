@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
-import { setActiveOrderAfterLogin } from "../../hooks/IsActiveOrder";
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
 import { loginDriver } from "../../redux/slices/authSlice";
 import {
@@ -12,6 +11,7 @@ import {
   store,
 } from "../../redux/store/srore";
 import type { TransportLoginFormProps } from "../../types/interfaces/TransportLoginFormProps";
+import { IsActiveOrder } from "../../utils/IsActiveOrder";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
@@ -28,7 +28,7 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
     const result = await dispatch(loginDriver({ id, password }));
     if (result.meta.requestStatus === "fulfilled") {
       const getState = () => store.getState();
-      setActiveOrderAfterLogin(dispatch, getState);
+      IsActiveOrder(dispatch, getState);
       dispatch(updateJustLogin(true));
       onSuccess?.();
     }
