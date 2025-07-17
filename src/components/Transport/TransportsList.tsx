@@ -53,7 +53,8 @@ const TransportList = () => {
   return (
     <>
       <OptionBar />
-      <TransportDatePicker />
+      {state != "all" && <br />}
+      {state === "all" && <TransportDatePicker />}
       {filtered.length > 0 ? (
         <ul>
           {filtered.map((item) => (
