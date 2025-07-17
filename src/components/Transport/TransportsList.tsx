@@ -11,6 +11,7 @@ import ErrorMessage from "../ErrorMessage";
 import Loading from "../Loading";
 import { NoTransports } from "../NoTransports";
 import TransportDatePicker from "../TransportDateFilter/TransportDatePicker";
+import OptionBar from "../OptionBar/OptionBar";
 
 const TransportList = () => {
   const state = useSelector((state: RootState) => state.options.status);
@@ -51,6 +52,7 @@ const TransportList = () => {
 
   return (
     <>
+      <OptionBar />
       <TransportDatePicker />
       {filtered.length > 0 ? (
         <ul>

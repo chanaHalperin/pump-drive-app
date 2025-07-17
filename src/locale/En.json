@@ -87,6 +87,7 @@
   },
   "OptionBar": {
     "Today": "Today",
+    "All": "All",
     "Open": "Open",
     "Archived": "Archived"
   },
