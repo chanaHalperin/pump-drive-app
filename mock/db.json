@@ -7,14 +7,25 @@
   },
   "users": [
     {
-      "id": "1",
-      "username": "user2",
-      "password": "user234"
+      "name": "Avi",
+      "pictureUrl": "../src/assets/images/Refresh arrow.png",
+      "tokenIdForSSO": "7cddd7vd%^dv",
+      "userPhone": "0533179486",
+      "userEmail": "Avi87@gmail.com"
     },
     {
-      "id": "2",
-      "username": "user1",
-      "password": "user123"
+      "name": "Shimi",
+      "pictureUrl": "../src/assets/images/Refresh arrow.png",
+      "tokenIdForSSO": "user234",
+      "userPhone": "0897256445",
+      "userEmail": "u48878@gmail.com"
+    },
+    {
+      "name": "beni",
+      "pictureUrl": "../src/assets/images/Refresh arrow.png",
+      "tokenIdForSSO": "ggbg28587",
+      "userPhone": "0536977148",
+      "userEmail": "beni588@gmail.com"
     }
   ],
   "transportsList": [
