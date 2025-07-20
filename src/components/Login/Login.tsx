@@ -10,7 +10,7 @@ import {
   type RootState,
   store,
 } from "../../redux/store/srore";
-import type { TransportLoginFormProps } from "../../types/interfaces/TransportLoginFormProps";
+import type { TransportLoginFormProps } from "../../types/interfaces/transport";
 import { IsActiveOrder } from "../../utils/IsActiveOrder";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

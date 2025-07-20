@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import "../redux/slices/Statuses";
-import type { DeliveryCardProps } from "../types/interfaces/IDeliveryCard";
+import type { DeliveryCardProps } from "../types/interfaces/DeliveryCard";
 import type { Status, Statuses } from "../types/interfaces/status";
 
 const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {

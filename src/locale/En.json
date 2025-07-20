@@ -2,14 +2,14 @@
   "CompanyLogin": {},
   "Login": {
     "loginDrivers": "Login Drivers",
-      "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
-      "privacyPolicy": "privacy policy",
-      "driverId": "Driver ID",
-      "password": "Password",
-      "login": "Login",
-      "loading": "Loading...",
-      "Invalid credentials": "Invalid credentials",
-      "Network error": "Network error"
+    "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
+    "privacyPolicy": "privacy policy",
+    "driverId": "Driver ID",
+    "password": "Password",
+    "login": "Login",
+    "loading": "Loading...",
+    "Invalid credentials": "Invalid credentials",
+    "Network error": "Network error"
   },
   "TransportsList": {
     "ErrorMessage": {
@@ -27,9 +27,33 @@
       "error_loading": "Error loading data"
     }
   },
+  "TransportButtons": {
+    "Get_Started": "Get Started",
+    "Edit": "Edit",
+    "Signature": "Signature",
+    "Map": "Map",
+    "Change_Status": "Change Status",
+    "Get_Started_mes": "Only if status is Order/Awaiting Execution",
+    "Edit_mes": "Only in \"Settled\" or \"Start Pumping\" status",
+    "Signature_mes": "\"Finished\" status required; after signing – \"Order already signed\" message is displayed",
+    "Map_mes": "Only when status is \"Get Started\"",
+    "Change_Status_mes": "Not possible after completion"
+  },
   "ArchiveTransports": {},
   "Transport": {},
-  "UpdateTransport": {},
+  "UpdateTransport": {
+    "title": "Update Transport Details",
+    "quantity": "Concrete Quantity (m³):",
+    "pump": "Pump:",
+    "selectPump": "Select pump",
+    "rubberHose": "Rubber hose length:",
+    "waiting": "Waiting time:",
+    "transfer": "Transfer time:",
+    "vibrationAmount": "Vibration:",
+    "driverNotes": "Driver notes:",
+    "save": "Save Changes",
+    "saving": "Saving..."
+  },
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "Privacy Policy",

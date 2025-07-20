@@ -9,6 +9,7 @@ import {
 } from "../../redux/slices/ActiveOrder";
 import { updateTransport } from "../../redux/slices/TransportList";
 import type { RootState } from "../../redux/store/srore";
+import { changeTransportStatus } from "../../services/api/Mock";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
 
@@ -77,23 +78,9 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
     }
 
     try {
-      const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/drivers_api_pumps_driver-transport-list/${transportId}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: selectedStatus }),
-        },
-      );
-
-      if (!res.ok) {
-        const errorText = await res.text();
-        showToast(
-          t("StatusSelection.errors.server", {
-            status: res.status,
-            error: errorText,
-          }),
-        );
+      const res = changeTransportStatus(transportId, String(selectedStatus));
+      if (!res) {
+        showToast(t("StatusSelection.errors.updateFailed"));
         return;
       }
 
