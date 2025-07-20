@@ -12,5 +12,11 @@
         "Today": "Today",
         "Open":"Open",
         "Archived":"Archived"
+    },
+    "LogoutDialog": {
+        "SignOut": "SignOut",
+        "Title": "Are you sure you want to log out?",
+        "Cancel": "Cancel",
+        "Confirm": "Sign Out"
     }
 }
