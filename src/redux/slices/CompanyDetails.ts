@@ -1,23 +1,21 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 interface CompanyDetails {
-    company: string
+  company: string;
 }
 
 interface CompanyState {
-    companyDetails: CompanyDetails | null;
+  companyDetails: CompanyDetails | null;
 }
 
 const initialState: CompanyState = {
-    companyDetails: null,
+  companyDetails: null,
 };
 
 const CompanyDetailsSlice = createSlice({
-    name: 'company',
-    initialState,
-    reducers: {
-
-    },
+  name: "company",
+  initialState,
+  reducers: {},
 });
 
 export default CompanyDetailsSlice.reducer;

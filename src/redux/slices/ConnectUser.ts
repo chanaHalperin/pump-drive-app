@@ -3,6 +3,8 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 
 interface User {
     name: string
+    id?: string;
+    transportId?: string;
     pictureUrl?: string;
     tokenIdForSSO?: string;
     userPhone?: string;
@@ -31,7 +33,7 @@ export const fetchUser = createAsyncThunk<User, string>(
         const data = await response.json();
         if (data.length === 0) {
             throw new Error('User not found');
-          }
+        }
         return data[0];
     }
 );
