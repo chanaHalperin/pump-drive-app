@@ -1,7 +1,9 @@
 import React from "react";
+
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+
 import type { RootState } from "../../redux/store/srore";
 
 const ShowBanner: React.FC = () => {

@@ -1,16 +1,22 @@
 import React, { useEffect, useState } from "react";
+
 import { useDispatch, useSelector } from "react-redux";
-import type { RootState, AppDispatch } from "../../redux/store/srore";
+
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
+import type { AppDispatch, RootState } from "../../redux/store/srore";
+import { watchGeolocationPermission } from "../../utils/watchGeolocationPermission";
 import AskLocation from "./AskLocation";
 import EnableTracking from "./EnableTracking";
 import ShowBanner from "./ShowBanner&Link";
-import { watchGeolocationPermission } from "../../utils/watchGeolocationPermission";
 
 const ActiveDeliveryTracker: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { activeOrder, justLogin } = useSelector((s: RootState) => s.activeOrder);
-  const [permissionStatus, setPermissionStatus] = useState<"granted" | "denied" | null>(null);
+  const { activeOrder, justLogin } = useSelector(
+    (s: RootState) => s.activeOrder,
+  );
+  const [permissionStatus, setPermissionStatus] = useState<
+    "granted" | "denied" | null
+  >(null);
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {

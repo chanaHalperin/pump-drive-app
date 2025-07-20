@@ -1,7 +1,10 @@
+import { useEffect } from "react";
+
 import { useDispatch } from "react-redux";
+
 import useCurrentLocation from "../../hooks/useCurrentLocation";
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
-import { useEffect } from "react";
+
 type AskLocationProps = {
   onStatus: (status: string) => void;
 };

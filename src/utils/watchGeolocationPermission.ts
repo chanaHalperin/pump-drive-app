@@ -1,5 +1,5 @@
 export function watchGeolocationPermission(
-  setStatus: (status: "granted" | "denied" | null) => void
+  setStatus: (status: "granted" | "denied" | null) => void,
 ): () => void | undefined {
   let permission: PermissionStatus;
 
@@ -8,8 +8,8 @@ export function watchGeolocationPermission(
       permission.state === "granted"
         ? "granted"
         : permission.state === "denied"
-        ? "denied"
-        : null
+          ? "denied"
+          : null,
     );
   };
 
