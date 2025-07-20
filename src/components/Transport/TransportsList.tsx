@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { useSelector } from "react-redux";
 
@@ -19,7 +19,7 @@ const TransportList = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchAndFilterTransports = async () => {
+  const fetchAndFilterTransports = useCallback(async () => {
     setLoading(true);
     try {
       const res = await getDriverTransportList();
@@ -37,11 +37,11 @@ const TransportList = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [state]);
 
   useEffect(() => {
     fetchAndFilterTransports();
-  }, [state]);
+  }, [fetchAndFilterTransports]);
 
   if (loading) {
     return <Loading />;
