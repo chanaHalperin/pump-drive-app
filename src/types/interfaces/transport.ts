@@ -1,5 +1,5 @@
 export interface Transport {
-  id: string; //OrderId
+  id: string;
   PumpTruckId: number;
   Lat: number;
   Lng: number;
@@ -7,5 +7,5 @@ export interface Transport {
   statusId: number;
   origin: string;
   destination: string;
-  date: string; //Date
+  date: string;
 }

@@ -111,7 +111,7 @@
   },
   "ActiveDeliveryTracking": {
     "LocationError": "Location error: {{error}}",
-    "banner": "You have a delivery in progress, tracking is starting. Please ensure location services are enabled.",
+    "banner": "You have a delivery in progress. Please ensure location services are enabled.",
     "navigation": "Go to active delivery"
   }
 }

@@ -1,42 +1,41 @@
-import { useEffect, useState } from "react";
-
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
-import useDeliveryTracking from "../../hooks/useActiveDeliveryTracking";
+import type { RootState, AppDispatch } from "../../redux/store/srore";
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
-import type { RootState } from "../../redux/store/srore";
-import ActiveOrderBanner from "../ActiveOrder/ActiveOrderBanner";
+import AskLocation from "./AskLocation";
+import EnableTracking from "./EnableTracking";
+import ShowBanner from "./ShowBanner&Link";
+import { watchGeolocationPermission } from "../../utils/watchGeolocationPermission";
 
-const ActiveDeliveryTracker = () => {
-  const dispatch = useDispatch();
-  const { locationError, clearLocationError } = useDeliveryTracking();
-  const activeOrderAfterLogin = useSelector(
-    (state: RootState) => state.activeOrder,
-  );
-
+const ActiveDeliveryTracker: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { activeOrder, justLogin } = useSelector((s: RootState) => s.activeOrder);
+  const [permissionStatus, setPermissionStatus] = useState<"granted" | "denied" | null>(null);
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
-    if (activeOrderAfterLogin.justLogin && activeOrderAfterLogin.activeOrder) {
-      setShowBanner(true);
-      const timer = setTimeout(() => {
-        setShowBanner(false);
-        dispatch(updateJustLogin(false));
-      }, 3000);
-      return () => clearTimeout(timer);
-    } else {
+    if (!activeOrder) return setPermissionStatus(null);
+    const removeListener = watchGeolocationPermission(setPermissionStatus);
+    return () => removeListener?.();
+  }, [activeOrder]);
+
+  useEffect(() => {
+    if (!activeOrder || !justLogin) return;
+    setShowBanner(true);
+    const t = setTimeout(() => {
       setShowBanner(false);
-    }
-  }, [activeOrderAfterLogin, dispatch]);
+      dispatch(updateJustLogin(false));
+    }, 8000);
+    return () => clearTimeout(t);
+  }, [activeOrder, justLogin, dispatch]);
+
   return (
     <>
-      {locationError && (
-        <div className="text-red-500">
-          {locationError}
-          <button onClick={clearLocationError}>✖</button>
-        </div>
+      {activeOrder && permissionStatus === null && (
+        <AskLocation onStatus={(s) => setPermissionStatus(s as any)} />
       )}
-      {showBanner && <ActiveOrderBanner />}
+      {activeOrder && permissionStatus === "granted" && <EnableTracking />}
+      {showBanner && <ShowBanner />}
     </>
   );
 };

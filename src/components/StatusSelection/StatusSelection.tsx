@@ -2,8 +2,6 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-
 import {
   clearActiveOrder,
   setActiveOrder,
@@ -20,7 +18,6 @@ interface StatusSelectionProps {
 const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-  const navigation = useNavigate();
   const userId = useSelector((s: RootState) => s.user.user?.id);
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
   const statuses = useSelector((s: RootState) => s.status.statuses);
@@ -109,7 +106,6 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
 
       if (selectedStatus === 2) {
         dispatch(setActiveOrder(updated));
-        navigation("/map-tracking");
       } else if (selectedStatus === 3) dispatch(clearActiveOrder());
 
       showToast(t("StatusSelection.messages.statusUpdated"));

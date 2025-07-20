@@ -1,13 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import type { Transport } from "../../types/interfaces/transport";
+import type { ActiveOrder } from "../../types/interfaces/ActiveOrder";
 
-interface ActiveOrderState {
-  activeOrder: Transport | null;
-  justLogin: false;
-}
-
-const initialState: ActiveOrderState = {
+const initialState: ActiveOrder = {
   activeOrder: null,
   justLogin: false,
 };
