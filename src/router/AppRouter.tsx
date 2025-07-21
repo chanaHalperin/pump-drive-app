@@ -56,7 +56,6 @@ export default function AppRouter() {
       <Route path="/transports-list" element={<TransportsList />} />
       <Route path="/archive-transports" element={<ArchiveTransports />} />
       <Route path="/transport/:id" element={<Transport order={order}/>} />
-      <Route path="/map-tracking" element={<MapTracking />} />
       <Route path="/update-transport/:id" element={<UpdateTransportPage />} />
       <Route path="/map-tracking/:id" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />

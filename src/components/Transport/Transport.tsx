@@ -64,7 +64,6 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
           </p>
           <p className='font-bold'>{t("Transport.vibrationAmount")}
             <p className='font-thin'>{formatValue(order.vibrationAmount)}</p>
-            
           </p>
           <p className='font-bold'>{t("Transport.driverNotes")}
             <p className='font-thin'>{formatValue(order.driverNotes)}</p>
