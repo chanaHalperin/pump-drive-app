@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { updateTransport } from "../../redux/slices/TransportList";
-import type { RootState } from "../../redux/store/srore";
+import type { RootState } from "../../redux/store/Srore";
 import { changeTransportStatus } from "../../services/api/Mock";
 import StatusList from "./StatusList";
 import Toast from "./Toast";

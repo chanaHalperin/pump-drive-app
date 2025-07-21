@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
-import type { TransportList } from "../../types/interfaces/transport";
+import type { TransportList } from "../../types/interfaces/Transport";
 
 const mockTransportList: TransportList[] = [
   {

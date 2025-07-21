@@ -4,7 +4,7 @@ import connectUserReducer from "../slices/ConnectUser";
 import optionsReducer from "../slices/OptionBarSelected";
 import statusesReducer from "../slices/Statuses";
 import transportListReducer from "../slices/TransportList";
-import authReducer from "../slices/authSlice";
+import authReducer from "../slices/AuthSlice";
 
 export const store = configureStore({
   reducer: {

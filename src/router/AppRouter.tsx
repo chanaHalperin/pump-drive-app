@@ -3,23 +3,23 @@ import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import NavigationTester from "../components/NavigationTester";
-import TransportsList from "../components/Transport/TransportsList";
-import LoginScreen from "../screens/loginScreen/LoginScreen";
+import TransportsList from "../components/transport/TransportsList";
+import LoginScreen from "../screens/login-screen/LoginScreen";
 
 const ArchiveTransports = lazy(
-  () => import("../components/Transport/ArchiveTransports"),
+  () => import("../components/transport/ArchiveTransports"),
 );
-const Transport = lazy(() => import("../components/Transport/Transport"));
+const Transport = lazy(() => import("../components/transport/Transport"));
 const UpdateTransportPage = lazy(
-  () => import("../components/Transport/UpdateTransportPage"),
+  () => import("../components/transport/UpdateTransportPage"),
 );
-const MapTracking = lazy(() => import("../components/MapTracking/MapTracking"));
+const MapTracking = lazy(() => import("../components/map-tracking/MapTracking"));
 const DocDisplayer = lazy(() => import("../components/DocDisplayer"));
 const PrivacyPolicy = lazy(
-  () => import("../components/PrivacyPolicy/PrivacyPolicy"),
+  () => import("../components/privacy-policy/PrivacyPolicy"),
 );
 const StatusSelection = lazy(
-  () => import("../components/StatusSelection/StatusSelectionCalls"),
+  () => import("../components/status-selection/StatusSelectionCalls"),
 );
 
 export default function AppRouter() {

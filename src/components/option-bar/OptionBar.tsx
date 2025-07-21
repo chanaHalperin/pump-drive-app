@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { insertSelected } from "../../redux/slices/OptionBarSelected";
-import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "../ui/Tabs";
 
 const OptionBar: React.FC = () => {
   const { t, i18n } = useTranslation();

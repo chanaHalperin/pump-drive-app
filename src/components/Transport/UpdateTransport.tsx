@@ -2,21 +2,21 @@ import React, { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
-import { Label } from "../../components/ui/label";
+import { Button } from "../ui/Button";
+import { Input } from "../ui/Input";
+import { Label } from "../ui/Label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
-import { Textarea } from "../../components/ui/textarea";
+} from "../ui/Select";
+import { Textarea } from "../ui/Textarea";
 import type {
   Transport,
   UpdateTransportProps,
-} from "../../types/interfaces/transport";
+} from "../../types/interfaces/Transport";
 
 const UpdateTransport: React.FC<UpdateTransportProps> = ({
   transport: initialTransport,

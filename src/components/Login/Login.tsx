@@ -3,11 +3,11 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
-import { loginDriver } from "../../redux/slices/authSlice";
-import type { AppDispatch, RootState } from "../../redux/store/srore";
-import type { TransportLoginFormProps } from "../../types/interfaces/transport";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+import { loginDriver } from "../../redux/slices/AuthSlice";
+import type { AppDispatch, RootState } from "../../redux/store/Srore";
+import type { TransportLoginFormProps } from "../../types/interfaces/Transport";
+import { Button } from "../ui/Button";
+import { Input } from "../ui/Input";
 
 const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
   const [id, setId] = useState("");
