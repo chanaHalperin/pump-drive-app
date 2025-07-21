@@ -2,6 +2,7 @@ import { lazy } from "react";
 
 import { Route, Routes } from "react-router-dom";
 
+import order from "../config/TransportConfig";
 import NavigationTester from "../components/NavigationTester";
 import TransportsList from "../components/Transport/TransportsList";
 import LoginScreen from "../screens/loginScreen/LoginScreen";
@@ -23,31 +24,6 @@ const StatusSelection = lazy(
 );
 
 export default function AppRouter() {
-  const order = {
-    date: '2023-10-01',
-    location: 'Location A',
-    contact: {
-      name: 'John Doe',
-      phone: '123-456-7890',
-    },
-    customer: {
-      name: 'Jane Smith',
-      phone: '098-765-4321',
-    },
-    transportNumber: 'TN12345',
-    pumpStatus: 'Operational',
-    quantityBefore: 100,
-    quantityPlus: 50,
-    pumpType: 'Type A',
-    rubberHose: 'Yes',
-    concreteType: 'Type B',
-    waiting: false,
-    transfer: true,
-    vibrationAmount: 5,
-    driverNotes: 'Driver is on time.',
-    operationNotes: 'All systems go.',
-  };
-
   return (
     <Routes>
       <Route path="/" element={<NavigationTester />} />
