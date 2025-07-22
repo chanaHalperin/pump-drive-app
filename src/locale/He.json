@@ -79,7 +79,6 @@
         "Map_mes": "רק כאשר הסטטוס הוא \"התחל\"",
         "Change_Status_mes": "לא אפשרי לאחר השלמה"
     },
-    "DocDisplayer": {},
     "StatusSelection": {
         "title": {
             "manageStatus": "ניהול סטטוס"

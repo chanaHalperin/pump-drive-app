@@ -1,38 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogCancel, AlertDialogAction, AlertDialogFooter } from "./ui/alert-dialog";
-import { useAppSelector } from "../hooks/useRedux";
+import { useAppDispatch, useAppSelector } from "../hooks/useRedux";
 import { useTranslation } from "react-i18next";
+import { logout } from "../services/api/Mock";
+import { fetchUser } from "../redux/slices/ConnectUser";
 
 
 export default function UserAvatar() {
+    const dispatch = useAppDispatch();
 
-    const { user, loading, error } = useAppSelector((state) => state.user);
+    useEffect(() => {
+        const token = localStorage.getItem("tokenIdForSSO");
+        if (token) {
+            dispatch(fetchUser(token));
+        }
+    }, []);
+
+    const { user } = useAppSelector((state) => state.user);
 
     const [openDialog, setOpenDialog] = useState(false);
 
     const { t } = useTranslation();
 
     const SignOut = async () => {
-        const token = localStorage.getItem("tokenIdForSSO");
-
-        if (token) {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/drivers/api/pumps/logout/${token}`, {
-                method: 'POST',
-            });
-
-            if (res.ok) {
-                const data = await res.json();
-                console.log("logout:", data.message);
-                localStorage.clear();
-                sessionStorage.clear();
-
-                window.location.href = "/";
-            } else {
-                const error = await res.json();
-                console.error("error:", error.message);
-            }
+        try {
+            const res = await logout();
+            console.log("logout:", res.data.message);
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "/";
+        } catch (error) {
+            console.error("Logout failed", error);
         }
     }
 
@@ -60,7 +60,7 @@ export default function UserAvatar() {
                     <DropdownMenuSeparator />
 
                     <DropdownMenuItem onClick={() => setOpenDialog(true)}>
-                       {t("Avatar.SignOut")}
+                        {t("Avatar.SignOut")}
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu >
@@ -76,5 +76,5 @@ export default function UserAvatar() {
                 </AlertDialogContent>
             </AlertDialog>
         </>
-    )       
+    )
 }
