@@ -1,4 +1,4 @@
-export interface TransportList {
+export interface Transport {
   id: string;
   PumpTruckId: number;
   Lat: number;
@@ -8,10 +8,6 @@ export interface TransportList {
   origin: string;
   destination: string;
   date: string;
-}
-
-export interface Transport {
-  id: string;
   quantity: number;
   pump: string;
   rubberHose: string;

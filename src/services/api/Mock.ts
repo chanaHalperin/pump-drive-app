@@ -13,20 +13,25 @@ export const checkLogin = async (
   data: Data["user"],
 ): Promise<string | false> => {
   try {
-    const response: AxiosResponse<{ token: string }> = await axios.post(
-      `${API_URL}/drivers${sign}api${sign}pumps${sign}login-check`,
-      data,
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
+    const response: AxiosResponse<
+      { name: string; id: string; password: string; transportId: string }[]
+    > = await axios.get(`${API_URL}/users`, {
+      params: {
+        id: data.id,
+        password: data.password,
       },
-    );
-    return response.data.token;
+    });
+
+    if (response.data.length > 0) {
+      return "mock-token";
+    } else {
+      return false;
+    }
   } catch {
     return false;
   }
 };
+
 
 export const logout = async (): Promise<AxiosResponse> => {
   return await axios.post(

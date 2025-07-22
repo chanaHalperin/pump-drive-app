@@ -65,7 +65,11 @@ const useDeliveryTracking = () => {
       }
 
       dispatch(
-        updateTransport({ id: activeOrder!.id, Lat: latitude, Lng: longitude }),
+        updateTransport({
+          ...activeOrder!,
+          Lat: latitude,
+          Lng: longitude,
+        }),
       );
       dispatch(updateActiveOrder({ Lat: latitude, Lng: longitude }));
     };
