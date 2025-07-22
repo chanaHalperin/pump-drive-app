@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useParams } from 'react-router-dom';
 
 import TransportButtons from './TransportButtons';
-import Detail from './Detail';
+import Detail from './Details';
 import { Card } from '../ui/card';
 import type { TransportProps } from '../../types/interfaces/Order';
 
@@ -11,9 +11,7 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
   const { id } = useParams<{ id: string }>();
   const status = Number(id);
   const { t } = useTranslation();
-  const formatValue = (value: string | Date | number | null | undefined): string => 
-    value == null || value === 0 ? 'None' : String(value);
-  
+
   return (
     <Card>
       <div className="sticky top-0 bg-white z-10">
@@ -22,54 +20,22 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
       <div className='flex flex-col items-center text-center  p-4 '>
         <p className='text-xl font-bold'>{t("Transport.title")}</p>
         <div className="mt-2 grid gap-2">
-          <Detail label={t("Transport.date")} value= {order.date}/>
-          <p className='font-bold'>{t("Transport.location")}
-            <p className='font-thin'> {formatValue(order.location)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.contact")}
-            <p className='font-thin'>{formatValue(order.contact.name)},</p>
-            <p className='font-thin'>{formatValue(order.contact.phone)}</p>
-          </p >
-          <p className='font-bold'>{t("Transport.customer")}
-            <p className='font-thin'>{formatValue(order.customer.name)}, </p>
-            <p className='font-thin'>{formatValue(order.customer.phone)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.transportNumber")}
-            <p className='font-thin'>{formatValue(order.transportNumber)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.pumpStatus")}
-            <p className='font-thin'>{formatValue(order.pumpStatus)}</p>
-          </p>
-          <p className='font-bold'> {t("Transport.quantityBefore")}
-            <p className='font-thin'>{formatValue(order.quantityBefore)}</p>
-          </p >
-          <p className='font-bold'>{t("Transport.quantityPlus")}
-            <p className='font-thin'>{formatValue(order.quantityPlus)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.pumpType")}
-            <p className='font-thin'>{formatValue(order.pumpType)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.rubberHose")}
-            <p className='font-thin'>{formatValue(order.rubberHose)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.concreteType")}
-            <p className='font-thin'>{formatValue(order.concreteType)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.waiting")}
-            <p className='font-thin'>{formatValue(order.waiting ? 'Yes' : 'No')}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.transfer")}
-            <p className='font-thin'>{formatValue(order.transfer ? 'Yes' : 'No')}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.vibrationAmount")}
-            <p className='font-thin'>{formatValue(order.vibrationAmount)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.driverNotes")}
-            <p className='font-thin'>{formatValue(order.driverNotes)}</p>
-          </p>
-          <p className='font-bold'>{t("Transport.operationNotes")}
-            <p className='font-thin'>{formatValue(order.operationNotes)}</p>
-          </p>
+        <Detail label={t("Transport.date")} value={order.date} />
+          <Detail label={t("Transport.location")} value={order.location} />
+          <Detail label={t("Transport.contact")} value={`${order.contact.name}, ${order.contact.phone}`} />
+          <Detail label={t("Transport.customer")} value={`${order.customer.name}, ${order.customer.phone}`} />
+          <Detail label={t("Transport.transportNumber")} value={order.transportNumber} />
+          <Detail label={t("Transport.pumpStatus")} value={order.pumpStatus} />
+          <Detail label={t("Transport.quantityBefore")} value={order.quantityBefore} />
+          <Detail label={t("Transport.quantityPlus")} value={order.quantityPlus} />
+          <Detail label={t("Transport.pumpType")} value={order.pumpType} />
+          <Detail label={t("Transport.rubberHose")} value={order.rubberHose} />
+          <Detail label={t("Transport.concreteType")} value={order.concreteType} />
+          <Detail label={t("Transport.waiting")} value={order.waiting ? 'Yes' : 'No'} />
+          <Detail label={t("Transport.transfer")} value={order.transfer ? 'Yes' : 'No'} />
+          <Detail label={t("Transport.vibrationAmount")} value={order.vibrationAmount} />
+          <Detail label={t("Transport.driverNotes")} value={order.driverNotes} />
+          <Detail label={t("Transport.operationNotes")} value={order.operationNotes} />
         </div>
       </div>
     </Card>
