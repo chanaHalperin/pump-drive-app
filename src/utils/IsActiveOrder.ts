@@ -12,7 +12,7 @@ export const IsActiveOrder = (
   if (!userId) return;
 
   const activeTransport = transportList.find(
-    (t) => t.driverId === userId && t.statusId >= 2 && t.statusId <= 6,
+    (t) => t.driverId === userId && t.statusId == 2
   );
   if (activeTransport) {
     dispatch(setActiveOrder(activeTransport));
