@@ -44,7 +44,7 @@
   "transportsList": [
     {
       "id": "1",
-      "quantity": 5,
+      "quantity": 6,
       "pump": "Pump A",
       "rubberHose": "10m",
       "waiting": "15min",
@@ -225,6 +225,8 @@
     {
       "id": "6",
       "driverId": "104",
+      "location": "Petah Tikva",
+      "color": "purple",
       "status": 5,
       "origin": "A",
       "destination": "B",
@@ -239,9 +241,7 @@
           "lng": 35.214,
           "timestamp": "2024-05-10T09:20:00Z"
         }
-      ],
-      "location": "Petah Tikva",
-      "color": "purple"
+      ]
     },
     {
       "id": "7",

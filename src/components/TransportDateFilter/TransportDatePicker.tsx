@@ -1,13 +1,17 @@
-import React, { useState } from "react";
-
+import React, { useState, useEffect } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useDispatch } from "react-redux";
-
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../../redux/store/srore";
 import { setSelectedDates } from "../../redux/slices/TransportSelectedDates";
 
 const TransportDatePicker: React.FC = () => {
   const dispatch = useDispatch();
+
+  const selectedDates = useSelector(
+    (state: RootState) => state.transportFilter.selectedDates
+  );
+
   const [isRange, setIsRange] = useState(false);
   const [singleDate, setSingleDate] = useState<Date | null>(null);
   const [rangeDates, setRangeDates] = useState<[Date | null, Date | null]>([
@@ -15,32 +19,66 @@ const TransportDatePicker: React.FC = () => {
     null,
   ]);
 
+  useEffect(() => {
+    if (selectedDates?.start && selectedDates?.end) {
+      setIsRange(true);
+      setRangeDates([
+        new Date(selectedDates.start),
+        new Date(selectedDates.end),
+      ]);
+      setSingleDate(null);
+    } else if (selectedDates?.start) {
+      setIsRange(false);
+      setSingleDate(new Date(selectedDates.start));
+      setRangeDates([null, null]);
+    } else {
+      setIsRange(false);
+      setSingleDate(null);
+      setRangeDates([null, null]);
+    }
+  }, [selectedDates]);
+
   const handleSingleChange = (date: Date | null) => {
     setSingleDate(date);
-    dispatch(setSelectedDates({ start: date, end: null }));
+    dispatch(
+      setSelectedDates({ start: date?.toISOString() ?? null, end: null })
+    );
   };
 
   const handleRangeChange = (dates: [Date | null, Date | null]) => {
     const [start, end] = dates;
     setRangeDates(dates);
-    dispatch(setSelectedDates({ start, end }));
+    if (!end) return;
+    if (start && end) {
+      dispatch(
+        setSelectedDates({
+          start: start.toISOString(),
+          end: end.toISOString(),
+        })
+      );
+    }
   };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const newValue = !isRange;
+    setIsRange(newValue);
+    setSingleDate(null);
+    setRangeDates([null, null]);
+    dispatch(setSelectedDates({ start: null, end: null }));
+  };
+
   return (
     <div className="bg-white p-6 rounded-xl shadow-md space-y-4">
-      <label className="flex items-center space-x-2 text-right font-medium text-gray-700">
+      <div className="flex items-center space-x-2 text-right font-medium text-gray-700">
         <input
           type="checkbox"
           className="form-checkbox text-blue-600"
           checked={isRange}
-          onChange={() => {
-            setIsRange(!isRange);
-            setSingleDate(null);
-            setRangeDates([null, null]);
-            dispatch(setSelectedDates({ start: null, end: null }));
-          }}
+          onChange={handleCheckboxChange}
         />
-        <span>Select a date range</span>
-      </label>
+        <span>בחר טווח תאריכים</span>
+      </div>
 
       {isRange ? (
         <DatePicker
@@ -49,7 +87,7 @@ const TransportDatePicker: React.FC = () => {
           endDate={rangeDates[1]}
           onChange={handleRangeChange}
           isClearable
-          placeholderText="Select a date range"
+          placeholderText="בחר טווח תאריכים"
           dateFormat="dd/MM/yyyy"
           className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
@@ -58,10 +96,21 @@ const TransportDatePicker: React.FC = () => {
           selected={singleDate}
           onChange={handleSingleChange}
           isClearable
-          placeholderText="Select a single date"
+          placeholderText="בחר תאריך"
           dateFormat="dd/MM/yyyy"
           className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
+      )}
+
+      {selectedDates?.start && (
+        <p className="text-gray-700">
+          תאריך התחלה: {new Date(selectedDates.start).toLocaleDateString("he-IL")}
+        </p>
+      )}
+      {selectedDates?.end && (
+        <p className="text-gray-700">
+          תאריך סיום: {new Date(selectedDates.end).toLocaleDateString("he-IL")}
+        </p>
       )}
     </div>
   );

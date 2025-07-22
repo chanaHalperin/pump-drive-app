@@ -49,8 +49,7 @@ export const getItemsList = async (): Promise<AxiosResponse> => {
 };
 
 export const getDriverTransportList = async (): Promise<AxiosResponse> => {
-  return await axios.get(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}driver-transport-list`,
+  return await axios.get(`${API_URL}/drivers_api_pumps_driver-transport-list`,
     {
       headers: {
         "Content-Type": "application/json",
@@ -61,7 +60,7 @@ export const getDriverTransportList = async (): Promise<AxiosResponse> => {
 
 export const getOnWayDelivery = async (id: string): Promise<AxiosResponse> => {
   const response = await axios.get(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}get-onWay-delivery/${id}`,
+    `${API_URL}/drivers_api_pumps_get-onWay-delivery`,
   );
   return response.data.isOpen;
 };
@@ -70,7 +69,7 @@ export const addPumpTrackRow = async (
   data: Data["tracking"],
 ): Promise<AxiosResponse> => {
   return await axios.post(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}add-pump-track-row`,
+    `${API_URL}/drivers_api_pumps_add-pump-track-row`,
     data,
     {
       headers: {
@@ -85,7 +84,7 @@ export const changeTransportStatus = async (
   status: string,
 ): Promise<AxiosResponse> => {
   return await axios.get(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}change-transport-status/${id}/${status}`,
+    `${API_URL}/drivers_api_pumps_change-transport-status/${id}/${status}`,
   );
 };
 
@@ -94,7 +93,7 @@ export const updateTransport = async (
   data: Data["transport"],
 ): Promise<AxiosResponse> => {
   return await axios.post(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}update-transport/${id}`,
+    `${API_URL}/drivers_api_pumps_update-transport/${id}`,
     data,
   );
 };
@@ -103,7 +102,7 @@ export const signOnOrder = async (
   data: Data["order"],
 ): Promise<AxiosResponse> => {
   return await axios.post(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}sign-on-order`,
+    `${API_URL}/drivers_api_pumps_sign-on-order`,
     data,
     {
       headers: {
@@ -115,6 +114,6 @@ export const signOnOrder = async (
 
 export const checkOpenTransports = async (): Promise<AxiosResponse> => {
   return await axios.get(
-    `${API_URL}/drivers${sign}api${sign}pumps${sign}check-open-transports`,
+    `${API_URL}/drivers_api_pumps_check-open-transports`,
   );
 };

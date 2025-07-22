@@ -4,7 +4,7 @@ export interface TransportList {
   statusId: number;
   origin: string;
   destination: string;
-  date: Date;
+  date: string;
 }
 
 export interface Transport {
@@ -31,4 +31,28 @@ export interface UpdateTransportProps {
 
 export interface TransportLoginFormProps {
   onSuccess?: () => void;
+}
+export interface TransportState {
+  transportList: TransportList[];
+  selectedDates: {
+    start: string | null;
+    end: string | null;
+  };
+}
+
+export interface RootState {
+  transportFilter: any;
+  transport: any;
+  options: {
+    status: "today" | "opens" | "archive";
+  };
+}
+export type DateRange = {
+  start: string | null;
+  end: string | null;
+};
+
+
+export interface TransportStateSelect {
+  selectedDates: DateRange | null;
 }

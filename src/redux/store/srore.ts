@@ -5,14 +5,16 @@ import optionsReducer from "../slices/OptionBarSelected";
 import statusesReducer from "../slices/Statuses";
 import transportListReducer from "../slices/TransportList";
 import authReducer from "../slices/authSlice";
+import transportFilterReducer from "../slices/TransportSelectedDates";
 
 export const store = configureStore({
   reducer: {
     status: statusesReducer,
-    transports: transportListReducer,
+    transport: transportListReducer,
     user: connectUserReducer,
     auth: authReducer,
     options: optionsReducer,
+    transportFilter: transportFilterReducer,
   },
 });
 
