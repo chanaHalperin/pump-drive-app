@@ -27,6 +27,18 @@
             "error_loading": "שגיאה בטעינת נתונים"
         }
     },
+    "TransportButtons": {
+        "Get_Started": "התחל",
+        "Edit": "עריכה",
+        "Signature": "חתימה",
+        "Map": "מפה",
+        "Change_Status": "שינוי סטטוס",
+        "Get_Started_mes": "רק אם הסטטוס הוא הזמנה/ממתין לביצוע",
+        "Edit_mes": "רק במצב \"הסתיים\" או \"התחל שאיבה\"",
+        "Signature_mes": "נדרש סטטוס \"סיום\"; לאחר החתימה - מוצגת ההודעה \"ההזמנה כבר חתומה\"",
+        "Map_mes": "רק כאשר הסטטוס הוא \"התחל\"",
+        "Change_Status_mes": "לא אפשרי לאחר השלמה"
+    },
     "ArchiveTransports": {},
     "Transport": {},
     "UpdateTransport": {
@@ -42,7 +54,6 @@
         "save": "שמור שינויים",
         "saving": "שומר..."
     },
-    "MapTracking": {},
     "DocDisplayer": {},
     "PrivacyPolicy": {
         "title": "מדיניות פרטיות",
@@ -66,18 +77,6 @@
         "section6": "יצירת קשר",
         "text6": "לשאלות או בקשות בנוגע לפרטיות, ניתן לפנות אלינו באמצעות טופס יצירת הקשר באפליקציה.",
         "BackToHome": "חזרה לעמוד הבית"
-    },
-    "TransportButtons": {
-        "Get_Started": "התחל",
-        "Edit": "עריכה",
-        "Signature": "חתימה",
-        "Map": "מפה",
-        "Change_Status": "שינוי סטטוס",
-        "Get_Started_mes": "רק אם הסטטוס הוא הזמנה/ממתין לביצוע",
-        "Edit_mes": "רק במצב \"הסתיים\" או \"התחל שאיבה\"",
-        "Signature_mes": "נדרש סטטוס \"סיום\"; לאחר החתימה - מוצגת ההודעה \"ההזמנה כבר חתומה\"",
-        "Map_mes": "רק כאשר הסטטוס הוא \"התחל\"",
-        "Change_Status_mes": "לא אפשרי לאחר השלמה"
     },
     "StatusSelection": {
         "title": {
