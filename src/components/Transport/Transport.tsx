@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useParams } from 'react-router-dom';
 
 import TransportButtons from './TransportButtons';
+import Detail from './Detail';
 import { Card } from '../ui/card';
 import type { TransportProps } from '../../types/interfaces/Order';
 
@@ -21,9 +22,7 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
       <div className='flex flex-col items-center text-center  p-4 '>
         <p className='text-xl font-bold'>{t("Transport.title")}</p>
         <div className="mt-2 grid gap-2">
-          <p className='font-bold'>{t("Transport.date")}
-            <p className='font-thin'> {formatValue(order.date)}</p>
-          </p>
+          <Detail label={t("Transport.date")} value= {order.date}/>
           <p className='font-bold'>{t("Transport.location")}
             <p className='font-thin'> {formatValue(order.location)}</p>
           </p>
