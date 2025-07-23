@@ -132,5 +132,12 @@
       "continueFromDefault": "Continuing anyway.",
       "failConvertAddress": "Failed to convert address to coordinates."
     }
+  },
+  "NoTransport":{
+    "title": "No Transport",
+    "explanation": "No transports were found available"
+  },
+  "Refresh":{
+    "refreshButton": "refresh"
   }
 }
