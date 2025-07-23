@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogCancel, AlertDialogAction, AlertDialogFooter } from "./ui/alert-dialog";
-import { useAppDispatch, useAppSelector } from "../hooks/useRedux";
 import { useTranslation } from "react-i18next";
 import { logout } from "../services/api/Mock";
 import { fetchUser } from "../redux/slices/ConnectUser";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "../redux/store/store";
 
 
 export default function UserAvatar() {
-    const dispatch = useAppDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         const token = localStorage.getItem("tokenIdForSSO");
@@ -18,7 +19,7 @@ export default function UserAvatar() {
         }
     }, []);
 
-    const { user } = useAppSelector((state) => state.user);
+    const { user } = useSelector((state: RootState) => state.user);
 
     const [openDialog, setOpenDialog] = useState(false);
 
