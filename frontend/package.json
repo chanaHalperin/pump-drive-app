@@ -17,10 +17,7 @@
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-select": "^2.2.5",
     "@radix-ui/react-slot": "^1.2.3",
-<<<<<<< HEAD:frontend/package.json
     "@radix-ui/react-tabs": "^1.1.12",
-=======
->>>>>>> 4136e916219f2bdcb211900a9c94030f865c2c5b:package.json
     "@react-google-maps/api": "^2.20.7",
     "@react-icons/all-files": "^4.1.0",
     "@reduxjs/toolkit": "^2.8.2",
