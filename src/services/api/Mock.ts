@@ -32,7 +32,6 @@ export const checkLogin = async (
   }
 };
 
-
 export const logout = async (): Promise<AxiosResponse> => {
   return await axios.post(
     `${API_URL}/drivers${sign}api${sign}pumps${sign}logout`,
