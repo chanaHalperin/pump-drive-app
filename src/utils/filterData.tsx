@@ -15,6 +15,11 @@ const filterData = (state: string, data: Delivery[]) => {
         const itemDate = new Date(item.date).toISOString().split("T")[0];
         return itemDate < today;
       });
+    case "all":
+      return data.filter((item) => {
+        const itemDate = new Date(item.date).toISOString().split("T")[0];
+        return itemDate > today;
+      });
     default:
       return [];
   }
