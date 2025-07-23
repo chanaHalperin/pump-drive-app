@@ -3,7 +3,8 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 import {type User, type UserState } from "../../types/interfaces/connectUser";
 
 const initialState: UserState = {
-    user: { name: "moshe", id: "105", transportId: "8" }||null,
+    user: { name: "moshe", id: "105", transportId: "8" },
+    userID: null,
     loading: false,
     error: null,
 };
@@ -30,6 +31,12 @@ const connectUserSlice = createSlice({
         setUser(state, action: PayloadAction<User>) {
             state.user = action.payload;
         },
+        connectUser: (state, action) => {
+          state.userID = action.payload.id;
+        },
+        disconnectUser: (state) => {
+          state.userID = null;
+        },
     },
 
     extraReducers: (builder) => {
@@ -49,6 +56,6 @@ const connectUserSlice = createSlice({
     },
 });
 
-export const { setUser } = connectUserSlice.actions;
+export const { setUser, connectUser, disconnectUser } = connectUserSlice.actions;
 
 export default connectUserSlice.reducer;
