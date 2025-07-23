@@ -1,24 +1,9 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-
-interface User {
-    name: string
-    id?: string;
-    transportId?: string;
-    pictureUrl?: string;
-    tokenIdForSSO?: string;
-    userPhone?: string;
-    userEmail?: string;
-}
-
-interface UserState {
-    user: User | null;
-    loading: boolean;
-    error: string | null;
-}
+import {type User, type UserState } from "../../types/interfaces/connectUser";
 
 const initialState: UserState = {
-    user: null,
+    user: { name: "moshe", id: "105", transportId: "8" }||null,
     loading: false,
     error: null,
 };
