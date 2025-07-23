@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
+import { connectUser } from "../../redux/slices/ConnectUser";
 import { loginDriver } from "../../redux/slices/authSlice";
 import type { AppDispatch, RootState } from "../../redux/store/srore";
 import type { TransportLoginFormProps } from "../../types/interfaces/transport";
@@ -21,6 +22,7 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
 
     const result = await dispatch(loginDriver({ id, password }));
     if (result.meta.requestStatus === "fulfilled") {
+      dispatch(connectUser(id));
       onSuccess?.();
     }
   };
