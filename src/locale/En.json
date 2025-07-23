@@ -117,6 +117,7 @@
   },
   "OptionBar": {
     "Today": "Today",
+    "All": "From today onwards",
     "Open": "Open",
     "Archived": "Archived"
   },
