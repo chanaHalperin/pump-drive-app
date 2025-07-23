@@ -1,6 +1,6 @@
 {
-    "CompanyLogin": {},
-    "Login": {
+  "CompanyLogin": {},
+  "Login": {
         "loginDrivers": "Login Drivers",
         "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
         "privacyPolicy": "privacy policy",
@@ -10,8 +10,8 @@
         "loading": "Loading...",
         "Invalid credentials": "Invalid credentials",
         "Network error": "Network error"
-    },
-    "TransportsList": {
+  },
+  "TransportsList": {
         "ErrorMessage": {
             "retry": "retry",
             "no_transports_found": "No transports found.",
@@ -26,118 +26,141 @@
             "error_network": "Unable to connect to the server. Check network connection.",
             "error_loading": "Error loading data"
         }
+  },
+  "TransportButtons": {
+    "Get_Started": "Get Started",
+    "Edit": "Edit",
+    "Signature": "Signature",
+    "Map": "Map",
+    "Change_Status": "Change Status",
+    "Get_Started_mes": "Only if status is Order/Awaiting Execution",
+    "Edit_mes": "Only in \"Settled\" or \"Start Pumping\" status",
+    "Signature_mes": "\"Finished\" status required; after signing – \"Order already signed\" message is displayed",
+    "Map_mes": "Only when status is \"Get Started\"",
+    "Change_Status_mes": "Not possible after completion"
+  },
+  "ArchiveTransports": {},
+  "Transport": {
+    "title":"Order Details",
+    "date": "Date:",
+    "location": "Location:",
+    "contact": "Contact:",
+    "customer": "Customer:",
+    "transportNumber": "Transport Number:",
+    "pumpStatus": "Pump Status:",
+    "quantityBefore": "Quantity Before:",
+    "quantityPlus": "Quantity Plus:",
+    "pumpType": "Pump Type:",
+    "rubberHose": "Rubber Hose:",
+    "concreteType": "Concrete Type:",
+    "waiting": "Waiting:",
+    "transfer": "Transfer:",
+    "vibrationAmount": "Vibration Amount:",
+    "driverNotes": "Driver Notes:",
+    "operationNotes": "Operation Notes:"
+  },
+  "UpdateTransport": {
+    "title": "Update Transport Details",
+    "quantity": "Concrete Quantity (m³):",
+    "pump": "Pump:",
+    "selectPump": "Select pump",
+    "rubberHose": "Rubber hose length:",
+    "waiting": "Waiting time:",
+    "transfer": "Transfer time:",
+    "vibrationAmount": "Vibration:",
+    "driverNotes": "Driver notes:",
+    "save": "Save Changes",
+    "saving": "Saving..."
+  },
+  "DocDisplayer": {},
+  "PrivacyPolicy": {
+    "title": "Privacy Policy",
+    "intro": "Your privacy is important to us. This document explains how we collect, use, store, and protect your information in the Concrete Mixer Driver App.",
+    "section1": "What information do we collect?",
+    "list1_1": "Login details: username and password.",
+    "list1_2": "Personal information you provided (such as name, phone, email).",
+    "list1_3": "Technical information: IP address, device type, operating system, login times.",
+    "list1_4": "Trip information: daily trip details, locations, start and end times.",
+    "section2": "How do we use the information?",
+    "list2_1": "To identify and authenticate the driver in the system.",
+    "list2_2": "To display daily trip details and update trip statuses.",
+    "list2_3": "To improve the service, provide technical support, and respond to inquiries.",
+    "list2_4": "To comply with legal and regulatory requirements.",
+    "section3": "Information Security and Storage",
+    "text3": "We take reasonable security measures to protect your information. Access to information is limited to authorized personnel only. However, we cannot guarantee absolute security.",
+    "section4": "Sharing Information with Third Parties",
+    "text4": "We do not share personal information with third parties, except as required by law or for the proper operation of the app (such as technology service providers).",
+    "section5": "Changes to the Policy",
+    "text5": "We may update this policy from time to time. Updates will be published on this page.",
+    "section6": "Contact Us",
+    "text6": "For questions or requests regarding privacy, you can contact us via the contact form in the app.",
+    "BackToHome": "Back to Home"
+  },
+  "StatusSelection": {
+    "title": {
+      "manageStatus": "Manage Status"
     },
-    "TransportButtons": {
-        "Get_Started": "Get Started",
-        "Edit": "Edit",
-        "Signature": "Signature",
-        "Map": "Map",
-        "Change_Status": "Change Status",
-        "Get_Started_mes": "Only if status is Order/Awaiting Execution",
-        "Edit_mes": "Only in \"Settled\" or \"Start Pumping\" status",
-        "Signature_mes": "\"Finished\" status required; after signing – \"Order already signed\" message is displayed",
-        "Map_mes": "Only when status is \"Get Started\"",
-        "Change_Status_mes": "Not possible after completion"
+    "statuses": {
+      "0": "Order",
+      "1": "Awaiting execution",
+      "2": "Set off",
+      "3": "Arrived at the location",
+      "4": "Settled down",
+      "5": "Started pumping",
+      "6": "Finished"
     },
-    "ArchiveTransports": {},
-    "Transport": {},
-    "UpdateTransport": {
-        "title": "Update Transport Details",
-        "quantity": "Concrete Quantity (m³):",
-        "pump": "Pump:",
-        "selectPump": "Select pump",
-        "rubberHose": "Rubber hose length:",
-        "waiting": "Waiting time:",
-        "transfer": "Transfer time:",
-        "vibrationAmount": "Vibration:",
-        "driverNotes": "Driver notes:",
-        "save": "Save Changes",
-        "saving": "Saving..."
+    "buttons": {
+      "updateStatus": "Update Status",
+      "back": "Back"
     },
-    "DocDisplayer": {},
-    "PrivacyPolicy": {
-        "title": "Privacy Policy",
-        "intro": "Your privacy is important to us. This document explains how we collect, use, store, and protect your information in the Concrete Mixer Driver App.",
-        "section1": "What information do we collect?",
-        "list1_1": "Login details: username and password.",
-        "list1_2": "Personal information you provided (such as name, phone, email).",
-        "list1_3": "Technical information: IP address, device type, operating system, login times.",
-        "list1_4": "Trip information: daily trip details, locations, start and end times.",
-        "section2": "How do we use the information?",
-        "list2_1": "To identify and authenticate the driver in the system.",
-        "list2_2": "To display daily trip details and update trip statuses.",
-        "list2_3": "To improve the service, provide technical support, and respond to inquiries.",
-        "list2_4": "To comply with legal and regulatory requirements.",
-        "section3": "Information Security and Storage",
-        "text3": "We take reasonable security measures to protect your information. Access to information is limited to authorized personnel only. However, we cannot guarantee absolute security.",
-        "section4": "Sharing Information with Third Parties",
-        "text4": "We do not share personal information with third parties, except as required by law or for the proper operation of the app (such as technology service providers).",
-        "section5": "Changes to the Policy",
-        "text5": "We may update this policy from time to time. Updates will be published on this page.",
-        "section6": "Contact Us",
-        "text6": "For questions or requests regarding privacy, you can contact us via the contact form in the app.",
-        "BackToHome": "Back to Home"
+    "messages": {
+      "loadingData": "Loading data...",
+      "loading": "Loading...",
+      "statusUpdated": "✅ Status updated successfully!"
     },
-    "StatusSelection": {
-        "title": {
-            "manageStatus": "Manage Status"
-        },
-        "statuses": {
-            "0": "Order",
-            "1": "Awaiting execution",
-            "2": "Set off",
-            "3": "Arrived at the location",
-            "4": "Settled down",
-            "5": "Started pumping",
-            "6": "Finished"
-        },
-        "buttons": {
-            "updateStatus": "Update Status",
-            "back": "Back"
-        },
-        "messages": {
-            "loadingData": "Loading data...",
-            "loading": "Loading...",
-            "statusUpdated": "✅ Status updated successfully!"
-        },
-        "errors": {
-            "transportNotFound": "Transport not found.",
-            "localTransportNotFound": "Local transport not found.",
-            "invalidSelection": "Please select a valid status.",
-            "conflict": "⚠️ Another transport is already in this status.",
-            "unknown": "An unknown error occurred.",
-            "server": "Server error: {{status}} - {{error}}"
-        }
-    },
-    "OptionBar": {
-        "Today": "Today",
-        "Open": "Open",
-        "Archived": "Archived"
-    },
-    "MapTracking": {
-        "details": {
-            "title": "Details and Navigation",
-            "address": "address",
-            "name": "name",
-            "ETA": "ETA"
-        },
-        "ExternalNavigation": {
-            "googleMaps": "Open in Google Maps",
-            "waze": "Open in Waze",
-            "startNavigation": "Start Navigation"
-        },
-        "error": {
-            "noLocation": "No location available, Please enable location.",
-            "permissionDenied": "Please allow location access.",
-            "continueFromDefault": "Continuing anyway.",
-            "failConvertAddress": "Failed to convert address to coordinates."
-        }
-    },
-    "Avatar": {
-        "SignOut": "SignOut",
-        "Title": "Are you sure you want to log out?",
-        "Cancel": "Cancel",
-        "Confirm": "Sign Out"
+    "errors": {
+      "transportNotFound": "Transport not found.",
+      "localTransportNotFound": "Local transport not found.",
+      "invalidSelection": "Please select a valid status.",
+      "conflict": "⚠️ Another transport is already in this status.",
+      "unknown": "An unknown error occurred.",
+      "server": "Server error: {{status}} - {{error}}"
     }
-    
+  },
+  "OptionBar": {
+    "Today": "Today",
+    "All": "From today onwards",
+    "Open": "Open",
+    "Archived": "Archived"
+  },
+  "MapTracking": {
+    "details": {
+      "title": "Details and Navigation",
+      "address": "address",
+      "name": "name",
+      "ETA": "ETA"
+    },
+    "ExternalNavigation": {
+      "googleMaps": "Open in Google Maps",
+      "waze": "Open in Waze",
+      "startNavigation": "Start Navigation"
+    },
+    "error": {
+      "noLocation": "No location available, Please enable location.",
+      "permissionDenied": "Please allow location access.",
+      "continueFromDefault": "Continuing anyway.",
+      "failConvertAddress": "Failed to convert address to coordinates."
+    }
+  },
+  "ActiveDeliveryTracking": {
+    "LocationError": "Location error: {{error}}",
+    "banner": "You have a delivery in progress. Please ensure location services are enabled.",
+    "navigation": "Go to active delivery"
+  },
+  "Avatar": {
+    "SignOut": "SignOut",
+    "Title": "Are you sure you want to log out?",
+    "Cancel": "Cancel",
+    "Confirm": "Sign Out"
+  }
 }

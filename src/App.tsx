@@ -1,9 +1,11 @@
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter } from "react-router-dom";
 import { Suspense } from 'react'
-import AppRouter from './router/AppRouter'
-import './i18n'
+
+import ActiveDeliveryTracker from "./components/ActiveOrder/ActiveDeliveryTracker";
+import Loading from "./components/Loading";
+import "./i18n";
+import AppRouter from "./router/AppRouter";
 import UserAvatar from './components/UserAvatar';
-import Loading from './components/Loading';
 
 
 export default function App() {
@@ -11,6 +13,7 @@ export default function App() {
     <BrowserRouter>
       <UserAvatar />
       <Suspense fallback={<Loading />}>
+        <ActiveDeliveryTracker />
         <AppRouter />
       </Suspense>
     </BrowserRouter>

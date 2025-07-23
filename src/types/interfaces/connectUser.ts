@@ -1,5 +1,5 @@
 export interface User {
-    name: string
+    name: string;
     id?: string;
     transportId?: string;
     pictureUrl?: string;
@@ -10,6 +10,7 @@ export interface User {
 
 export interface UserState {
     user: User | null;
+    userID?: string | null;
     loading: boolean;
     error: string | null;
 }
