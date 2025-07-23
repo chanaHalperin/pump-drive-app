@@ -1,5 +1,5 @@
-import { sendLocationToApi } from "../api/Mock";
 import type { Transport } from "../../types/interfaces/transport";
+import { sendLocationToApi } from "../api/Mock";
 
 export const sendLocation = async ({
   pos,

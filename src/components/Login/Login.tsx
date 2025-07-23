@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
+import { connectUser } from "../../redux/slices/ConnectUser";
 import { loginDriver } from "../../redux/slices/authSlice";
 import {
   type AppDispatch,
@@ -30,6 +31,7 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
       const getState = () => store.getState();
       IsActiveOrder(dispatch, getState);
       dispatch(updateJustLogin(true));
+      dispatch(connectUser(id));
       onSuccess?.();
     }
   };
