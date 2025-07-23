@@ -2,9 +2,9 @@ import { lazy } from "react";
 
 import { Route, Routes } from "react-router-dom";
 
-import order from "../config/TransportConfig";
 import NavigationTester from "../components/NavigationTester";
 import TransportsList from "../components/Transport/TransportsList";
+import order from "../config/TransportConfig";
 import LoginScreen from "../screens/loginScreen/LoginScreen";
 
 const ArchiveTransports = lazy(
@@ -31,7 +31,7 @@ export default function AppRouter() {
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/transports-list" element={<TransportsList />} />
       <Route path="/archive-transports" element={<ArchiveTransports />} />
-      <Route path="/transport/:id" element={<Transport order={order}/>} />
+      <Route path="/transport/:id" element={<Transport order={order} />} />
       <Route path="/update-transport/:id" element={<UpdateTransportPage />} />
       <Route path="/map-tracking/:id" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />
