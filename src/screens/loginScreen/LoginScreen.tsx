@@ -10,7 +10,7 @@ const LoginScreen: React.FC = () => {
   const { t } = useTranslation();
 
   const handleLoginSuccess = () => {
-    navigate("/TransportsListScreen");
+    navigate("/transports-list");
   };
 
   return (
