@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 
+import activeOrder from "../slices/ActiveOrder";
 import connectUserReducer from "../slices/ConnectUser";
 import optionsReducer from "../slices/OptionBarSelected";
 import statusesReducer from "../slices/Statuses";
@@ -13,6 +14,7 @@ export const store = configureStore({
     user: connectUserReducer,
     auth: authReducer,
     options: optionsReducer,
+    activeOrder: activeOrder,
   },
 });
 
