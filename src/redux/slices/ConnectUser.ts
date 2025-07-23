@@ -1,14 +1,15 @@
 import { createSlice } from "@reduxjs/toolkit";
-import type {User} from "../../types/interfaces/User"
+
+import type { User } from "../../types/interfaces/User";
 
 interface UserState {
-  user: User | null,
+  user: User | null;
   userID?: string | null;
 }
 
 const initialState: UserState = {
   user: { name: "moshe", id: "105", transportId: "8" },
-  userID: null
+  userID: null,
 };
 
 const connectUserSlice = createSlice({
@@ -20,13 +21,10 @@ const connectUserSlice = createSlice({
     },
     disconnectUser: (state) => {
       state.userID = null;
-    }
+    },
   },
 });
 
-export const {
-  connectUser,
-  disconnectUser,
-} = connectUserSlice.actions;
+export const { connectUser, disconnectUser } = connectUserSlice.actions;
 
 export default connectUserSlice.reducer;
