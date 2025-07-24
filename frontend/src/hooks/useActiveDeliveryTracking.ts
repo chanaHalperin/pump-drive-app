@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import type { RootState } from "../redux/store/store";
 import type { AppDispatch } from "../redux/store/store";
-import { createLocationGetter } from "../services/location/LocationSenderHandler";
+import { createLocationGetter } from "../services/location/locationSenderHandler";
 import { watchGeolocationPermission } from "../utils/watchGeolocationPermission";
 
 const useDeliveryTracking = () => {

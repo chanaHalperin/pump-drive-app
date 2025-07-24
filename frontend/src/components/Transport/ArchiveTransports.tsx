@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 const ArchiveTransports = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch(); // העבר את dispatch למעלה
+  const dispatch = useDispatch(); 
   const { t } = useTranslation();
   const changeStatus = () => {
     dispatch(insertSelected("archive"));
