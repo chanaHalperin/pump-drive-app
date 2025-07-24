@@ -5,13 +5,13 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
 import { connectUser } from "../../redux/slices/ConnectUser";
-import { loginDriver } from "../../redux/slices/authSlice";
+import { loginDriver } from "../../redux/slices/AuthSlice";
 import {
   type AppDispatch,
   type RootState,
   store,
-} from "../../redux/store/srore";
-import type { TransportLoginFormProps } from "../../types/interfaces/transport";
+} from "../../redux/store/Srore";
+import type { TransportLoginFormProps } from "../../types/interfaces/Transport";
 import { IsActiveOrder } from "../../utils/IsActiveOrder";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

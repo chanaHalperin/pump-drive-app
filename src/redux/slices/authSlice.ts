@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 import { checkLogin } from "../../services/api/Mock";
-import type { AuthState } from "../../types/interfaces/auth";
+import type { AuthState } from "../../types/interfaces/Auth";
 
 const initialState: AuthState = {
   token: localStorage.getItem("token"),

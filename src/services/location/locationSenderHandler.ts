@@ -1,6 +1,6 @@
 import { updateActiveOrder } from "../../redux/slices/ActiveOrder";
 import { updateTransport } from "../../redux/slices/TransportList";
-import type { AppDispatch } from "../../redux/store/srore";
+import type { AppDispatch } from "../../redux/store/Srore";
 import type { Transport } from "../../types/interfaces/transport";
 import { sendLocation } from "./locationSender";
 

@@ -1,5 +1,5 @@
 import { setActiveOrder } from "../redux/slices/ActiveOrder";
-import type { AppDispatch, RootState } from "../redux/store/srore";
+import type { AppDispatch, RootState } from "../redux/store/Srore";
 
 export const IsActiveOrder = (
   dispatch: AppDispatch,
