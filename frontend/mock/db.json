@@ -5,16 +5,23 @@
     "address": "123 Main St",
     "contact": "info@company.com"
   },
-  "users": [
+  "users": [  
     {
       "name": "moshe",
       "id": "105",
+      "pictureUrl": "../src/assets/images/Refresh arrow.png",
+      "tokenIdForSSO": "7cddd7vd%^dv",
+      "userPhone": "0533179486",
+      "userEmail": "Avi87@gmail.com",
       "password": "user234",
       "transportId": "8"
     },
     {
       "name": "natan",
       "id": "101",
+      "tokenIdForSSO": "user234",
+      "userPhone": "0897256445",
+      "userEmail": "u48878@gmail.com",
       "password": "user456",
       "transportId": "7"
     }
