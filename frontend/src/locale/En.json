@@ -163,5 +163,12 @@
     "Title": "Are you sure you want to log out?",
     "Cancel": "Cancel",
     "Confirm": "Sign Out"
+  },
+  "NoTransport":{
+    "title": "No Transport",
+    "explanation": "No transports were found available"
+  },
+  "Refresh":{
+    "refreshButton": "refresh"
   }
 }
