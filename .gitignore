@@ -14,7 +14,8 @@ dist-ssr
 .env
 
 # Editor directories and files
-.vscode/*
+*.vscode/*
+*.github/*
 !.vscode/extensions.json
 .idea
 .DS_Store
