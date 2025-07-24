@@ -39,7 +39,9 @@
     "Map_mes": "רק כאשר הסטטוס הוא \"התחל\"",
     "Change_Status_mes": "לא אפשרי לאחר השלמה"
   },
-  "ArchiveTransports": {},
+  "ArchiveTransports": {
+    "Go-to-Archive": "מעבר לארכיון"
+  },
   "Transport": {
     "title": "פרטי הזמנה",
     "date": "תאריך:",
@@ -83,7 +85,6 @@
     "save": "שמור שינויים",
     "saving": "שומר..."
   },
-  "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "מדיניות פרטיות",

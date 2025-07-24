@@ -24,7 +24,7 @@ const OptionBar: React.FC = () => {
   ];
   return (
     <Tabs
-      defaultValue="today"
+      defaultValue={selected==='archive'? "archive" : "today"}
       className={`w-[100vw] h-[10vh] flex items-center justify-center ${i18n.language === "he" ? "flex-row-reverse" : "flex-row"}`}
     >
       <TabsList className="flex gap-4">
