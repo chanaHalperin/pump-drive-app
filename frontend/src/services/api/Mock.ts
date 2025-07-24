@@ -1,7 +1,10 @@
 import axios from "axios";
 import type { AxiosResponse } from "axios";
 
-import type { Data } from "../../types/interfaces/Data";
+import type {
+  Data,
+  deliveryTrackingLocation,
+} from "../../types/interfaces/Data";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const sign = "_";
@@ -120,5 +123,25 @@ export const signOnOrder = async (
 export const checkOpenTransports = async (): Promise<AxiosResponse> => {
   return await axios.get(
     `${API_URL}/drivers${sign}api${sign}pumps${sign}check-open-transports`,
+  );
+};
+
+export const sendLocationToApi = async (
+  data: deliveryTrackingLocation,
+): Promise<AxiosResponse> => {
+  return await axios.post(
+    `${API_URL}/drivers_api_pumps_add-pump-track-row`,
+    {
+      PumpTruckId: data.PumpTruckId,
+      OrderId: data.OrderId,
+      Lat: data.Lat,
+      Lng: data.Lng,
+      Date: data.Date,
+    },
+    {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
   );
 };
