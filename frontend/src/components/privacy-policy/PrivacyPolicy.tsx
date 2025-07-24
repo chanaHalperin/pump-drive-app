@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 import PrivacyListSection1 from "./PrivacyListSection1";
 import PrivacyListSection2 from "./PrivacyListSection2";
 import PrivacyTextSection from "./PrivacyTextSection";
@@ -12,6 +12,7 @@ const PrivacyPolicy = () => {
   const navigate = useNavigate();
 
   return (
+    
     <div
       className="min-h-screen bg-[#f5f7fa] flex items-center justify-center"
       style={{ direction }}
