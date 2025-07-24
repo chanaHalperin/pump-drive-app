@@ -40,7 +40,7 @@
     "redux": "^5.0.1",
     "tailwind-merge": "^3.3.1",
     "wrap-ansi": "^7.0.0",
-    "shadcn-ui": "^0.9.5"
+    "shadcn-ui": "^0.9.5",
     "side-channel": "^1.1.0"
   },
   "devDependencies": {
