@@ -1,7 +1,7 @@
 import React from "react";
 import { format } from "date-fns";
 import { useSelector } from "react-redux";
-import type { RootState } from "../../redux/store/srore";
+import type { RootState } from "../../redux/store/store";
 
 const SelectedDates: React.FC = () => {
   const selectedDates = useSelector(
