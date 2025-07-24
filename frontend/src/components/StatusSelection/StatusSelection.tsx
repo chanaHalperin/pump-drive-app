@@ -8,7 +8,7 @@ import {
   setActiveOrder,
 } from "../../redux/slices/ActiveOrder";
 import { updateTransport } from "../../redux/slices/TransportList";
-import type { RootState } from "../../redux/store/srore";
+import type { RootState } from "../../redux/store/Srore";
 import { changeTransportStatus } from "../../services/api/Mock";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
