@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      FLASK_APP: manage.py
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      FLASK_APP: manage.py
+      FLASK_ENV: development
+      DATABASE_URL: postgresql://myuser:mypassword@db:5432/mydb
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    restart: always
+
+volumes:
+  pgdata:
