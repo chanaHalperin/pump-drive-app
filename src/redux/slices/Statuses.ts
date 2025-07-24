@@ -1,9 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import type { StatusOption } from "../../types/interfaces/status";
+import type { Status } from "../../types/interfaces/status";
 
 interface StatusState {
-  statuses: StatusOption[];
+  statuses: Status[];
 }
 
 const initialState: StatusState = {

@@ -37,22 +37,26 @@ export interface TransportState {
   selectedDates: {
     start: string | null;
     end: string | null;
-  };
+  } | null;
+  selectedFilter: string;
 }
 
 export interface RootState {
-  transportFilter: any;
-  transport: any;
-  options: {
-    status: "today" | "opens" | "archive";
+  transportList: {
+    transportList: TransportList[];
   };
+  transportFilter: any;
+  options: { status: "today" | "opens" | "archive" };
 }
+
 export type DateRange = {
   start: string | null;
   end: string | null;
 };
 
-
-export interface TransportStateSelect {
+export interface TransportFiltersState {
   selectedDates: DateRange | null;
+  selectedFilter: string;
 }
+export type FilterType = 'today' | 'tomorrow' | 'open' | 'archive';
+

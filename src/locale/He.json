@@ -27,6 +27,12 @@
       "error_loading": "שגיאה בטעינת נתונים"
     }
   },
+  "TransportDatePicker": {
+    "selectRange": "בחר טווח תאריכים",
+    "selectDate": "בחר תאריך",
+    "startDate": "תאריך התחלה:",
+    "endDate": "תאריך סיום:"
+  },  
   "TransportButtons": {
     "Get_Started": "התחל",
     "Edit": "עריכה",
@@ -111,7 +117,8 @@
   },
   "OptionBar": {
     "Today": "היום",
-    "Open": "פתוחים",
+    "Tomorrow": "מחר",
+    "Open": "פתוחות",
     "Archived": "ארכיון"
   },
   "MapTracking": {
