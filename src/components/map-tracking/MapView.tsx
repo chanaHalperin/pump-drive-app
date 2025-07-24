@@ -9,7 +9,7 @@ import type { MapViewProps } from "../../types/interfaces/MapTracking";
 
 const containerStyle = {
   width: "auto",
-  height: "90vh",
+  height: "100vh",
 };
 
 const MapView = (props: MapViewProps) => {

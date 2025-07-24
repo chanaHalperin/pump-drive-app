@@ -1,7 +1,10 @@
 import axios from "axios";
 import type { AxiosResponse } from "axios";
 
-import type { Data } from "../../types/interfaces/Data";
+import type {
+  Data,
+  deliveryTrackingLocation,
+} from "../../types/interfaces/Data";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const sign = "_";
@@ -10,16 +13,20 @@ export const checkLogin = async (
   data: Data["user"],
 ): Promise<string | false> => {
   try {
-    const response: AxiosResponse<{ token: string }> = await axios.post(
-      `${API_URL}/drivers${sign}api${sign}pumps${sign}login-check`,
-      data,
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
+    const response: AxiosResponse<
+      { name: string; id: string; password: string; transportId: string }[]
+    > = await axios.get(`${API_URL}/users`, {
+      params: {
+        id: data.id,
+        password: data.password,
       },
-    );
-    return response.data.token;
+    });
+
+    if (response.data.length > 0) {
+      return "mock-token";
+    } else {
+      return false;
+    }
   } catch {
     return false;
   }
@@ -116,5 +123,25 @@ export const signOnOrder = async (
 export const checkOpenTransports = async (): Promise<AxiosResponse> => {
   return await axios.get(
     `${API_URL}/drivers${sign}api${sign}pumps${sign}check-open-transports`,
+  );
+};
+
+export const sendLocationToApi = async (
+  data: deliveryTrackingLocation,
+): Promise<AxiosResponse> => {
+  return await axios.post(
+    `${API_URL}/drivers_api_pumps_add-pump-track-row`,
+    {
+      PumpTruckId: data.PumpTruckId,
+      OrderId: data.OrderId,
+      Lat: data.Lat,
+      Lng: data.Lng,
+      Date: data.Date,
+    },
+    {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
   );
 };

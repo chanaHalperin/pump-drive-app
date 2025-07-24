@@ -40,20 +40,26 @@
     "Change_Status_mes": "Not possible after completion"
   },
   "ArchiveTransports": {},
-  "Transport": {},
-  "UpdateTransport": {
-    "title": "Update Transport Details",
-    "quantity": "Concrete Quantity (m³):",
-    "pump": "Pump:",
-    "selectPump": "Select pump",
-    "rubberHose": "Rubber hose length:",
-    "waiting": "Waiting time:",
-    "transfer": "Transfer time:",
-    "vibrationAmount": "Vibration:",
-    "driverNotes": "Driver notes:",
-    "save": "Save Changes",
-    "saving": "Saving..."
+  "Transport": {
+    "title":"Order Details",
+    "date": "Date:",
+    "location": "Location:",
+    "contact": "Contact:",
+    "customer": "Customer:",
+    "transportNumber": "Transport Number:",
+    "pumpStatus": "Pump Status:",
+    "quantityBefore": "Quantity Before:",
+    "quantityPlus": "Quantity Plus:",
+    "pumpType": "Pump Type:",
+    "rubberHose": "Rubber Hose:",
+    "concreteType": "Concrete Type:",
+    "waiting": "Waiting:",
+    "transfer": "Transfer:",
+    "vibrationAmount": "Vibration Amount:",
+    "driverNotes": "Driver Notes:",
+    "operationNotes": "Operation Notes:"
   },
+  "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "Privacy Policy",
@@ -111,6 +117,7 @@
   },
   "OptionBar": {
     "Today": "Today",
+    "All": "From today onwards",
     "Open": "Open",
     "Archived": "Archived"
   },
@@ -132,5 +139,10 @@
       "continueFromDefault": "Continuing anyway.",
       "failConvertAddress": "Failed to convert address to coordinates."
     }
+  },
+  "ActiveDeliveryTracking": {
+    "LocationError": "Location error: {{error}}",
+    "banner": "You have a delivery in progress. Please ensure location services are enabled.",
+    "navigation": "Go to active delivery"
   }
 }

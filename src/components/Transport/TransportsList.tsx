@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { useSelector } from "react-redux";
 
@@ -10,7 +10,8 @@ import DeliveryCard from "../DeliveryCard";
 import ErrorMessage from "../ErrorMessage";
 import Loading from "../Loading";
 import { NoTransports } from "../NoTransports";
-import TransportDatePicker from "../transport-date-filter/TransportDatePicker";
+import OptionBar from "../OptionBar/OptionBar";
+import TransportDatePicker from "../TransportDateFilter/TransportDatePicker";
 
 const TransportList = () => {
   const state = useSelector((state: RootState) => state.options.status);
@@ -18,7 +19,7 @@ const TransportList = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchAndFilterTransports = async () => {
+  const fetchAndFilterTransports = useCallback(async () => {
     setLoading(true);
     try {
       const res = await getDriverTransportList();
@@ -36,11 +37,11 @@ const TransportList = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [state]);
 
   useEffect(() => {
     fetchAndFilterTransports();
-  }, [state]);
+  }, [fetchAndFilterTransports]);
 
   if (loading) {
     return <Loading />;
@@ -51,7 +52,8 @@ const TransportList = () => {
 
   return (
     <>
-      <TransportDatePicker />
+      <OptionBar />
+      {state !== "all" ? <br /> : <TransportDatePicker />}
       {filtered.length > 0 ? (
         <ul>
           {filtered.map((item) => (

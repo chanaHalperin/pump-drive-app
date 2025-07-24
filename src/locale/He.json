@@ -40,20 +40,26 @@
     "Change_Status_mes": "לא אפשרי לאחר השלמה"
   },
   "ArchiveTransports": {},
-  "Transport": {},
-  "UpdateTransport": {
-      "title": "עדכון פרטי הובלה",
-      "quantity": "כמות בטון (במ\"ק):",
-      "pump": "משאבה:",
-      "selectPump": "בחר משאבה",
-      "rubberHose": "אורך צינור גומי:",
-      "waiting": "זמן המתנה:",
-      "transfer": "זמן העברה:",
-      "vibrationAmount": "רטט:",
-      "driverNotes": "הערות לנהג:",
-      "save": "שמור שינויים",
-      "saving": "שומר..."
+  "Transport": {
+    "title": "פרטי הזמנה",
+    "date": "תאריך:",
+    "location": "מיקום:",
+    "contact": "איש קשר:",
+    "customer": "לקוח:",
+    "transportNumber": "מספר הובלה:",
+    "pumpStatus": "סטטוס משאבה:",
+    "quantityBefore": "כמות לפני:",
+    "quantityPlus": "כמות פלוס:",
+    "pumpType": "סוג משאבה:",
+    "rubberHose": "צינור גומי:",
+    "concreteType": "סוג בטון:",
+    "waiting": "ממתין:",
+    "transfer": "העברה:",
+    "vibrationAmount": "כמות רטט:",
+    "driverNotes": "הערות נהג:",
+    "operationNotes": "הערות פעולה:"
   },
+  "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "מדיניות פרטיות",
@@ -111,6 +117,7 @@
   },
   "OptionBar": {
     "Today": "היום",
+    "All": "מהיום והלאה",
     "Open": "פתוחים",
     "Archived": "ארכיון"
   },
@@ -140,5 +147,10 @@
       "min": "דקה",
       "mins": "דקות"
     }
+  },
+  "ActiveDeliveryTracking": {
+    "LocationError": "שגיאה : {{error}}",
+    "banner": " יש לך הזמנה פעילה. אנא ודא ששירותי המיקום מופעלים.",
+    "navigation": "עבור להזמנה פעילה"
   }
 }

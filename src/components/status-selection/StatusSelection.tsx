@@ -3,6 +3,10 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
+import {
+  clearActiveOrder,
+  setActiveOrder,
+} from "../../redux/slices/ActiveOrder";
 import { updateTransport } from "../../redux/slices/TransportList";
 import type { RootState } from "../../redux/store/Srore";
 import { changeTransportStatus } from "../../services/api/Mock";
@@ -16,7 +20,6 @@ interface StatusSelectionProps {
 const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-
   const userId = useSelector((s: RootState) => s.user.user?.id);
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
   const statuses = useSelector((s: RootState) => s.status.statuses);
@@ -84,12 +87,14 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
       const updated = transports.find((t) => t.id === transportId)!;
       dispatch(
         updateTransport({
-          ...updated,
           statusId: selectedStatus,
           id: String(updated.id),
-          driverId: updated.driverId ? String(updated.driverId) : "",
         }),
       );
+
+      if (selectedStatus === 2) {
+        dispatch(setActiveOrder(updated));
+      } else if (selectedStatus === 3) dispatch(clearActiveOrder());
 
       showToast(t("StatusSelection.messages.statusUpdated"));
       setTimeout(onClose, 2000);
