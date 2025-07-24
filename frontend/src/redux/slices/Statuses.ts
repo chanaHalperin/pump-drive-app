@@ -1,11 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-<<<<<<< HEAD:src/redux/slices/Statuses.ts
 import type { Status } from "../../types/interfaces/status";
-=======
-import type { StatusOption } from "../../types/interfaces/Status";
->>>>>>> origin/dev:frontend/src/redux/slices/Statuses.ts
-
 interface StatusState {
   statuses: Status[];
 }

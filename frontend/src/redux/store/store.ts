@@ -15,11 +15,8 @@ export const store = configureStore({
     user: connectUserReducer,
     auth: authReducer,
     options: optionsReducer,
-<<<<<<< HEAD:src/redux/store/srore.ts
     transportFilter: transportFilterReducer,
-=======
-    activeOrder: activeOrder,
->>>>>>> origin/dev:frontend/src/redux/store/store.ts
+    activeOrder: activeOrder
   },
 });
 
