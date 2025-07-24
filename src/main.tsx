@@ -5,12 +5,12 @@ import { Provider } from "react-redux";
 
 import App from "./App.tsx";
 import "./index.css";
-import store from "./redux/store/srore.ts";
+import store from "./redux/store/Srore.ts";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <Provider store={store}>
+createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+       <Provider store={store}> 
       <App />
-    </Provider>
-  </StrictMode>,
+      </Provider>
+    </StrictMode>
 );

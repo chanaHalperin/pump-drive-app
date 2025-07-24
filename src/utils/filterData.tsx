@@ -1,4 +1,4 @@
-import type { Delivery } from "../types/interfaces/IDeliveryCard";
+import type { Delivery } from "../types/interfaces/DeliveryCard";
 
 const filterData = (state: string, data: Delivery[]) => {
   const today = new Date().toISOString().split("T")[0];
@@ -14,6 +14,11 @@ const filterData = (state: string, data: Delivery[]) => {
       return data.filter((item) => {
         const itemDate = new Date(item.date).toISOString().split("T")[0];
         return itemDate < today;
+      });
+    case "all":
+      return data.filter((item) => {
+        const itemDate = new Date(item.date).toISOString().split("T")[0];
+        return itemDate > today;
       });
     default:
       return [];

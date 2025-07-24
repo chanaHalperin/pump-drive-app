@@ -1,23 +1,24 @@
 import React from "react";
 
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { insertSelected } from "../../redux/slices/OptionBarSelected";
+import type { RootState } from "../../redux/store/Srore";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 
 const OptionBar: React.FC = () => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-  const [selected, setSelected] = React.useState("today");
+  const selected = useSelector((state: RootState) => state.options.status);
 
   const handleButtonClick = (option: string) => {
-    setSelected(option);
     dispatch(insertSelected(option));
   };
 
   const options = [
     { key: "today", label: t("OptionBar.Today") },
+    { key: "all", label: t("OptionBar.All") },
     { key: "opens", label: t("OptionBar.Open") },
     { key: "archive", label: t("OptionBar.Archived") },
   ];

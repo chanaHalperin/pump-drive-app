@@ -3,14 +3,14 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import LoginForm from "../../components/Login/Login";
+import LoginForm from "../../components/login/Login";
 
 const LoginScreen: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
   const handleLoginSuccess = () => {
-    navigate("/TransportsListScreen");
+    navigate("/transports-list");
   };
 
   return (

@@ -3,23 +3,24 @@ import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import NavigationTester from "../components/NavigationTester";
-import TransportsList from "../components/Transport/TransportsList";
-import LoginScreen from "../screens/loginScreen/LoginScreen";
+import TransportsList from "../components/transport/TransportsList";
+import order from "../config/TransportConfig";
+import LoginScreen from "../screens/login-screen/LoginScreen";
 
 const ArchiveTransports = lazy(
-  () => import("../components/Transport/ArchiveTransports"),
+  () => import("../components/transport/ArchiveTransports"),
 );
-const Transport = lazy(() => import("../components/Transport/Transport"));
+const Transport = lazy(() => import("../components/transport/Transport"));
 const UpdateTransportPage = lazy(
-  () => import("../components/Transport/UpdateTransportPage"),
+  () => import("../components/transport/UpdateTransportPage"),
 );
-const MapTracking = lazy(() => import("../components/MapTracking/MapTracking"));
+const MapTracking = lazy(() => import("../components/map-tracking/MapTracking"));
 const DocDisplayer = lazy(() => import("../components/DocDisplayer"));
 const PrivacyPolicy = lazy(
-  () => import("../components/PrivacyPolicy/PrivacyPolicy"),
+  () => import("../components/privacy-policy/PrivacyPolicy"),
 );
 const StatusSelection = lazy(
-  () => import("../components/StatusSelection/StatusSelectionCalls"),
+  () => import("../components/status-selection/StatusSelectionCalls"),
 );
 
 export default function AppRouter() {
@@ -30,7 +31,7 @@ export default function AppRouter() {
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/transports-list" element={<TransportsList />} />
       <Route path="/archive-transports" element={<ArchiveTransports />} />
-      <Route path="/transport" element={<Transport />} />
+      <Route path="/transport/:id" element={<Transport order={order} />} />
       <Route path="/update-transport/:id" element={<UpdateTransportPage />} />
       <Route path="/map-tracking/:id" element={<MapTracking />} />
       <Route path="/doc-displayer" element={<DocDisplayer />} />

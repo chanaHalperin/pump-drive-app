@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
-import type { RootState } from "../redux/store/srore";
+import type { RootState } from "../redux/store/Srore";
 import type { PointOnMap } from "../types/interfaces/MapTracking";
-import getCoordinatesFromAddress from "../utils/mapHelpers";
+import getCoordinatesFromAddress from "../utils/MapHelpers";
 
 const useTransportCoordinates = () => {
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
