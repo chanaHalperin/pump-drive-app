@@ -3,18 +3,18 @@ import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import NavigationTester from "../components/NavigationTester";
-import TransportsList from "../components/transport/TransportsList";
+import TransportsList from "../components/Transport/TransportsList";
 import order from "../config/TransportConfig";
 import LoginScreen from "../screens/login-screen/LoginScreen";
 
 const ArchiveTransports = lazy(
-  () => import("../components/transport/ArchiveTransports"),
+  () => import("../components/Transport/ArchiveTransports"),
 );
-const Transport = lazy(() => import("../components/transport/Transport"));
+const Transport = lazy(() => import("../components/Transport/Transport"));
 const UpdateTransportPage = lazy(
-  () => import("../components/transport/UpdateTransportPage"),
+  () => import("../components/Transport/UpdateTransportPage"),
 );
-const MapTracking = lazy(() => import("../components/map-tracking/MapTracking"));
+const MapTracking = lazy(() => import("../components/MapTracking"));
 const DocDisplayer = lazy(() => import("../components/DocDisplayer"));
 const PrivacyPolicy = lazy(
   () => import("../components/privacy-policy/PrivacyPolicy"),

@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
-import type { RootState } from "../redux/store/Srore";
-import type { AppDispatch } from "../redux/store/Srore";
+import type { RootState } from "../redux/store/store";
+import type { AppDispatch } from "../redux/store/store";
 import { createLocationGetter } from "../services/location/LocationSenderHandler";
 import { watchGeolocationPermission } from "../utils/watchGeolocationPermission";
 

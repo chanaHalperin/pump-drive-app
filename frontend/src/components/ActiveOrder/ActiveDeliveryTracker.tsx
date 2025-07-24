@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { updateJustLogin } from "../../redux/slices/ActiveOrder";
-import type { AppDispatch, RootState } from "../../redux/store/Srore";
+import type { AppDispatch, RootState } from "../../redux/store/store";
 import { watchGeolocationPermission } from "../../utils/watchGeolocationPermission";
 import AskLocation from "./AskLocation";
 import EnableTracking from "./EnableTracking";

@@ -10,7 +10,7 @@ import {
   type AppDispatch,
   type RootState,
   store,
-} from "../../redux/store/Srore";
+} from "../../redux/store/store";
 import type { TransportLoginFormProps } from "../../types/interfaces/Transport";
 import { IsActiveOrder } from "../../utils/IsActiveOrder";
 import { Button } from "../ui/button";

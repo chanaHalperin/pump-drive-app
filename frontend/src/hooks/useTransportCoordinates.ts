@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
-import type { RootState } from "../redux/store/Srore";
+import type { RootState } from "../redux/store/store";
 import type { PointOnMap } from "../types/interfaces/MapTracking";
 import getCoordinatesFromAddress from "../utils/MapHelpers";
 
