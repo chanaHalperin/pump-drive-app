@@ -3,9 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
-import type { RootState } from "../redux/store/srore";
-import type { AppDispatch } from "../redux/store/srore";
-import { createLocationGetter } from "../services/location/locationSenderHandler";
+import type { RootState } from "../redux/store/Srore";
+import type { AppDispatch } from "../redux/store/Srore";
+import { createLocationGetter } from "../services/location/LocationSenderHandler";
 import { watchGeolocationPermission } from "../utils/watchGeolocationPermission";
 
 const useDeliveryTracking = () => {
