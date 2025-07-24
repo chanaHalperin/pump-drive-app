@@ -3,10 +3,16 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
+import { updateJustLogin } from "../../redux/slices/ActiveOrder";
 import { connectUser } from "../../redux/slices/ConnectUser";
-import { loginDriver } from "../../redux/slices/authSlice";
-import type { AppDispatch, RootState } from "../../redux/store/srore";
-import type { TransportLoginFormProps } from "../../types/interfaces/transport";
+import { loginDriver } from "../../redux/slices/AuthSlice";
+import {
+  type AppDispatch,
+  type RootState,
+  store,
+} from "../../redux/store/Srore";
+import type { TransportLoginFormProps } from "../../types/interfaces/Transport";
+import { IsActiveOrder } from "../../utils/IsActiveOrder";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
@@ -22,6 +28,9 @@ const Login: React.FC<TransportLoginFormProps> = ({ onSuccess }) => {
 
     const result = await dispatch(loginDriver({ id, password }));
     if (result.meta.requestStatus === "fulfilled") {
+      const getState = () => store.getState();
+      IsActiveOrder(dispatch, getState);
+      dispatch(updateJustLogin(true));
       dispatch(connectUser(id));
       onSuccess?.();
     }

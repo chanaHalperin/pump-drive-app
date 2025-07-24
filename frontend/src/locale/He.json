@@ -59,6 +59,19 @@
     "driverNotes": "הערות נהג:",
     "operationNotes": "הערות פעולה:"
   },
+  "UpdateTransport": {
+    "title": "עדכון פרטי הובלה",
+    "quantity": "כמות בטון (במ\"ק):",
+    "pump": "משאבה:",
+    "selectPump": "בחר משאבה",
+    "rubberHose": "אורך צינור גומי:",
+    "waiting": "זמן המתנה:",
+    "transfer": "זמן העברה:",
+    "vibrationAmount": "רטט:",
+    "driverNotes": "הערות לנהג:",
+    "save": "שמור שינויים",
+    "saving": "שומר..."
+  },
   "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
@@ -147,5 +160,16 @@
       "min": "דקה",
       "mins": "דקות"
     }
+  },
+  "ActiveDeliveryTracking": {
+    "LocationError": "שגיאה : {{error}}",
+    "banner": " יש לך הזמנה פעילה. אנא ודא ששירותי המיקום מופעלים.",
+    "navigation": "עבור להזמנה פעילה"
+  },
+  "Avatar": {
+    "SignOut": "התנתקות",
+    "Title": "האם אתה בטוח שברצונך להתנתק?",
+    "Cancel": "ביטול",
+    "Confirm": "התנתקות"
   }
 }

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 import { insertSelected } from "../../redux/slices/OptionBarSelected";
-import type { RootState } from "../../redux/store/srore";
+import type { RootState } from "../../redux/store/Srore";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 
 const OptionBar: React.FC = () => {
