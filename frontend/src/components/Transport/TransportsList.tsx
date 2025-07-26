@@ -26,7 +26,6 @@ const TransportsList = () => {
   const selectedDates = useSelector(
     (state: RootState) => state.transportFilter.selectedDates
   );
-  // לקיחת transportId מ-ConnectUser slice
   const currentUser = useSelector(
     (state: RootState) => state.user.user
   );
@@ -34,15 +33,11 @@ const TransportsList = () => {
   const [filtered, setFiltered] = useState<Delivery[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-
-  // פונקציה משופרת להשוואת תאריכים
   const normalizeDate = (date: Date | string) => {
     const d = new Date(date);
     d.setHours(0, 0, 0, 0);
     return d;
   };
-
-  // פונקציה לבדיקה אם תאריך נמצא בטווח
   const isDateInRange = (itemDate: Date | string, start: string, end?: string | null) => {
     const item = normalizeDate(itemDate);
     const startDate = normalizeDate(start);
@@ -55,9 +50,7 @@ const TransportsList = () => {
 
   const fetchAndFilterTransports = async () => {
     setLoading(true);
-    try {
-      // שליחת transportId ל-API
-      const res = await getDriverTransportList(currentUser?.transportId);
+    try {      const res = await getDriverTransportList(currentUser?.transportId);
 
       console.group("[TransportsList] fetchAndFilterTransports start");
       console.log("Response status:", res.status);
@@ -74,10 +67,24 @@ const TransportsList = () => {
       const data: Delivery[] = res.data;
 
       console.log("Raw data received:", data.length, "items");
+      console.log("First item example:", data[0]);
       console.log("Selected filter:", selectedFilter);
       console.log("Selected dates:", selectedDates);
 
       let filtered = data;
+      if (currentUser?.id) {
+        const originalCount = filtered.length;
+        filtered = filtered.filter((item) => {
+          const match = item.driverId === currentUser.id;
+          if (!match) {
+            console.log(`[Filter: driver] Excluding item id=${item.id}, driverId=${item.driverId} (looking for ${currentUser.id})`);
+          } else {
+            console.log(`[Filter: driver] Including item id=${item.id}, driverId=${item.driverId}`);
+          }
+          return match;
+        });
+        console.log(`[Filter: driver] After driver filter: ${filtered.length}/${originalCount}`);
+      }
 
       if (selectedFilter === STATUS_MAP.today) {
         const today = normalizeDate(new Date());
@@ -111,11 +118,9 @@ const TransportsList = () => {
         console.log(`[Filter: open] Count after filter: ${filtered.length}`);
         
       } else if (selectedFilter === STATUS_MAP.archive) {
-        // תחילה סינון לפי סטטוס ארכיון
         filtered = filtered.filter((item) => item.status === 6);
         console.log(`[Filter: archive] Items with status=6: ${filtered.length}`);
         
-        // אם יש תאריך נבחר, סינון לפי תאריך
         if (selectedDates?.start) {
           const originalCount = filtered.length;
           filtered = filtered.filter((item) => {
@@ -148,14 +153,13 @@ const TransportsList = () => {
 
   useEffect(() => {
     console.log("[TransportsList] useEffect triggered");
-    // רק אם יש transportId נבצע fetch
     if (currentUser?.transportId) {
       fetchAndFilterTransports();
     } else {
       console.warn("[TransportsList] No transportId found, skipping fetch");
       setFiltered([]);
     }
-  }, [selectedFilter, selectedDates, currentUser?.transportId]); // הוספת transportId לdependencies
+  }, [selectedFilter, selectedDates, currentUser?.transportId]); 
 
   if (loading) return <Loading />;
   if (error) return <ErrorMessage message={error} />;

@@ -5,7 +5,7 @@
     "address": "123 Main St",
     "contact": "info@company.com"
   },
-  "users": [  
+  "users": [
     {
       "name": "moshe",
       "id": "105",
@@ -189,7 +189,7 @@
     },
     {
       "id": "4",
-      "driverId": "102",
+      "driverId": "105",
       "status": 1,
       "location": "Haifa",
       "color": "yellow",
@@ -210,7 +210,7 @@
     },
     {
       "id": "5",
-      "driverId": "105",
+      "driverId": "101",
       "location": "Ofakim",
       "color": "orange",
       "status": 4,
@@ -231,7 +231,7 @@
     },
     {
       "id": "6",
-      "driverId": "105",
+      "driverId": "101",
       "location": "Petah Tikva",
       "color": "purple",
       "status": 5,
@@ -395,9 +395,7 @@
     "id": "105",
     "password": "user234"
   },
-  "drivers_api_pumps_logout": {
-    "message": "User logged out successfully"
-  },
+  "drivers_api_pumps_logout": {},
   "drivers_api_data_items-list": {
     "items": [
       {
