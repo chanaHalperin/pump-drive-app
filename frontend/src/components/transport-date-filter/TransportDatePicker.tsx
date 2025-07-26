@@ -3,7 +3,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import type { RootState } from "../../redux/store/srore";
+import type { RootState } from "../../redux/store/store";
 import { setSelectedDates } from "../../redux/slices/TransportSelectedDates";
 
 const TransportDatePicker: React.FC = () => {
@@ -19,6 +19,8 @@ const TransportDatePicker: React.FC = () => {
   const [rangeDates, setRangeDates] = useState<[Date | null, Date | null]>([null, null]);
 
   useEffect(() => {
+    console.log("[TransportDatePicker] selectedDates changed:", selectedDates);
+
     if (selectedDates?.start && selectedDates?.end) {
       setIsRange(true);
       setRangeDates([new Date(selectedDates.start), new Date(selectedDates.end)]);
@@ -35,25 +37,39 @@ const TransportDatePicker: React.FC = () => {
   }, [selectedDates]);
 
   const handleSingleChange = (date: Date | null) => {
+    console.log("[TransportDatePicker] Single date selected:", date);
     setSingleDate(date);
-    dispatch(setSelectedDates({ start: date?.toISOString() ?? null, end: null }));
+    dispatch(setSelectedDates({ 
+      start: date?.toISOString() ?? null, 
+      end: null 
+    }));
   };
 
   const handleRangeChange = (dates: [Date | null, Date | null]) => {
     const [start, end] = dates;
+    console.log("[TransportDatePicker] Range dates selected:", start, end);
+    
     setRangeDates(dates);
-    if (!end) return;
+    
     if (start && end) {
-      dispatch(setSelectedDates({ start: start.toISOString(), end: end.toISOString() }));
+      dispatch(setSelectedDates({ 
+        start: start.toISOString(), 
+        end: end.toISOString() 
+      }));
+    } else if (!start && !end) {
+      dispatch(setSelectedDates({ start: null, end: null }));
     }
   };
 
   const handleCheckboxChange = () => {
     const newValue = !isRange;
+    console.log("[TransportDatePicker] Toggle range picker:", newValue);
+    
     setIsRange(newValue);
+    
     setSingleDate(null);
     setRangeDates([null, null]);
-    dispatch(setSelectedDates({ start: null, end: null }));
+    
   };
 
   return (
@@ -90,17 +106,40 @@ const TransportDatePicker: React.FC = () => {
         />
       )}
 
-      {selectedDates?.start && (
-        <p className="text-gray-700">
-          {t("TransportDatePicker.startDate")}{" "}
-          {new Date(selectedDates.start).toLocaleDateString("he-IL")}
-        </p>
-      )}
-      {selectedDates?.end && (
-        <p className="text-gray-700">
-          {t("TransportDatePicker.endDate")}{" "}
-          {new Date(selectedDates.end).toLocaleDateString("he-IL")}
-        </p>
+      {isRange ? (       
+        <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
+          {rangeDates[0] && (
+            <p>
+              <strong>{t("TransportDatePicker.startDate")}</strong>{" "}
+              {rangeDates[0].toLocaleDateString("he-IL")}
+            </p>
+          )}
+          {rangeDates[1] && (
+            <p>
+              <strong>{t("TransportDatePicker.endDate")}</strong>{" "}
+              {rangeDates[1].toLocaleDateString("he-IL")}
+            </p>
+          )}
+          {rangeDates[0] && !rangeDates[1] && (
+            <p className="text-blue-600 italic">
+              {t("TransportDatePicker.endDate")}
+            </p>
+          )}
+          {!rangeDates[0] && (
+            <p className="text-gray-400 italic">
+              {t("TransportDatePicker.startDate")}
+            </p>
+          )}
+        </div>
+      ) : (
+        selectedDates?.start && (
+          <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
+            <p>
+              <strong>{t("TransportDatePicker.startDate")}</strong>{" "}
+              {new Date(selectedDates.start).toLocaleDateString("he-IL")}
+            </p>
+          </div>
+        )
       )}
     </div>
   );

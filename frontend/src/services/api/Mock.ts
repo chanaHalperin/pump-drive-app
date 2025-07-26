@@ -55,18 +55,19 @@ export const getItemsList = async (): Promise<AxiosResponse> => {
   );
 };
 
-export const getDriverTransportList = async (driverId: string): Promise<AxiosResponse> => {
+export const getDriverTransportList = async (transportId?: string): Promise<AxiosResponse> => {
+  const params = transportId ? { transportId } : {};
+  
   return await axios.get(
     `${API_URL}/drivers_api_pumps_driver-transport-list`,
     {
-      params: { driverId },
+      params,
       headers: {
         "Content-Type": "application/json",
       },
     }
   );
 };
-
 
 export const getOnWayDelivery = async (id: string): Promise<AxiosResponse> => {
   const response = await axios.get(

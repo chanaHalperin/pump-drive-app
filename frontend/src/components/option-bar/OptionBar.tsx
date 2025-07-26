@@ -1,10 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import type { i18n as i18nType } from "i18next";
 import { useDispatch } from "react-redux";
-
 import { insertSelected } from "../../redux/slices/OptionBarSelected";
-import type { RootState } from "../../redux/store/store";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 
 interface OptionBarProps {
@@ -24,10 +21,10 @@ const OptionBar: React.FC<OptionBarProps> = ({ selectedFilter, setSelectedFilter
   };
 
   const options = [
-    { key: "today", label: t("OptionBar.Today") },
-    { key: "tomorrow", label: t("OptionBar.Tomorrow") },
-    { key: "opens", label: t("OptionBar.Open") },
     { key: "archive", label: t("OptionBar.Archived") },
+    { key: "open", label: t("OptionBar.Open") },
+    { key: "tomorrow", label: t("OptionBar.Tomorrow") },
+    { key: "today", label: t("OptionBar.Today") }
   ];
 
   return (
