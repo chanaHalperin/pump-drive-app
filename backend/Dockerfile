@@ -1,6 +1,5 @@
 FROM python:3.9-slim
 
-# התקנת תעודות של נטפרי
 # ADD https://netfree.link/dl/unix-ca.sh /home/netfree-unix-ca.sh
 # RUN cat /home/netfree-unix-ca.sh | sh
 
