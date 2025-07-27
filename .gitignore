@@ -26,4 +26,4 @@ dist-ssr
 *.sw?
 
 backend/src/logger/logs/
-backend/src/logger/__pycache__/
+backend/src/logger/__pycache__
