@@ -43,26 +43,6 @@
     Server is running!
     ```
 
-## Database Migrations
-
-We use **Flask-Migrate** (based on Alembic) to manage database migrations.
-
-### Initial setup (only once per project):
-
-```bash
-flask db init
-```
-
-> This will create the `migrations/` folder.
-
-### Every time you make changes to the models:
-
-```bash
-flask db migrate -m "Describe the change"
-```
-
-> This generates a migration script.
-
 ### Apply the latest migrations to the database:
 
 ```bash
@@ -75,7 +55,6 @@ flask db upgrade
 
 - `src/app.py` - Main application file
 - `src/config/config.py` - Configuration settings
-- `migrations/` - Auto-generated folder for migration scripts
 - `requirements.txt` - Python dependencies
 - `.env` - Environment variables
 
