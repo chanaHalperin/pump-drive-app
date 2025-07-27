@@ -33,7 +33,6 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ backPath }) => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    debugger
     if (!transportId || !transports.length) return;
     const transport = transports.find((t) => t.id === transportId);
     setCurrentStatus(transport!.statusId);
