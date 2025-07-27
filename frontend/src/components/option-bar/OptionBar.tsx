@@ -3,11 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { insertSelected } from "../../redux/slices/OptionBarSelected";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
-
-interface OptionBarProps {
-  selectedFilter: string;
-  setSelectedFilter: (filter: string) => void;
-}
+import type { OptionBarProps } from "../../types/interfaces/OptionBar";
 
 const OptionBar: React.FC<OptionBarProps> = ({ selectedFilter, setSelectedFilter }) => {
   const { t, i18n } = useTranslation();
