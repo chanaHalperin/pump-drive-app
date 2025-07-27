@@ -14,7 +14,7 @@ const Transport = lazy(() => import("../components/Transport/Transport"));
 const UpdateTransportPage = lazy(
   () => import("../components/Transport/UpdateTransportPage"),
 );
-const MapTracking = lazy(() => import("../components/MapTracking"));
+const MapTracking = lazy(() => import("../components/map-tracking/MapTracking"));
 const DocDisplayer = lazy(() => import("../components/DocDisplayer"));
 const PrivacyPolicy = lazy(
   () => import("../components/privacy-policy/PrivacyPolicy"),

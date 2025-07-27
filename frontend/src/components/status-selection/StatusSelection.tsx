@@ -12,18 +12,21 @@ import type { RootState } from "../../redux/store/store";
 import { changeTransportStatus } from "../../services/api/Mock";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
+import { useNavigate } from "react-router-dom";
+import type { Transport } from "../../types/interfaces/transport";
 
 interface StatusSelectionProps {
-  onClose: () => void;
+  backPath: string;
 }
 
-const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
+const StatusSelection: React.FC<StatusSelectionProps> = ({ backPath }) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const userId = useSelector((s: RootState) => s.user.user?.id);
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
   const statuses = useSelector((s: RootState) => s.status.statuses);
   const transports = useSelector((s: RootState) => s.transports.transportList);
+  const navigate = useNavigate();
 
   const [currentStatus, setCurrentStatus] = useState<number | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<number | null>(null);
@@ -89,7 +92,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
         updateTransport({
           statusId: selectedStatus,
           id: String(updated.id),
-        }),
+        } as Transport)
       );
 
       if (selectedStatus === 2) {
@@ -97,7 +100,6 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
       } else if (selectedStatus === 3) dispatch(clearActiveOrder());
 
       showToast(t("StatusSelection.messages.statusUpdated"));
-      setTimeout(onClose, 2000);
     } catch (err: unknown) {
       console.error("Update failed:", err);
       showToast(
@@ -142,7 +144,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
             💾 {t("StatusSelection.buttons.updateStatus")}
           </button>
           <button
-            onClick={onClose}
+            onClick={() => navigate(backPath)}
             className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2 rounded-lg"
           >
             ↪️ {t("StatusSelection.buttons.back")}
