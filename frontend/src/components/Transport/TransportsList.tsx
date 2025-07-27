@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { getDriverTransportList } from "../../services/api/Mock";
 import type { Delivery } from "../../types/interfaces/DeliveryCard";
@@ -10,124 +10,153 @@ import { NoTransports } from "../NoTransports";
 import TransportDatePicker from "../../components/transport-date-filter/TransportDatePicker";
 import OptionBar from "../../components/option-bar/OptionBar";
 import { setSelectedFilter } from "../../redux/slices/TransportSelectedDates";
-import {STATUS_MAP} from "../../types/enums/status";
+import { STATUS_MAP } from "../../types/enums/status";
+import { useTranslation } from "react-i18next";
 
 const TransportsList = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
-  const selectedFilter = useSelector(
-    (state: RootState) => state.transportFilter.selectedFilter
-  );
-  const selectedDates = useSelector(
-    (state: RootState) => state.transportFilter.selectedDates
-  );
-  const currentUser = useSelector(
-    (state: RootState) => state.user.user
-  );
   
-  const [filtered, setFiltered] = useState<Delivery[]>([]);
+  // Selectors
+  const { selectedFilter, selectedDates } = useSelector(
+    (state: RootState) => state.transportFilter
+  );
+  const currentUser = useSelector((state: RootState) => state.user.user);
+  
+  // State
+  const [transports, setTransports] = useState<Delivery[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const normalizeDate = (date: Date | string) => {
+
+  // Utility functions
+  const normalizeDate = useCallback((date: Date | string): Date => {
     const d = new Date(date);
     d.setHours(0, 0, 0, 0);
     return d;
-  };
-  const isDateInRange = (itemDate: Date | string, start: string, end?: string | null) => {
+  }, []);
+
+  const isDateInRange = useCallback((
+    itemDate: Date | string, 
+    start: string, 
+    end?: string | null
+  ): boolean => {
     const item = normalizeDate(itemDate);
     const startDate = normalizeDate(start);
     const endDate = end ? normalizeDate(end) : startDate;
-        
     return item >= startDate && item <= endDate;
-  };
+  }, [normalizeDate]);
 
-  const fetchAndFilterTransports = async () => {
+  // Filter functions
+  const filterByUser = useCallback((data: Delivery[]): Delivery[] => {
+    if (!currentUser?.id) return data;
+    return data.filter(item => item.driverId === currentUser.id);
+  }, [currentUser?.id]);
+
+  const filterByToday = useCallback((data: Delivery[]): Delivery[] => {
+    const today = normalizeDate(new Date());
+    return data.filter(item => {
+      const itemDate = normalizeDate(item.date);
+      return itemDate.getTime() === today.getTime();
+    });
+  }, [normalizeDate]);
+
+  const filterByTomorrow = useCallback((data: Delivery[]): Delivery[] => {
+    const tomorrow = normalizeDate(new Date());
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return data.filter(item => {
+      const itemDate = normalizeDate(item.date);
+      return itemDate.getTime() === tomorrow.getTime();
+    });
+  }, [normalizeDate]);
+
+  const filterByOpen = useCallback((data: Delivery[]): Delivery[] => {
+    return data.filter(item => item.status !== 6);
+  }, []);
+
+  const filterByArchive = useCallback((data: Delivery[]): Delivery[] => {
+    let filtered = data.filter(item => item.status === 6);
+    
+    if (selectedDates?.start) {
+      filtered = filtered.filter(item => 
+        isDateInRange(item.date, selectedDates.start!, selectedDates.end)
+      );
+    }
+    
+    return filtered;
+  }, [selectedDates, isDateInRange]);
+
+  // Main filter function
+  const applyFilters = useCallback((data: Delivery[]): Delivery[] => {
+    // First filter by user
+    let filtered = filterByUser(data);
+    
+    // Then apply status/date filters
+    switch (selectedFilter) {
+      case STATUS_MAP.today:
+        return filterByToday(filtered);
+      case STATUS_MAP.tomorrow:
+        return filterByTomorrow(filtered);
+      case STATUS_MAP.open:
+        return filterByOpen(filtered);
+      case STATUS_MAP.archive:
+        return filterByArchive(filtered);
+      default:
+        return filtered;
+    }
+  }, [
+    selectedFilter,
+    filterByUser,
+    filterByToday,
+    filterByTomorrow,
+    filterByOpen,
+    filterByArchive
+  ]);
+
+  // Fetch data
+  const fetchTransports = useCallback(async (): Promise<void> => {
+    if (!currentUser?.transportId) {
+      setTransports([]);
+      return;
+    }
+
     setLoading(true);
-    try {      const res = await getDriverTransportList(currentUser?.transportId);
+    setError(null);
+
+    try {
+      const res = await getDriverTransportList(currentUser.transportId);
 
       if (res.status !== 200) {
-        setError("ארעה שגיאה בעת קבלת הנתונים");
-        setLoading(false);
-        return;
+        throw new Error(t('TransportsList.ErrorMessage.error_loading'));
       }
 
-      const data: Delivery[] = res.data;
-
-      let filtered = data;
-      if (currentUser?.id) {
-        filtered = filtered.filter((item) => {
-          const match = item.driverId === currentUser.id;
-          if (!match) {
-            console.log(`[Filter: driver] Excluding item id=${item.id}, driverId=${item.driverId} (looking for ${currentUser.id})`);
-          } else {
-            console.log(`[Filter: driver] Including item id=${item.id}, driverId=${item.driverId}`);
-          }
-          return match;
-        });
-      }
-
-      if (selectedFilter === STATUS_MAP.today) {
-        const today = normalizeDate(new Date());
-        filtered = filtered.filter((item) => {
-          const itemDate = normalizeDate(item.date);
-          const match = itemDate.getTime() === today.getTime();
-          if (match) console.log(`[Filter: today] Found match: ${item.id}`);
-          return match;
-        });
-        
-      } else if (selectedFilter === STATUS_MAP.tomorrow) {
-        const tomorrow = normalizeDate(new Date());
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        filtered = filtered.filter((item) => {
-          const itemDate = normalizeDate(item.date);
-          const match = itemDate.getTime() === tomorrow.getTime();
-          if (match) console.log(`[Filter: tomorrow] Found match: ${item.id}`);
-          return match;
-        });
-        
-      } else if (selectedFilter === STATUS_MAP.open) {
-        filtered = filtered.filter((item) => {
-          const isOpen = item.status !== 6;
-          if (!isOpen) {
-            console.log(`[Filter: open] Excluding item id=${item.id} with status=6 (archived)`);
-          }
-          return isOpen;
-        });
-        
-      } else if (selectedFilter === STATUS_MAP.archive) {
-        filtered = filtered.filter((item) => item.status === 6);
-        
-        if (selectedDates?.start) {
-          filtered = filtered.filter((item) => {
-            const inRange = isDateInRange(item.date, selectedDates.start!, selectedDates.end);
-            if (!inRange) {
-            }
-            return inRange;
-          });
-        } else {
-        }
-        
-      } else {
-      }
-
-      setFiltered(filtered);
-      setError(null);
-    } catch (error) {
-      setError(error instanceof Error ? error.message : "ארעה שגיאה בלתי צפויה");
+      setTransports(res.data);
+    } catch (err) {
+      const errorMessage = err instanceof Error 
+        ? err.message 
+        : t('TransportsList.ErrorMessage.error_unexpected');
+      setError(errorMessage);
+      setTransports([]);
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentUser?.transportId, t]);
 
+  // Filtered data
+  const filteredTransports = useMemo(() => {
+    return applyFilters(transports);
+  }, [transports, applyFilters]);
+
+  // Event handlers
+  const handleFilterChange = useCallback((filter: string) => {
+    dispatch(setSelectedFilter(filter));
+  }, [dispatch]);
+
+  // Effects
   useEffect(() => {
-    console.log("[TransportsList] useEffect triggered");
-    if (currentUser?.transportId) {
-      fetchAndFilterTransports();
-    } else {
-      console.warn("[TransportsList] No transportId found, skipping fetch");
-      setFiltered([]);
-    }
-  }, [selectedFilter, selectedDates, currentUser?.transportId]); 
+    fetchTransports();
+  }, [fetchTransports]);
 
+  // Render conditions
   if (loading) return <Loading />;
   if (error) return <ErrorMessage message={error} />;
 
@@ -135,19 +164,19 @@ const TransportsList = () => {
     <>
       <OptionBar
         selectedFilter={selectedFilter}
-        setSelectedFilter={(filter) => {
-          dispatch(setSelectedFilter(filter));
-        }}
+        setSelectedFilter={handleFilterChange}
       />
+      
       {selectedFilter === STATUS_MAP.archive && <TransportDatePicker />}
-      {filtered.length > 0 ? (
+      
+      {filteredTransports.length > 0 ? (
         <ul>
-          {filtered.map((item) => (
+          {filteredTransports.map((item) => (
             <DeliveryCard key={item.id} delivery={item} />
           ))}
         </ul>
       ) : (
-        <NoTransports onRefresh={fetchAndFilterTransports} />
+        <NoTransports onRefresh={fetchTransports} />
       )}
     </>
   );

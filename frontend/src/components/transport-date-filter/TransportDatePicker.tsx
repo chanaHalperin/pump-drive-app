@@ -19,7 +19,6 @@ const TransportDatePicker: React.FC = () => {
   const [rangeDates, setRangeDates] = useState<[Date | null, Date | null]>([null, null]);
 
   useEffect(() => {
-    console.log("[TransportDatePicker] selectedDates changed:", selectedDates);
 
     if (selectedDates?.start && selectedDates?.end) {
       setIsRange(true);
@@ -37,7 +36,6 @@ const TransportDatePicker: React.FC = () => {
   }, [selectedDates]);
 
   const handleSingleChange = (date: Date | null) => {
-    console.log("[TransportDatePicker] Single date selected:", date);
     setSingleDate(date);
     dispatch(setSelectedDates({ 
       start: date?.toISOString() ?? null, 
@@ -47,7 +45,6 @@ const TransportDatePicker: React.FC = () => {
 
   const handleRangeChange = (dates: [Date | null, Date | null]) => {
     const [start, end] = dates;
-    console.log("[TransportDatePicker] Range dates selected:", start, end);
     
     setRangeDates(dates);
     
@@ -63,7 +60,6 @@ const TransportDatePicker: React.FC = () => {
 
   const handleCheckboxChange = () => {
     const newValue = !isRange;
-    console.log("[TransportDatePicker] Toggle range picker:", newValue);
     
     setIsRange(newValue);
     
