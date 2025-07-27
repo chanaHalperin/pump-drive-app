@@ -1,4 +1,4 @@
-export interface Transport {
+export interface DriverTransport {
   id: string;
   PumpTruckId: number;
   Lat: number;
@@ -8,13 +8,10 @@ export interface Transport {
   origin: string;
   destination: string;
   date: string;
-<<<<<<< HEAD:src/types/interfaces/transport.ts
 }
 
 export interface Transport {
   id: string;
-=======
->>>>>>> origin/dev:frontend/src/types/interfaces/transport.ts
   quantity: number;
   pump: string;
   rubberHose: string;
@@ -23,6 +20,8 @@ export interface Transport {
   vibrationAmount: string;
   driverNotes: string;
 }
+
+export interface FullTransport extends Transport, DriverTransport {}
 
 export interface Pump {
   id: string;
@@ -39,7 +38,7 @@ export interface TransportLoginFormProps {
   onSuccess?: () => void;
 }
 export interface TransportState {
-  transportList: TransportList[];
+  transportList: DriverTransport[];
   selectedDates: {
     start: string | null;
     end: string | null;
@@ -49,7 +48,7 @@ export interface TransportState {
 
 export interface RootState {
   transportList: {
-    transportList: TransportList[];
+    transportList: DriverTransport[];
   };
   transportFilter: any;
   options: { status: "today" | "opens" | "archive" };
