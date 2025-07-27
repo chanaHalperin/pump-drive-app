@@ -2,7 +2,6 @@ import { lazy } from "react";
 
 import { Route, Routes } from "react-router-dom";
 
-import NavigationTester from "../components/NavigationTester";
 import TransportsList from "../components/Transport/TransportsList";
 import order from "../config/TransportConfig";
 import LoginScreen from "../screens/login-screen/LoginScreen";
@@ -26,7 +25,7 @@ const StatusSelection = lazy(
 export default function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<NavigationTester />} />
+      <Route path="/" element={<LoginScreen />} />
       <Route path="/status-selection" element={<StatusSelection />} />
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/transports-list" element={<TransportsList />} />
