@@ -1,27 +1,25 @@
 import logging
 import os
-from logging.handlers import RotatingFileHandler
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-LOG_CONFIG = {
-    "error_log_file": os.path.join(BASE_DIR, "error.log"),
-    "info_log_file": os.path.join(BASE_DIR, "info.log"),
-    "max_log_size": 5 * 1024 * 1024, 
-    "backup_count": 3,  
-}
+LOG_DIR = os.path.join(BASE_DIR, "logs")
+os.makedirs(LOG_DIR, exist_ok=True)
 
-def setup_logger(name, log_file, level=logging.INFO):
-    logger = logging.getLogger(name)
-    logger.setLevel(level)
+ERROR_LOG_FILE = os.path.join(LOG_DIR, "error.log")
+INFO_LOG_FILE = os.path.join(LOG_DIR, "info.log")
 
-    handler = RotatingFileHandler(
-        log_file, maxBytes=LOG_CONFIG["max_log_size"], backupCount=LOG_CONFIG["backup_count"]
-    )
-    formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
-    handler.setFormatter(formatter)
+logging.basicConfig(
+    level=logging.ERROR,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler(ERROR_LOG_FILE),
+    ],
+)
 
-    logger.addHandler(handler)
-    return logger
+info_logger = logging.getLogger("info_logger")
+info_logger.setLevel(logging.INFO)
+info_handler = logging.FileHandler(INFO_LOG_FILE)
+info_handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
+info_logger.addHandler(info_handler)
 
-error_logger = setup_logger("error_logger", LOG_CONFIG["error_log_file"], logging.ERROR)
-info_logger = setup_logger("info_logger", LOG_CONFIG["info_log_file"], logging.INFO)
+info_logger.propagate = False
