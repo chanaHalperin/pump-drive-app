@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,64 +9,42 @@ import { setSelectedDates } from "../../redux/slices/TransportSelectedDates";
 const TransportDatePicker: React.FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-
+  
   const selectedDates = useSelector(
     (state: RootState) => state.transportFilter.selectedDates
   );
 
-  const [isRange, setIsRange] = useState(false);
-  const [singleDate, setSingleDate] = useState<Date | null>(null);
-  const [rangeDates, setRangeDates] = useState<[Date | null, Date | null]>([null, null]);
+  const [isRange, setIsRange] = useState(!!selectedDates?.end);
 
-  useEffect(() => {
+  const dates = useMemo(() => ({
+    single: selectedDates?.start ? new Date(selectedDates.start) : null,
+    range: [
+      selectedDates?.start ? new Date(selectedDates.start) : null,
+      selectedDates?.end ? new Date(selectedDates.end) : null
+    ] as [Date | null, Date | null]
+  }), [selectedDates]);
 
-    if (selectedDates?.start && selectedDates?.end) {
-      setIsRange(true);
-      setRangeDates([new Date(selectedDates.start), new Date(selectedDates.end)]);
-      setSingleDate(null);
-    } else if (selectedDates?.start) {
-      setIsRange(false);
-      setSingleDate(new Date(selectedDates.start));
-      setRangeDates([null, null]);
-    } else {
-      setIsRange(false);
-      setSingleDate(null);
-      setRangeDates([null, null]);
-    }
-  }, [selectedDates]);
-
-  const handleSingleChange = (date: Date | null) => {
-    setSingleDate(date);
-    dispatch(setSelectedDates({ 
-      start: date?.toISOString() ?? null, 
-      end: null 
-    }));
-  };
-
-  const handleRangeChange = (dates: [Date | null, Date | null]) => {
-    const [start, end] = dates;
-    
-    setRangeDates(dates);
-    
-    if (start && end) {
-      dispatch(setSelectedDates({ 
-        start: start.toISOString(), 
-        end: end.toISOString() 
+  const handleDateChange = (dateOrDates: Date | null | [Date | null, Date | null]) => {
+    if (Array.isArray(dateOrDates)) {
+      const [start, end] = dateOrDates;
+      dispatch(setSelectedDates({
+        start: start?.toISOString() ?? null,
+        end: end?.toISOString() ?? null
       }));
-    } else if (!start && !end) {
-      dispatch(setSelectedDates({ start: null, end: null }));
+    } else {
+      dispatch(setSelectedDates({
+        start: dateOrDates?.toISOString() ?? null,
+        end: null
+      }));
     }
   };
 
-  const handleCheckboxChange = () => {
-    const newValue = !isRange;
-    
-    setIsRange(newValue);
-    
-    setSingleDate(null);
-    setRangeDates([null, null]);
-    
+  const toggleRangeMode = () => {
+    setIsRange(!isRange);
+    dispatch(setSelectedDates({ start: null, end: null }));
   };
+
+  const formatDate = (date: Date) => date.toLocaleDateString("he-IL");
 
   return (
     <div className="bg-white p-6 rounded-xl shadow-md space-y-4">
@@ -75,67 +53,59 @@ const TransportDatePicker: React.FC = () => {
           type="checkbox"
           className="form-checkbox text-blue-600"
           checked={isRange}
-          onChange={handleCheckboxChange}
+          onChange={toggleRangeMode}
         />
         <span>{t("TransportDatePicker.selectRange")}</span>
       </div>
 
-      {isRange ? (
-        <DatePicker
-          selectsRange
-          startDate={rangeDates[0]}
-          endDate={rangeDates[1]}
-          onChange={handleRangeChange}
-          isClearable
-          placeholderText={t("TransportDatePicker.selectRange")}
-          dateFormat="dd/MM/yyyy"
-          className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-        />
-      ) : (
-        <DatePicker
-          selected={singleDate}
-          onChange={handleSingleChange}
-          isClearable
-          placeholderText={t("TransportDatePicker.selectDate")}
-          dateFormat="dd/MM/yyyy"
-          className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-        />
-      )}
+      <DatePicker
+        {...(isRange ? {
+          selectsRange: true,
+          startDate: dates.range[0],
+          endDate: dates.range[1],
+          onChange: handleDateChange as (dates: [Date | null, Date | null]) => void,
+          placeholderText: t("TransportDatePicker.selectRange")
+        } : {
+          selected: dates.single,
+          onChange: handleDateChange as (date: Date | null) => void,
+          placeholderText: t("TransportDatePicker.selectDate")
+        })}
+        isClearable
+        dateFormat="dd/MM/yyyy"
+        className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
 
-      {isRange ? (       
+      {(selectedDates?.start || selectedDates?.end) && (
         <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
-          {rangeDates[0] && (
-            <p>
-              <strong>{t("TransportDatePicker.startDate")}</strong>{" "}
-              {rangeDates[0].toLocaleDateString("he-IL")}
-            </p>
-          )}
-          {rangeDates[1] && (
-            <p>
-              <strong>{t("TransportDatePicker.endDate")}</strong>{" "}
-              {rangeDates[1].toLocaleDateString("he-IL")}
-            </p>
-          )}
-          {rangeDates[0] && !rangeDates[1] && (
-            <p className="text-blue-600 italic">
-              {t("TransportDatePicker.endDate")}
-            </p>
-          )}
-          {!rangeDates[0] && (
-            <p className="text-gray-400 italic">
-              {t("TransportDatePicker.startDate")}
-            </p>
+          {isRange ? (
+            <>
+              {dates.range[0] && (
+                <p>
+                  <strong>{t("TransportDatePicker.startDate")}</strong>{" "}
+                  {formatDate(dates.range[0])}
+                </p>
+              )}
+              {dates.range[1] && (
+                <p>
+                  <strong>{t("TransportDatePicker.endDate")}</strong>{" "}
+                  {formatDate(dates.range[1])}
+                </p>
+              )}
+              {dates.range[0] && !dates.range[1] && (
+                <p className="text-blue-600 italic">
+                  {t("TransportDatePicker.endDate")}
+                </p>
+              )}
+            </>
+          ) : (
+            dates.single && (
+              <p>
+                <strong>{t("TransportDatePicker.startDate")}</strong>{" "}
+                {formatDate(dates.single)}
+              </p>
+            )
           )}
         </div>
-      ) : (
-        selectedDates?.start && (
-          <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
-            <p>
-              <strong>{t("TransportDatePicker.startDate")}</strong>{" "}
-              {new Date(selectedDates.start).toLocaleDateString("he-IL")}
-            </p>
-          </div>
-        )
       )}
     </div>
   );
