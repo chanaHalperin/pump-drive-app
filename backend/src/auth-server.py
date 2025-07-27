@@ -14,13 +14,13 @@ MOCK_USERS = {
     "105": {
         "id": "105",
         "username": "105",
-        "password": bcrypt.hashpw("user234".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
+        "password": bcrypt.hashpw("user234".encode('utf-8'), bcrypt.gensalt()),
         "role": "user"
     },
     "admin": {
         "id": 2,
         "username": "admin",
-        "password": bcrypt.hashpw("admin123".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
+        "password": bcrypt.hashpw("admin123".encode('utf-8'), bcrypt.gensalt()),
         "role": "admin"
     }
 }
@@ -28,7 +28,7 @@ MOCK_USERS = {
 BLACKLISTED_TOKENS = set()
 
 def verify_password(stored_password, provided_password):
-    return bcrypt.checkpw(provided_password.encode('utf-8'), stored_password.encode('utf-8'))
+    return bcrypt.checkpw(provided_password.encode('utf-8'), stored_password)
 
 def generate_token(user_data):
     payload = {
@@ -105,6 +105,10 @@ def login():
             }
         }), 200
         
+    except KeyError as e:
+        return jsonify({'message': f'Missing required field: {str(e)}'}), 400
+    except jwt.PyJWTError as e:
+        return jsonify({'message': 'Token generation failed'}), 500
     except Exception as e:
         return jsonify({'message': 'An error occurred during login'}), 500
 
@@ -113,14 +117,20 @@ def login():
 def logout(current_user):
     try:
         auth_header = request.headers.get('Authorization')
+        if not auth_header:
+            return jsonify({'message': 'Authorization header missing'}), 400
+            
         token = auth_header.split(" ")[1]
-        
         BLACKLISTED_TOKENS.add(token)
         
         return jsonify({
             'message': f'User {current_user["username"]} logged out successfully'
         }), 200
         
+    except IndexError:
+        return jsonify({'message': 'Invalid authorization header format'}), 400
+    except AttributeError as e:
+        return jsonify({'message': 'Authorization header format error'}), 400
     except Exception as e:
         return jsonify({'message': 'An error occurred during logout'}), 500
 
