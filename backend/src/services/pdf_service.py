@@ -1,10 +1,9 @@
 from weasyprint import HTML
-from tempfile import NamedTemporaryFile
 
-def generate_pdf_from_html(html_content: str) -> str:
+def generate_pdf_from_html(html_content: str, output_path: str) -> str:
     try:
-        with NamedTemporaryFile(delete=False, suffix=".pdf") as output_file:
-            HTML(string=html_content).write_pdf(output_file.name)
-            return output_file.name
+        HTML(string=html_content).write_pdf(output_path)
+        return output_path
     except Exception as e:
-        raise ValueError(f"PDF generation failed: {str(e)}")
+        error_msg = f"🚨 PDF generation failed: {str(e)}"
+        return error_msg
