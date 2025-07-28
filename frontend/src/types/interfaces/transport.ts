@@ -9,9 +9,10 @@ export interface DriverTransport {
   destination: string;
   date: string;
 }
-
 export interface Transport {
   id: string;
+  driverId: string;
+  statusId: number;
   quantity: number;
   pump: string;
   rubberHose: string;
@@ -50,10 +51,9 @@ export interface RootState {
   transportList: {
     transportList: DriverTransport[];
   };
-  transportFilter: any;
+  transportFilter: TransportFiltersState; 
   options: { status: "today" | "opens" | "archive" };
 }
-
 export type DateRange = {
   start: string | null;
   end: string | null;
