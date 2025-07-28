@@ -1,4 +1,4 @@
-import type { Transport } from "../../types/interfaces/transport";
+import type { DriverTransport } from "../../types/interfaces/transport";
 import { sendLocationToApi } from "../api/Mock";
 
 export const sendLocation = async ({
@@ -8,7 +8,7 @@ export const sendLocation = async ({
   onUpdate,
 }: {
   pos: GeolocationPosition;
-  order: Transport;
+  order: DriverTransport;
   onError: (error: string) => void;
   onUpdate: (latLng: { Lat: number; Lng: number }) => void;
 }) => {
@@ -24,8 +24,12 @@ export const sendLocation = async ({
 
   try {
     await sendLocationToApi(locationPayload);
-  } catch (error: unknown) {
-    onError(error instanceof Error ? error.message : String(error));
+  } catch (error) {
+    if (error instanceof Error) {
+      onError(error.message);
+    } else {
+      onError(String(error));
+    }
     return;
   }
 

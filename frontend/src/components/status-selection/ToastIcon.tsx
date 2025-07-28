@@ -7,11 +7,6 @@ const ToastIcon: React.FC = () => (
     viewBox="0 0 20 20"
     fill="currentColor"
   >
-    <path
-      fillRule="evenodd"
-      d="M18 10c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8zm-7-4a1 1 0 10-2 0v5a1 1 0 002 0V6zm0 7a1 1 0 10-2 0 1 1 0 002 0z"
-      clipRule="evenodd"
-    />
   </svg>
 );
 

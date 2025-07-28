@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 
 import type { RootState } from "../redux/store/store";
 import type { PointOnMap } from "../types/interfaces/MapTracking";
-import getCoordinatesFromAddress from "../utils/MapHelpers";
+import getCoordinatesFromAddress from "../utils/mapHelpers";
 
 const useTransportCoordinates = () => {
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);

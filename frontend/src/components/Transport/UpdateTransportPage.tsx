@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
-import type { Pump, Transport } from "../../types/interfaces/Transport";
+import type { Pump, Transport } from "../../types/interfaces/transport";
 import Loading from "../Loading";
 import UpdateTransport from "./UpdateTransport";
 

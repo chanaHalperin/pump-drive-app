@@ -1,6 +1,7 @@
-Flask
-Flask-SQLAlchemy
 Flask-Mail
-python-dotenv
+Flask-SQLAlchemy
+flask
 psycopg2-binary
 httpx
+
+

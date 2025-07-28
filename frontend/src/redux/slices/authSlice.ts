@@ -2,12 +2,13 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 import { checkLogin } from "../../services/api/Mock";
-import type { AuthState } from "../../types/interfaces/Auth";
+import type { AuthState } from "../../types/interfaces/auth";
 
 const initialState: AuthState = {
   token: localStorage.getItem("token"),
   loading: false,
   error: null,
+  driverId: null,
 };
 
 export const loginDriver = createAsyncThunk<
@@ -35,6 +36,7 @@ const authSlice = createSlice({
       state.token = null;
       state.error = null;
       state.loading = false;
+      state.driverId = null;
       localStorage.removeItem("token");
     },
   },

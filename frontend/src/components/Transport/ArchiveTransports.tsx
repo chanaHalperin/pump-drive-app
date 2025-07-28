@@ -1,18 +1,27 @@
-const archiveTransports = () => {
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { insertSelected } from "../../redux/slices/OptionBarSelected";
+import { Button } from "../ui/button";
+import { useTranslation } from "react-i18next";
+
+const ArchiveTransports = () => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch(); 
+  const { t } = useTranslation();
+  const changeStatus = () => {
+    dispatch(insertSelected("archive"));
+    navigate("/transports-list");
+  }
+
   return (
-    <div
-      style={{
-        textAlign: "center",
-      }}
-    >
-      <h3 style={{ color: "#1976d2", marginBottom: "10px" }}>
-        archiveTransports
-      </h3>
-      <p style={{ color: "#666", fontSize: "15px" }}>
-        This will be the archiveTransports component.
-      </p>
-    </div>
+    <>
+      <div className="flex items-center justify-center h-screen">
+        <Button onClick={changeStatus} className="absolute top-[3vw] ltr:right-[3vw] rtl:left-[3vw] bg-green-500 text-white border-none rounded-[1vw] py-[1vw] px-[3vw] cursor-pointer font-semibold min-w-[50vw] hover:bg-green-700">
+          {t("ArchiveTransports.Go-to-Archive")}
+        </Button>
+      </div>
+    </>
   );
 };
 
-export default archiveTransports;
+export default ArchiveTransports;

@@ -3,7 +3,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import LoginForm from "../../components/login/Login";
+import LoginForm from "../../components/Login/Login";
 
 const LoginScreen: React.FC = () => {
   const navigate = useNavigate();
