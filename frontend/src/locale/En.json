@@ -27,6 +27,12 @@
             "error_loading": "Error loading data"
         }
   },
+  "TransportDatePicker": {
+    "selectRange": "Select date range",
+    "selectDate": "Select date",
+    "startDate": "Start date:",
+    "endDate": "End date:"
+  },
   "TransportButtons": {
     "Get_Started": "Get Started",
     "Edit": "Edit",
@@ -72,7 +78,6 @@
     "save": "Save Changes",
     "saving": "Saving..."
   },
-  "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "Privacy Policy",
@@ -130,7 +135,7 @@
   },
   "OptionBar": {
     "Today": "Today",
-    "All": "From today onwards",
+    "Tomorrow": "Tomorrow",
     "Open": "Open",
     "Archived": "Archived"
   },
