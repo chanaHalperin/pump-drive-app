@@ -1,7 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
 import { Suspense } from 'react'
 
-import ActiveDeliveryTracker from "./components/ActiveOrder/ActiveDeliveryTracker";
+import ActiveDeliveryTracker from "./components/active-order/ActiveDeliveryTracker";
 import Loading from "./components/Loading";
 import "./i18n";
 import AppRouter from "./router/AppRouter";
