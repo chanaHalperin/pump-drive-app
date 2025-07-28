@@ -9,9 +9,10 @@ export interface DriverTransport {
   destination: string;
   date: string;
 }
-
 export interface Transport {
   id: string;
+  driverId: string;
+  statusId: number;
   quantity: number;
   pump: string;
   rubberHose: string;
