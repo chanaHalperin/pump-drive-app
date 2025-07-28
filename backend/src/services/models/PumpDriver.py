@@ -1,7 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Column, Integer, String,  Boolean
 
-db = SQLAlchemy()
+from src.app import db
 
 class PumpDriver(db.Model):
     __tablename__ = 'tbl_DriversPumps'

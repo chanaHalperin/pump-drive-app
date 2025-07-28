@@ -1,7 +1,7 @@
-from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
 
-db = SQLAlchemy()
+from src.app import db
+
 
 class Clients(db.Model):
     __tablename__ = 'tbl_Clients'

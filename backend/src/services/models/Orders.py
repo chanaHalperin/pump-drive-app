@@ -1,7 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Column, Integer, DateTime, ForeignKey
 
-db = SQLAlchemy()
+from src.app import db
 
 class Orders(db.Model):
     __tablename__ = 'tbl_Orders'

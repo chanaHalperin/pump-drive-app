@@ -1,7 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 
-db = SQLAlchemy()
+from src.app import db
 
 class StatusHistory(db.Model):
     __tablename__ = 'tbl_DriversPumpsStatusesTrack'
