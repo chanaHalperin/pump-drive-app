@@ -7,7 +7,7 @@ export const IsActiveOrder = (
 ) => {
   const state = getState();
   const userId = state.user.user?.id;
-  const transportList = state.transports.transportList;
+  const transportList = state.transport.transportList;
 
   if (!userId) return;
 
