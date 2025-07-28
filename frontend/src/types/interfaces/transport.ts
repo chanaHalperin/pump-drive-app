@@ -50,10 +50,9 @@ export interface RootState {
   transportList: {
     transportList: DriverTransport[];
   };
-  transportFilter: any;
+  transportFilter: TransportFiltersState; 
   options: { status: "today" | "opens" | "archive" };
 }
-
 export type DateRange = {
   start: string | null;
   end: string | null;

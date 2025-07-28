@@ -1,8 +1,6 @@
-import React, { useCallback, useEffect, useState } from "react";
-
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-
 import {
   clearActiveOrder,
   setActiveOrder,
@@ -13,19 +11,19 @@ import { changeTransportStatus } from "../../services/api/Mock";
 import StatusList from "./StatusList";
 import Toast from "./Toast";
 import { useNavigate } from "react-router-dom";
-import type { Transport } from "../../types/interfaces/transport";
+import type { DriverTransport, FullTransport, Transport } from "../../types/interfaces/transport";
 
 interface StatusSelectionProps {
   backPath: string;
 }
 
-const StatusSelection: React.FC<StatusSelectionProps> = ({ backPath }) => {
+const StatusSelection = ({ backPath }: StatusSelectionProps) => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const userId = useSelector((s: RootState) => s.user.user?.id);
   const transportId = useSelector((s: RootState) => s.user.user?.transportId);
   const statuses = useSelector((s: RootState) => s.status.statuses);
-  const transports = useSelector((s: RootState) => s.transports.transportList);
+  const transports = useSelector((s: RootState) => s.transport.transportList);
   const navigate = useNavigate();
 
   const [currentStatus, setCurrentStatus] = useState<number | null>(null);
@@ -34,9 +32,11 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ backPath }) => {
 
   useEffect(() => {
     if (!transportId || !transports.length) return;
-    const transport = transports.find((t) => t.id === transportId);
-    setCurrentStatus(transport!.statusId);
-    setSelectedStatus(transport!.statusId);
+    const transport = transports.find((t: FullTransport) => t.id === transportId);
+    if (transport) {
+      setCurrentStatus(transport.statusId);
+      setSelectedStatus(transport.statusId);
+    }
   }, [transportId, transports, t]);
 
   const showToast = useCallback((msg: string) => {
@@ -48,7 +48,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ backPath }) => {
     (status: number): string | null => {
       if (status >= 2 && status <= 5) {
         const conflict = transports.find(
-          (t) =>
+          (t: DriverTransport) =>
             t.driverId === userId &&
             t.id !== transportId &&
             t.statusId >= 2 &&
@@ -81,18 +81,24 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ backPath }) => {
     }
 
     try {
-      const res = changeTransportStatus(transportId, String(selectedStatus));
+      const res = await changeTransportStatus(transportId, String(selectedStatus));
       if (!res) {
         showToast(t("StatusSelection.errors.updateFailed"));
         return;
       }
 
-      const updated = transports.find((t) => t.id === transportId)!;
+      const updated = transports.find((t: Transport) => t.id === transportId)!;
       dispatch(
         updateTransport({
-          statusId: selectedStatus,
           id: String(updated.id),
-        } as Transport)
+          quantity: updated.quantity,
+          pump: updated.pump,
+          rubberHose: updated.rubberHose,
+          waiting: updated.waiting,
+          transfer: updated.transfer,
+          vibrationAmount: updated.vibrationAmount,
+          driverNotes: updated.driverNotes,
+        } as FullTransport)
       );
 
       if (selectedStatus === 2) {

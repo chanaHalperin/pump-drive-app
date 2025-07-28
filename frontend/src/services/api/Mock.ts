@@ -69,7 +69,7 @@ export const getDriverTransportList = async (transportId?: string): Promise<Axio
   );
 };
 
-export const getOnWayDelivery = async (id: string): Promise<AxiosResponse> => {
+export const getOnWayDelivery = async (): Promise<AxiosResponse> => {
   const response = await axios.get(
     `${API_URL}/drivers_api_pumps_get-onWay-delivery`,
   );

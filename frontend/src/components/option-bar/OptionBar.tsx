@@ -7,7 +7,7 @@ import type { OptionBarProps } from "../../types/interfaces/OptionBar";
 
 const OptionBar: React.FC<OptionBarProps> = ({ selectedFilter, setSelectedFilter }) => {
   const { t, i18n } = useTranslation();
-  const currentLanguage = (i18n as any).language;
+  const currentLanguage = i18n.language;
   const dispatch = useDispatch();
 
 
