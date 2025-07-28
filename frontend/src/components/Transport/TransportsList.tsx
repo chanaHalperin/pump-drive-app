@@ -1,70 +1,142 @@
-import { useCallback, useEffect, useState } from "react";
-
-import { useSelector } from "react-redux";
-
+import { useEffect, useState, useCallback, useMemo } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { getDriverTransportList } from "../../services/api/Mock";
 import type { Delivery } from "../../types/interfaces/DeliveryCard";
-import type { RootState } from "../../types/interfaces/TransportList";
-import filterData from "../../utils/filterData";
+import type { RootState } from "../../redux/store/store";
 import DeliveryCard from "../DeliveryCard";
 import ErrorMessage from "../ErrorMessage";
 import Loading from "../Loading";
 import { NoTransports } from "../NoTransports";
-import OptionBar from "../option-bar/OptionBar";
-import TransportDatePicker from "../transport-date-filter/TransportDatePicker";
+import TransportDatePicker from "../../components/transport-date-filter/TransportDatePicker";
+import OptionBar from "../../components/option-bar/OptionBar";
+import { setSelectedFilter } from "../../redux/slices/TransportSelectedDates";
+import { STATUS_MAP } from "../../types/enums/status";
+import { useTranslation } from "react-i18next";
 
-const TransportList = () => {
-  const state = useSelector((state: RootState) => state.options.status);
-  const [filtered, setFiltered] = useState<Delivery[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+const normalizeDate = (date: Date | string): Date => {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return d;
+};
+
+const filterByDriver = (transports: Delivery[], userId?: string): Delivery[] => {
+  return userId ? transports.filter(t => t.driverId === userId) : transports;
+};
+
+const filterByToday = (transports: Delivery[]): Delivery[] => {
+  const today = normalizeDate(new Date());
+  return transports.filter(t => normalizeDate(t.date).getTime() === today.getTime());
+};
+
+const filterByTomorrow = (transports: Delivery[]): Delivery[] => {
+  const tomorrow = new Date(normalizeDate(new Date()).getTime() + 24 * 60 * 60 * 1000);
+  return transports.filter(t => normalizeDate(t.date).getTime() === tomorrow.getTime());
+};
+
+const filterByOpen = (transports: Delivery[]): Delivery[] => {
+  return transports.filter(t => t.status !== 6);
+};
+
+const filterByDateRange = (transports: Delivery[], dates?: { start?: string | Date | null; end?: string | Date | null }): Delivery[] => {
+  if (!dates?.start) return transports;
+  
+  const start = normalizeDate(dates.start);
+  const end = dates.end ? normalizeDate(dates.end) : start;
+  
+  return transports.filter(t => {
+    const itemDate = normalizeDate(t.date);
+    return itemDate >= start && itemDate <= end;
+  });
+};
+
+const filterByArchive = (transports: Delivery[], dates?: { start?: string | Date | null; end?: string | Date | null }): Delivery[] => {
+  const archived = transports.filter(t => t.status === 6);
+  return filterByDateRange(archived, dates);
+};
+
+const filterTransports = (
+  transports: Delivery[],
+  userId: string | undefined,
+  filter: string,
+  dates: { start?: string | Date | null; end?: string | Date | null } | null
+): Delivery[] => {
+  const byDriver = filterByDriver(transports, userId);
+
+  switch (filter) {
+    case STATUS_MAP.today:
+      return filterByToday(byDriver);
+    case STATUS_MAP.tomorrow:
+      return filterByTomorrow(byDriver);
+    case STATUS_MAP.open:
+      return filterByOpen(byDriver);
+    case STATUS_MAP.archive:
+      return filterByArchive(byDriver, dates || undefined);
+    default:
+      return byDriver;
+  }
+};
+
+const TransportsList = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { selectedFilter, selectedDates } = useSelector((state: RootState) => state.transportFilter);
+  const currentUser = useSelector((state: RootState) => state.user.user);
+  
+  const [transports, setTransports] = useState<Delivery[]>([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchAndFilterTransports = useCallback(async () => {
+  const filteredTransports = useMemo(() => 
+    filterTransports(transports, currentUser?.id, selectedFilter, selectedDates),
+    [transports, currentUser?.id, selectedFilter, selectedDates]
+  );
+
+  const fetchTransports = useCallback(async () => {
+    if (!currentUser?.transportId) {
+      setTransports([]);
+      return;
+    }
+
     setLoading(true);
+    setError(null);
+
     try {
-      const res = await getDriverTransportList();
-      if (res.status !== 200) {
-        setError("Failed to fetch transports");
-        return;
-      }
-      const data: Delivery[] = res.data;
-      const filtered = filterData(state, data);
-      setFiltered(filtered);
-    } catch (error) {
-      setError(
-        error instanceof Error ? error.message : "An unexpected error occurred",
-      );
+      const res = await getDriverTransportList(currentUser.transportId);
+      if (res.status !== 200) throw new Error(t('TransportsList.ErrorMessage.error_loading'));
+      setTransports(res.data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('TransportsList.ErrorMessage.error_unexpected'));
+      setTransports([]);
     } finally {
       setLoading(false);
     }
-  }, [state]);
+  }, [currentUser?.transportId, t]);
 
   useEffect(() => {
-    fetchAndFilterTransports();
-  }, [fetchAndFilterTransports]);
+    fetchTransports();
+  }, [fetchTransports]);
 
-  if (loading) {
-    return <Loading />;
-  }
-  if (error) {
-    return <ErrorMessage message={error} />;
-  }
+  if (loading) return <Loading />;
+  if (error) return <ErrorMessage message={error} />;
 
   return (
     <>
-      <OptionBar />
-      {state !== "all" ? <br /> : <TransportDatePicker />}
-      {filtered.length > 0 ? (
+      <OptionBar
+        selectedFilter={selectedFilter}
+        setSelectedFilter={(filter) => dispatch(setSelectedFilter(filter))}
+      />
+      {selectedFilter === STATUS_MAP.archive && <TransportDatePicker />}
+      {filteredTransports.length > 0 ? (
         <ul>
-          {filtered.map((item) => (
+          {filteredTransports.map((item) => (
             <DeliveryCard key={item.id} delivery={item} />
           ))}
         </ul>
       ) : (
-        <NoTransports onRefresh={fetchAndFilterTransports} />
+        <NoTransports onRefresh={fetchTransports} />
       )}
     </>
   );
 };
 
-export default TransportList;
+export default TransportsList;
