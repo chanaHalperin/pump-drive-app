@@ -1,31 +1,37 @@
 {
   "CompanyLogin": {},
   "Login": {
-        "loginDrivers": "Login Drivers",
-        "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
-        "privacyPolicy": "privacy policy",
-        "driverId": "Driver ID",
-        "password": "Password",
-        "login": "Login",
-        "loading": "Loading...",
-        "Invalid credentials": "Invalid credentials",
-        "Network error": "Network error"
+    "loginDrivers": "Login Drivers",
+    "byClickingLoginYouAgreeTo": "By clicking login, you agree to the",
+    "privacyPolicy": "privacy policy",
+    "driverId": "Driver ID",
+    "password": "Password",
+    "login": "Login",
+    "loading": "Loading...",
+    "Invalid credentials": "Invalid credentials",
+    "Network error": "Network error"
   },
   "TransportsList": {
-        "ErrorMessage": {
-            "retry": "retry",
-            "no_transports_found": "No transports found.",
-            "loading": "Loading...",
-            "error": "An error occurred.",
-            "error_not_found": "Resource not found (404)",
-            "error_unauthorized": "Unauthorized (401)",
-            "error_server": "Server error (500)",
-            "error_unexpected": "Unexpected error: {{status}}",
-            "error_parse": "Error parsing data from server",
-            "error_format": "The format received from the server is invalid",
-            "error_network": "Unable to connect to the server. Check network connection.",
-            "error_loading": "Error loading data"
-        }
+    "ErrorMessage": {
+      "retry": "retry",
+      "no_transports_found": "No transports found.",
+      "loading": "Loading...",
+      "error": "An error occurred.",
+      "error_not_found": "Resource not found (404)",
+      "error_unauthorized": "Unauthorized (401)",
+      "error_server": "Server error (500)",
+      "error_unexpected": "Unexpected error: {{status}}",
+      "error_parse": "Error parsing data from server",
+      "error_format": "The format received from the server is invalid",
+      "error_network": "Unable to connect to the server. Check network connection.",
+      "error_loading": "Error loading data"
+    }
+  },
+  "TransportDatePicker": {
+    "selectRange": "Select date range",
+    "selectDate": "Select date",
+    "startDate": "Start date:",
+    "endDate": "End date:"
   },
   "TransportButtons": {
     "Get_Started": "Get Started",
@@ -39,9 +45,11 @@
     "Map_mes": "Only when status is \"Get Started\"",
     "Change_Status_mes": "Not possible after completion"
   },
-  "ArchiveTransports": {},
+  "ArchiveTransports": {
+    "Go-to-Archive": "Go to Archive"
+  },
   "Transport": {
-    "title":"Order Details",
+    "title": "Order Details",
     "date": "Date:",
     "location": "Location:",
     "contact": "Contact:",
@@ -72,7 +80,6 @@
     "save": "Save Changes",
     "saving": "Saving..."
   },
-  "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "Privacy Policy",
@@ -130,7 +137,7 @@
   },
   "OptionBar": {
     "Today": "Today",
-    "All": "From today onwards",
+    "Tomorrow": "Tomorrow",
     "Open": "Open",
     "Archived": "Archived"
   },
@@ -164,11 +171,11 @@
     "Cancel": "Cancel",
     "Confirm": "Sign Out"
   },
-  "NoTransport":{
+  "NoTransport": {
     "title": "No Transport",
     "explanation": "No transports were found available"
   },
-  "Refresh":{
+  "Refresh": {
     "refreshButton": "refresh"
   }
 }

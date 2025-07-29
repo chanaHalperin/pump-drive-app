@@ -8,15 +8,14 @@ import { watchGeolocationPermission } from "../../utils/watchGeolocationPermissi
 import AskLocation from "./AskLocation";
 import EnableTracking from "./EnableTracking";
 import ShowBanner from "./ShowBanner&Link";
+type PermissionStatus = "granted" | "denied" | null;
 
 const ActiveDeliveryTracker: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { activeOrder, justLogin } = useSelector(
     (s: RootState) => s.activeOrder,
   );
-  const [permissionStatus, setPermissionStatus] = useState<
-    "granted" | "denied" | null
-  >(null);
+  const [permissionStatus, setPermissionStatus] = useState<PermissionStatus>(null);
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
@@ -38,7 +37,7 @@ const ActiveDeliveryTracker: React.FC = () => {
   return (
     <>
       {activeOrder && permissionStatus === null && (
-        <AskLocation onStatus={(s) => setPermissionStatus(s as any)} />
+        <AskLocation onStatus={(s) => setPermissionStatus(s as PermissionStatus)} />
       )}
       {activeOrder && permissionStatus === "granted" && <EnableTracking />}
       {showBanner && <ShowBanner />}

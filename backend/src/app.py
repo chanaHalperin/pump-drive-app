@@ -1,4 +1,3 @@
-
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 import os
@@ -18,8 +17,8 @@ db = SQLAlchemy(app)
 def index():
     return 'Server is running!'
 
-
 if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
     info_logger, error_logger = setup_logging()
     info_logger.info("info logger")
     error_logger.error("error logger")

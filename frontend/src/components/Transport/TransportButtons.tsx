@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import buttonConfigs from "../../config/buttonConfigs";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 
 const TransportButtons: React.FC<{ status: number }> = ({ status }) => {
   const [message, setMessage] = useState<string | null>(null);
