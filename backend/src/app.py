@@ -19,6 +19,6 @@ def index():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-    info_logger, error_logger = setup_logging()
-    info_logger.info("info logger")
-    error_logger.error("error logger")
+    setup_logging()
+    INFO_LOGGER.info("info logger")
+    ERROR_LOGGER.error("error logger")

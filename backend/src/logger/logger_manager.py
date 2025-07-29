@@ -1,7 +1,7 @@
 import logging
 import os
 from logging.handlers import TimedRotatingFileHandler
-from const.const_logger import LOG_DIR, ERROR_LOG_FILE, INFO_LOG_FILE
+from const.const_logger import LOG_DIR, ERROR_LOG_FILE, INFO_LOG_FILE,ERROR_LOGGER, INFO_LOGGER
 
 def create_log_directory(directory):
     if not os.path.exists(directory):
@@ -20,7 +20,7 @@ def setup_logger(name, log_file, level=logging.ERROR):
 def setup_logging():
     create_log_directory(LOG_DIR)
 
-    error_logger = setup_logger("error_logger", ERROR_LOG_FILE, level=logging.ERROR)
-    info_logger = setup_logger("info_logger", INFO_LOG_FILE, level=logging.INFO)
+ERROR_LOGGER = setup_logger("error_logger", ERROR_LOG_FILE, level=logging.ERROR)
+INFO_LOGGER = setup_logger("info_logger", INFO_LOG_FILE, level=logging.INFO)
 
-    return info_logger, error_logger
+
