@@ -1,10 +1,10 @@
 export interface Status {
-  id: number;
-  description: string;
+    id: number;
+    description: string;
 }
 
 export interface Statuses {
-  status: {
-    statuses: Status[];
-  };
+    status: {
+        statuses: Status[];
+    };
 }

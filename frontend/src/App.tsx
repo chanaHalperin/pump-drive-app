@@ -9,13 +9,13 @@ import "./i18n";
 import AppRouter from "./router/AppRouter";
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <UserAvatar />
-      <Suspense fallback={<Loading />}>
-        <ActiveDeliveryTracker />
-        <AppRouter />
-      </Suspense>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <UserAvatar />
+            <Suspense fallback={<Loading />}>
+                <ActiveDeliveryTracker />
+                <AppRouter />
+            </Suspense>
+        </BrowserRouter>
+    );
 }

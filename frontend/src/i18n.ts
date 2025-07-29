@@ -6,28 +6,27 @@ import en from "./locale/En.json";
 import he from "./locale/He.json";
 
 const resources = {
-  en: {
-    translation: {
-      ...en,
+    en: {
+        translation: {
+            ...en,
+        },
     },
-  },
-  he: {
-    translation: {
-      ...he,
+    he: {
+        translation: {
+            ...he,
+        },
     },
-  },
 };
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources,
-    lng: "he",
-    fallbackLng: "he",
-    interpolation: {
-      escapeValue: false,
-    },
-  });
+i18n.use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+        resources,
+        lng: "he",
+        fallbackLng: "he",
+        interpolation: {
+            escapeValue: false,
+        },
+    });
 
 export default i18n;
