@@ -1,11 +1,13 @@
 import React from "react";
+
 import { format } from "date-fns";
 import { useSelector } from "react-redux";
+
 import type { RootState } from "../../redux/store/store";
 
 const SelectedDates: React.FC = () => {
   const selectedDates = useSelector(
-    (state: RootState) => state.transportFilter.selectedDates
+    (state: RootState) => state.transportFilter.selectedDates,
   );
 
   const formatDate = (dateStr: string | null): string | null => {
@@ -25,7 +27,9 @@ const SelectedDates: React.FC = () => {
     <div className="bg-white p-6 rounded-xl shadow-md space-y-2">
       <h3 className="text-lg font-semibold text-gray-800">התאריכים שנבחרו:</h3>
       {formattedEnd ? (
-        <p className="text-gray-600">{formattedStart} - {formattedEnd}</p>
+        <p className="text-gray-600">
+          {formattedStart} - {formattedEnd}
+        </p>
       ) : (
         <p className="text-gray-600">{formattedStart}</p>
       )}

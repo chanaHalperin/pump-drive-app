@@ -1,4 +1,4 @@
 export interface OptionBarProps {
-    selectedFilter: string;
-    setSelectedFilter: (filter: string) => void;
+  selectedFilter: string;
+  setSelectedFilter: (filter: string) => void;
 }

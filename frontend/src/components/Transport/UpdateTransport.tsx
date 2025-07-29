@@ -2,6 +2,10 @@ import React, { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
+import type {
+  Transport,
+  UpdateTransportProps,
+} from "../../types/interfaces/transport";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -13,10 +17,6 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Textarea } from "../ui/textarea";
-import type {
-  Transport,
-  UpdateTransportProps,
-} from "../../types/interfaces/transport";
 
 const UpdateTransport: React.FC<UpdateTransportProps> = ({
   transport: initialTransport,

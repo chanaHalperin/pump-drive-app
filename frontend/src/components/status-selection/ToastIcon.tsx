@@ -6,8 +6,7 @@ const ToastIcon: React.FC = () => (
     className="h-5 w-5 text-white"
     viewBox="0 0 20 20"
     fill="currentColor"
-  >
-  </svg>
+  ></svg>
 );
 
 export default ToastIcon;

@@ -51,7 +51,7 @@ export interface RootState {
   transportList: {
     transportList: DriverTransport[];
   };
-  transportFilter: TransportFiltersState; 
+  transportFilter: TransportFiltersState;
   options: { status: "today" | "opens" | "archive" };
 }
 export type DateRange = {
@@ -63,5 +63,4 @@ export interface TransportFiltersState {
   selectedDates: DateRange | null;
   selectedFilter: string;
 }
-export type FilterType = 'today' | 'tomorrow' | 'open' | 'archive';
-
+export type FilterType = "today" | "tomorrow" | "open" | "archive";

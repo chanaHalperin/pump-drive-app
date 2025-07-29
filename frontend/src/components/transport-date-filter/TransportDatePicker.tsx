@@ -1,41 +1,52 @@
-import React, { useState, useMemo } from "react";
+import React, { useMemo, useState } from "react";
+
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import type { RootState } from "../../redux/store/store";
+import { useDispatch, useSelector } from "react-redux";
+
 import { setSelectedDates } from "../../redux/slices/TransportSelectedDates";
+import type { RootState } from "../../redux/store/store";
 
 const TransportDatePicker: React.FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  
+
   const selectedDates = useSelector(
-    (state: RootState) => state.transportFilter.selectedDates
+    (state: RootState) => state.transportFilter.selectedDates,
   );
 
   const [isRange, setIsRange] = useState(!!selectedDates?.end);
 
-  const dates = useMemo(() => ({
-    single: selectedDates?.start ? new Date(selectedDates.start) : null,
-    range: [
-      selectedDates?.start ? new Date(selectedDates.start) : null,
-      selectedDates?.end ? new Date(selectedDates.end) : null
-    ] as [Date | null, Date | null]
-  }), [selectedDates]);
+  const dates = useMemo(
+    () => ({
+      single: selectedDates?.start ? new Date(selectedDates.start) : null,
+      range: [
+        selectedDates?.start ? new Date(selectedDates.start) : null,
+        selectedDates?.end ? new Date(selectedDates.end) : null,
+      ] as [Date | null, Date | null],
+    }),
+    [selectedDates],
+  );
 
-  const handleDateChange = (dateOrDates: Date | null | [Date | null, Date | null]) => {
+  const handleDateChange = (
+    dateOrDates: Date | null | [Date | null, Date | null],
+  ) => {
     if (Array.isArray(dateOrDates)) {
       const [start, end] = dateOrDates;
-      dispatch(setSelectedDates({
-        start: start?.toISOString() ?? null,
-        end: end?.toISOString() ?? null
-      }));
+      dispatch(
+        setSelectedDates({
+          start: start?.toISOString() ?? null,
+          end: end?.toISOString() ?? null,
+        }),
+      );
     } else {
-      dispatch(setSelectedDates({
-        start: dateOrDates?.toISOString() ?? null,
-        end: null
-      }));
+      dispatch(
+        setSelectedDates({
+          start: dateOrDates?.toISOString() ?? null,
+          end: null,
+        }),
+      );
     }
   };
 
@@ -59,17 +70,21 @@ const TransportDatePicker: React.FC = () => {
       </div>
 
       <DatePicker
-        {...(isRange ? {
-          selectsRange: true,
-          startDate: dates.range[0],
-          endDate: dates.range[1],
-          onChange: handleDateChange as (dates: [Date | null, Date | null]) => void,
-          placeholderText: t("TransportDatePicker.selectRange")
-        } : {
-          selected: dates.single,
-          onChange: handleDateChange as (date: Date | null) => void,
-          placeholderText: t("TransportDatePicker.selectDate")
-        })}
+        {...(isRange
+          ? {
+              selectsRange: true,
+              startDate: dates.range[0],
+              endDate: dates.range[1],
+              onChange: handleDateChange as (
+                dates: [Date | null, Date | null],
+              ) => void,
+              placeholderText: t("TransportDatePicker.selectRange"),
+            }
+          : {
+              selected: dates.single,
+              onChange: handleDateChange as (date: Date | null) => void,
+              placeholderText: t("TransportDatePicker.selectDate"),
+            })}
         isClearable
         dateFormat="dd/MM/yyyy"
         className="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"

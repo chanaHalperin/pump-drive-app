@@ -12,7 +12,6 @@ const PrivacyPolicy = () => {
   const navigate = useNavigate();
 
   return (
-    
     <div
       className="min-h-screen bg-[#f5f7fa] flex items-center justify-center"
       style={{ direction }}

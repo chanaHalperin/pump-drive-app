@@ -22,7 +22,6 @@ export const NoTransports: React.FC<NoTransportsProps> = ({ onRefresh }) => {
           {t("NoTransport.explanation")}
         </p>
         <RefreshButton onRefresh={onRefresh} />
-
       </div>
     </div>
   );

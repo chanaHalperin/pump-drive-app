@@ -26,7 +26,10 @@ const DeliveryCard: React.FC<DeliveryCardProps> = ({ delivery }) => {
       >
         <button
           className="flex-none"
-          onClick={() => navigation("/map-tracking")}
+          onClick={(event) => {
+            event.stopPropagation();
+            navigation("/map-tracking");
+          }}
         >
           <LuMapPin className="text-green-600 text-5xl" />
           <span className="text-gray-800 text-lg">{location}</span>

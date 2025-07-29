@@ -4,7 +4,7 @@ export interface Status {
 }
 
 export interface Statuses {
-  status:{
-  statuses: Status[];
-  }
+  status: {
+    statuses: Status[];
+  };
 }

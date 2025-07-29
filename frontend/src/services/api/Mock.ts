@@ -55,18 +55,16 @@ export const getItemsList = async (): Promise<AxiosResponse> => {
   );
 };
 
-export const getDriverTransportList = async (transportId?: string): Promise<AxiosResponse> => {
+export const getDriverTransportList = async (
+  transportId?: string,
+): Promise<AxiosResponse> => {
   const params = transportId ? { transportId } : {};
-  
-  return await axios.get(
-    `${API_URL}/drivers_api_pumps_driver-transport-list`,
-    {
-      params,
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
+  return await axios.get(`${API_URL}/drivers_api_pumps_driver-transport-list`, {
+    params,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 };
 
 export const getOnWayDelivery = async (): Promise<AxiosResponse> => {
@@ -112,21 +110,15 @@ export const updateTransport = async (
 export const signOnOrder = async (
   data: Data["order"],
 ): Promise<AxiosResponse> => {
-  return await axios.post(
-    `${API_URL}/drivers_api_pumps_sign-on-order`,
-    data,
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
+  return await axios.post(`${API_URL}/drivers_api_pumps_sign-on-order`, data, {
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+  });
 };
 
 export const checkOpenTransports = async (): Promise<AxiosResponse> => {
-  return await axios.get(
-    `${API_URL}/drivers_api_pumps_check-open-transports`,
-  );
+  return await axios.get(`${API_URL}/drivers_api_pumps_check-open-transports`);
 };
 
 export const sendLocationToApi = async (

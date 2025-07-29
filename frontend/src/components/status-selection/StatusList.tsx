@@ -1,4 +1,5 @@
 import React from "react";
+
 import StatusItem from "./StatusItem";
 
 interface StatusListProps {
@@ -7,9 +8,13 @@ interface StatusListProps {
   onStatusClick: (code: number) => void;
 }
 
-const StatusList: React.FC<StatusListProps> = ({ statuses, currentStatus, onStatusClick }) => (
+const StatusList: React.FC<StatusListProps> = ({
+  statuses,
+  currentStatus,
+  onStatusClick,
+}) => (
   <ul className="space-y-2">
-    {statuses.map(status => (
+    {statuses.map((status) => (
       <StatusItem
         key={status.id}
         code={status.id}
