@@ -2,8 +2,10 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 import os
 from dotenv import load_dotenv
-from logger.logger_manager import setup_logging
+from src.logger.logger_manager import setup_logging, INFO_LOGGER, ERROR_LOGGER
 from src.services.models import db
+from src.routers.auth_router import auth_bp
+from src.routers.driver_router import driver_bp
 
 load_dotenv()
 
@@ -17,6 +19,9 @@ def create_app():
 
     db.init_app(app)
 
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(driver_bp)
+
     @app.route('/')
     def index():
         return 'Server is running!'
@@ -28,12 +33,10 @@ def create_app():
 
 
 if __name__ == '__main__':
-    app = create_app()
-    app.run()
-
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
     setup_logging()
-    INFO_LOGGER.info("info logger")
-    ERROR_LOGGER.error("error logger")
+
+    app = create_app()
+    app.run(host="0.0.0.0", port=5000)
+
+    INFO_LOGGER.info("Server started successfully")
+    ERROR_LOGGER.error("Example error log")
