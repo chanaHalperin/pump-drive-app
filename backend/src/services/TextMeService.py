@@ -10,12 +10,12 @@ def sendSms(to: str, message: str):
     client = Client(account_sid, auth_token)
 
     try:
-        message = client.messages.create(
+        msg = client.messages.create(
             body=message,
             from_=from_phone_number,
             to=to
         )
-        return message.sid
+        return msg.sid
     except TwilioRestException as e:
         print(f"Failed to send SMS: {e}")
         return None
