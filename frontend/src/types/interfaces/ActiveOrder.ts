@@ -1,6 +1,6 @@
-import type { Transport } from "./transport";
+import type { DriverTransport } from "./transport";
 
 export interface ActiveOrder {
-    activeOrder: Transport | null;
+    activeOrder: DriverTransport | null;
     justLogin: false;
 }

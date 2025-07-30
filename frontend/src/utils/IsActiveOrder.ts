@@ -7,11 +7,11 @@ export const IsActiveOrder = (
 ) => {
     const state = getState();
     const userId = state.user.user?.id;
-    const transportList = state.transport.transportList;
+    const driverTransportList = state.transport.driverTransportList;
 
     if (!userId) return;
 
-    const activeTransport = transportList.find(
+    const activeTransport = driverTransportList.find(
         (t) => t.driverId === userId && t.statusId == 2,
     );
     if (activeTransport) {

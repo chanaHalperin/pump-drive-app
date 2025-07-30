@@ -10,7 +10,7 @@ import getCoordinatesFromAddress from "../utils/mapHelpers";
 const useTransportCoordinates = () => {
     const transportId = useSelector((s: RootState) => s.user.user?.transportId);
     const transports = useSelector(
-        (s: RootState) => s.transports.transportList,
+        (s: RootState) => s.transport.driverTransportList,
     );
     const { t } = useTranslation();
 
