@@ -1,9 +1,8 @@
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
 import os
 from dotenv import load_dotenv
-from logger.logger_manager import setup_logging
-from src.services.models import db
+from logger.logger_manager import setup_logging, INFO_LOGGER, ERROR_LOGGER
+from src.services.db import db
 
 load_dotenv()
 
