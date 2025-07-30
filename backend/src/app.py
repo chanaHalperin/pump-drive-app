@@ -2,6 +2,7 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 import os
 from dotenv import load_dotenv
+from logger.logger_manager import setup_logging
 
 load_dotenv()
 
@@ -30,3 +31,8 @@ if __name__ == '__main__':
     app.run()
 
 
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+    setup_logging()
+    INFO_LOGGER.info("info logger")
+    ERROR_LOGGER.error("error logger")

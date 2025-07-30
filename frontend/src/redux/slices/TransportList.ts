@@ -1,196 +1,143 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
-import type { FullTransport } from "../../types/interfaces/transport";
+import type { Transport } from "../../types/interfaces/transport";
 
-const mockTransportList: FullTransport[] = [
-  {
-    id: "1",
-    PumpTruckId: 1,
-    Lat: 32.0853,
-    Lng: 34.7818,
-    driverId: "100",
-    statusId: 1,
-    origin: "רחוב אבן גבירול 30, תל אביב",
-    destination: "רחוב המלך ג'ורג' 5, ירושלים",
-    date: new Date("2025-06-10").toISOString(),
-    quantity: 20,
-    pump: "Bunker",
-    rubberHose: "10m",
-    waiting: "5min",
-    transfer: "No",
-    vibrationAmount: "Medium",
-    driverNotes: "העומס בדרך לירושלים איטי",
-  },
-  {
-    id: "2",
-    PumpTruckId: 1,
-    Lat: 32.794,
-    Lng: 34.9896,
-    driverId: "101",
-    statusId: 2,
-    origin: "שדרות בן גוריון 14, חיפה",
-    destination: "רחוב ויצמן 20, באר שבע",
-    date: new Date("2025-06-11").toISOString(),
-    quantity: 35,
-    pump: "Stationary",
-    rubberHose: "15m",
-    waiting: "10min",
-    transfer: "Yes",
-    vibrationAmount: "High",
-    driverNotes: "נדרש תיאום עם האתר",
-  },
-  {
-    id: "3",
-    PumpTruckId: 1,
-    Lat: 29.5581,
-    Lng: 34.9482,
-    driverId: "100",
-    statusId: 3,
-    origin: "שדרות התמרים 8, אילת",
-    destination: "רחוב הרצל 15, נתניה",
-    date: new Date("2025-06-12").toISOString(),
-    quantity: 25,
-    pump: "Mobile",
-    rubberHose: "12m",
-    waiting: "2min",
-    transfer: "No",
-    vibrationAmount: "Low",
-    driverNotes: "אין גישה למשאית ליד היעד",
-  },
-  {
-    id: "4",
-    PumpTruckId: 1,
-    Lat: 31.8014,
-    Lng: 34.6435,
-    driverId: "102",
-    statusId: 1,
-    origin: "רחוב הבנים 5, אשדוד",
-    destination: "רחוב הרצל 102, ראשון לציון",
-    date: new Date("2025-06-13").toISOString(),
-    quantity: 30,
-    pump: "Bunker",
-    rubberHose: "8m",
-    waiting: "0min",
-    transfer: "No",
-    vibrationAmount: "Medium",
-    driverNotes: "",
-  },
-  {
-    id: "5",
-    PumpTruckId: 1,
-    Lat: 0,
-    Lng: 0,
-    driverId: "103",
-    statusId: 4,
-    origin: "רחוב שטמפפר 12, פתח תקווה",
-    destination: "רחוב סוקולוב 45, חולון",
-    date: new Date("2025-06-14").toISOString(),
-    quantity: 22,
-    pump: "Stationary",
-    rubberHose: "20m",
-    waiting: "15min",
-    transfer: "Yes",
-    vibrationAmount: "High",
-    driverNotes: "לא מצא את הכתובת",
-  },
-  {
-    id: "6",
-    PumpTruckId: 1,
-    Lat: 0,
-    Lng: 0,
-    driverId: "104",
-    statusId: 5,
-    origin: "רחוב יוספטל 30, בת ים",
-    destination: "רחוב ירושלים 33, כפר סבא",
-    date: new Date("2025-06-15").toISOString(),
-    quantity: 18,
-    pump: "Mobile",
-    rubberHose: "10m",
-    waiting: "7min",
-    transfer: "No",
-    vibrationAmount: "Low",
-    driverNotes: "בעיה במערכת הניווט",
-  },
-  {
-    id: "7",
-    PumpTruckId: 1,
-    Lat: 32.165,
-    Lng: 34.8447,
-    driverId: "101",
-    statusId: 6,
-    origin: "שדרות שבעת הכוכבים 2, הרצליה",
-    destination: "רחוב אחוזה 77, רעננה",
-    date: new Date("2025-06-16").toISOString(),
-    quantity: 28,
-    pump: "Bunker",
-    rubberHose: "6m",
-    waiting: "3min",
-    transfer: "Yes",
-    vibrationAmount: "Medium",
-    driverNotes: "העבודה בוצעה בהצלחה",
-  },
-  {
-    id: "8",
-    PumpTruckId: 1,
-    Lat: 31.8935,
-    Lng: 34.8116,
-    driverId: "105",
-    statusId: 3,
-    origin: "רחוב עמק החולה 24, מודיעין",
-    destination: "רחוב ויצמן 3, עכו",
-    date: new Date("2025-06-17").toISOString(),
-    quantity: 24,
-    pump: "Stationary",
-    rubberHose: "14m",
-    waiting: "6min",
-    transfer: "No",
-    vibrationAmount: "Medium",
-    driverNotes: "יש לוודא זמינות חניה מראש",
-  },
+interface TransportListState {
+    transportList: Transport[];
+}
+const mockTransportList: Transport[] = [
+    {
+        id: "1",
+        driverId: "100",
+        statusId: 1,
+        quantity: 0,
+        pump: "Pump A",
+        rubberHose: "Hose A",
+        waiting: "No",
+        transfer: "Transfer A",
+        vibrationAmount: "Low",
+        driverNotes: "Note A",
+    },
+    {
+        id: "2",
+        driverId: "101",
+        statusId: 2,
+        quantity: 1,
+        pump: "Pump B",
+        rubberHose: "Hose B",
+        waiting: "Yes",
+        transfer: "Transfer B",
+        vibrationAmount: "Medium",
+        driverNotes: "Note B",
+    },
+    {
+        id: "3",
+        driverId: "100",
+        statusId: 3,
+        quantity: 2,
+        pump: "Pump C",
+        rubberHose: "Hose C",
+        waiting: "No",
+        transfer: "Transfer C",
+        vibrationAmount: "High",
+        driverNotes: "Note C",
+    },
+    {
+        id: "4",
+        driverId: "102",
+        statusId: 1,
+        quantity: 0,
+        pump: "Pump D",
+        rubberHose: "Hose D",
+        waiting: "No",
+        transfer: "Transfer D",
+        vibrationAmount: "Low",
+        driverNotes: "Note D",
+    },
+    {
+        id: "5",
+        driverId: "103",
+        statusId: 4,
+        quantity: 3,
+        pump: "Pump E",
+        rubberHose: "Hose E",
+        waiting: "Yes",
+        transfer: "Transfer E",
+        vibrationAmount: "Medium",
+        driverNotes: "Note E",
+    },
+    {
+        id: "6",
+        driverId: "104",
+        statusId: 5,
+        quantity: 4,
+        pump: "Pump F",
+        rubberHose: "Hose F",
+        waiting: "No",
+        transfer: "Transfer F",
+        vibrationAmount: "High",
+        driverNotes: "Note F",
+    },
+    {
+        id: "7",
+        driverId: "101",
+        statusId: 6,
+        quantity: 1,
+        pump: "Pump G",
+        rubberHose: "Hose G",
+        waiting: "No",
+        transfer: "Transfer G",
+        vibrationAmount: "Medium",
+        driverNotes: "Note G",
+    },
+    {
+        id: "8",
+        driverId: "105",
+        statusId: 1,
+        quantity: 0,
+        pump: "Pump H",
+        rubberHose: "Hose H",
+        waiting: "Yes",
+        transfer: "Transfer H",
+        vibrationAmount: "Low",
+        driverNotes: "Note H",
+    },
 ];
 
-interface TransportState {
-  transportList: FullTransport[];
-}
-const initialState: TransportState = {
-  transportList: mockTransportList,
+const initialState: TransportListState = {
+    transportList: mockTransportList,
 };
+
 const transportListSlice = createSlice({
-  name: "transportList",
-  initialState,
-  reducers: {
-    addTransport: (state, action: PayloadAction<FullTransport>) => {
-      state.transportList.push(action.payload);
+    name: "transportList",
+    initialState,
+    reducers: {
+        addTransport: (state, action: PayloadAction<Transport>) => {
+            state.transportList.push(action.payload);
+        },
+        updateTransport: (state, action: PayloadAction<Transport>) => {
+            const index = state.transportList.findIndex(
+                (t) => t.id === action.payload.id,
+            );
+            if (index !== -1) state.transportList[index] = action.payload;
+        },
+        deleteTransport: (state, action: PayloadAction<string>) => {
+            state.transportList = state.transportList.filter(
+                (t) => t.id !== action.payload,
+            );
+        },
+        createTransportList: (state, action: PayloadAction<Transport[]>) => {
+            state.transportList = action.payload;
+        },
     },
-    updateTransport: (state, action: PayloadAction<FullTransport>) => {
-      const index = state.transportList.findIndex(
-        (t) => t.id === action.payload.id,
-      );
-      if (index !== -1) {
-        state.transportList[index] = action.payload;
-      }
-    },
-    deleteTransport: (state, action: PayloadAction<string>) => {
-      state.transportList = state.transportList.filter(
-        (t) => t.id !== action.payload,
-      );
-    },
-    createTransportList: (state, action: PayloadAction<FullTransport[]>) => {
-      state.transportList = action.payload;
-    },
-    readTranspotrList: (state) => {
-      return state;
-    },
-  },
 });
 
 export const {
-  addTransport,
-  updateTransport,
-  deleteTransport,
-  createTransportList,
-  readTranspotrList,
+    addTransport,
+    updateTransport,
+    deleteTransport,
+    createTransportList,
 } = transportListSlice.actions;
 
 export default transportListSlice.reducer;

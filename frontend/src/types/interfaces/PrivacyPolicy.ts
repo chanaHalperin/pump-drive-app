@@ -1,12 +1,12 @@
 export interface PrivacySectionProps {
-  title: string;
-  children: React.ReactNode;
+    title: string;
+    children: React.ReactNode;
 }
 
 export interface PrivacyListProps {
-  items: string[];
+    items: string[];
 }
 
 export interface PrivacyTextProps {
-  children: React.ReactNode;
+    children: React.ReactNode;
 }
