@@ -31,7 +31,6 @@ def create_app():
 if __name__ == '__main__':
     app = create_app()
     app.run()
-    sendSms("sari", "I sari, You are really great.!!")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
