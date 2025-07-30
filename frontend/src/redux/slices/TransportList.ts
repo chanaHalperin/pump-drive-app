@@ -1,10 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
-import type { Transport } from "../../types/interfaces/transport";
+import type { DriverTransport, Transport } from "../../types/interfaces/transport";
 
 interface TransportListState {
     transportList: Transport[];
+    driverTransportList: DriverTransport[];
 }
 const mockTransportList: Transport[] = [
     {
@@ -104,9 +105,101 @@ const mockTransportList: Transport[] = [
         driverNotes: "Note H",
     },
 ];
+const mockDriverTransportList: DriverTransport[] = [
+    {
+        id: "1",
+        PumpTruckId: 1,
+        Lat: 32.0853,
+        Lng: 34.7818,
+        driverId: "100",
+        statusId: 1,
+        origin: "Tel Aviv",
+        destination: "Haifa",
+        date: "2025-07-29",
+    },
+    {
+        id: "2",
+        PumpTruckId: 2,
+        Lat: 32.7940,
+        Lng: 34.9896,
+        driverId: "101",
+        statusId: 2,
+        origin: "Haifa",
+        destination: "Jerusalem",
+        date: "2025-07-28",
+    },
+    {
+        id: "3",
+        PumpTruckId: 3,
+        Lat: 31.7683,
+        Lng: 35.2137,
+        driverId: "100",
+        statusId: 3,
+        origin: "Jerusalem",
+        destination: "Beer Sheva",
+        date: "2025-07-27",
+    },
+    {
+        id: "4",
+        PumpTruckId: 4,
+        Lat: 31.2518,
+        Lng: 34.7913,
+        driverId: "102",
+        statusId: 1,
+        origin: "Beer Sheva",
+        destination: "Ashdod",
+        date: "2025-07-26",
+    },
+    {
+        id: "5",
+        PumpTruckId: 5,
+        Lat: 31.8044,
+        Lng: 34.6553,
+        driverId: "103",
+        statusId: 4,
+        origin: "Ashdod",
+        destination: "Netanya",
+        date: "2025-07-25",
+    },
+    {
+        id: "6",
+        PumpTruckId: 6,
+        Lat: 32.3215,
+        Lng: 34.8532,
+        driverId: "104",
+        statusId: 5,
+        origin: "Netanya",
+        destination: "Herzliya",
+        date: "2025-07-24",
+    },
+    {
+        id: "7",
+        PumpTruckId: 7,
+        Lat: 32.1624,
+        Lng: 34.8447,
+        driverId: "101",
+        statusId: 6,
+        origin: "Herzliya",
+        destination: "Eilat",
+        date: "2025-07-23",
+    },
+    {
+        id: "8",
+        PumpTruckId: 8,
+        Lat: 29.5581,
+        Lng: 34.9482,
+        driverId: "105",
+        statusId: 1,
+        origin: "Eilat",
+        destination: "Tel Aviv",
+        date: "2025-07-22",
+    },
+];
+
 
 const initialState: TransportListState = {
     transportList: mockTransportList,
+    driverTransportList: mockDriverTransportList,
 };
 
 const transportListSlice = createSlice({
@@ -122,10 +215,12 @@ const transportListSlice = createSlice({
             );
             if (index !== -1) state.transportList[index] = action.payload;
         },
-        deleteTransport: (state, action: PayloadAction<string>) => {
-            state.transportList = state.transportList.filter(
-                (t) => t.id !== action.payload,
+        
+        updateDriverTransport: (state, action: PayloadAction<DriverTransport>) => {
+            const index = state.driverTransportList.findIndex(
+                (t) => t.id === action.payload.id,
             );
+            if (index !== -1) state.driverTransportList[index] = action.payload;
         },
         createTransportList: (state, action: PayloadAction<Transport[]>) => {
             state.transportList = action.payload;
@@ -136,7 +231,7 @@ const transportListSlice = createSlice({
 export const {
     addTransport,
     updateTransport,
-    deleteTransport,
+    updateDriverTransport,
     createTransportList,
 } = transportListSlice.actions;
 

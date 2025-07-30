@@ -1,11 +1,11 @@
 import { updateActiveOrder } from "../../redux/slices/ActiveOrder";
-import { updateTransport } from "../../redux/slices/TransportList";
+import { updateDriverTransport } from "../../redux/slices/TransportList";
 import type { AppDispatch } from "../../redux/store/store";
-import type { Transport } from "../../types/interfaces/transport";
+import type { DriverTransport } from "../../types/interfaces/transport";
 import { sendLocation } from "./locationSender";
 
 type CreateLocationGetterArgs = {
-    order: Transport;
+    order: DriverTransport;
     dispatch: AppDispatch;
     t: (key: string, options?: any) => string;
     setLocationError: (msg: string) => void;
@@ -31,7 +31,7 @@ export const createLocationGetter = ({
                         );
                     },
                     onUpdate: (latLng) => {
-                        dispatch(updateTransport({ ...order, ...latLng }));
+                        dispatch(updateDriverTransport({ ...order, ...latLng }));
                         dispatch(updateActiveOrder(latLng));
                     },
                 });
