@@ -1,9 +1,10 @@
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
 import os
 from dotenv import load_dotenv
-from logger.logger_manager import setup_logging
-from src.services.models import db
+
+from logger.logger_manager import setup_logging, INFO_LOGGER, ERROR_LOGGER
+from src.services.db import db
+from src.services.TextMeService import sendSms
 
 load_dotenv()
 
@@ -30,10 +31,12 @@ def create_app():
 if __name__ == '__main__':
     app = create_app()
     app.run()
-
+    sendSms("sari", "I sari, You are really great.!!")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
     setup_logging()
     INFO_LOGGER.info("info logger")
     ERROR_LOGGER.error("error logger")
+
+
