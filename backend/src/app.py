@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 import os
 from dotenv import load_dotenv
 from logger.logger_manager import setup_logging
+from src.services.models import db
 
 load_dotenv()
 
