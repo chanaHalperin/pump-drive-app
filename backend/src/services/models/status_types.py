@@ -1,7 +1,7 @@
-from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Column, Integer, String
 
-from src.app import db
+from src.services.models import db
+
 
 class StatusTypes(db.Model):
     __tablename__ = 'tbls_DriversPumpStatus'

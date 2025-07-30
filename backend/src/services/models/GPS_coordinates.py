@@ -1,7 +1,7 @@
-from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Column, Integer, DateTime, ForeignKey, Float
 
-from src.app import db
+from src.services.models import db
+
 
 class GPSCoordinates(db.Model):
     __tablename__ = 'tbl_Tracking'
