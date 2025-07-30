@@ -2,17 +2,23 @@ import os
 from twilio.rest import Client
 from twilio.base.exceptions import TwilioRestException
 
-def sendSms(to: str, message: str):
-    account_sid = os.getenv('TEXTME_API_KEY')
-    auth_token = os.getenv('TEXTME_AUTH_TOKEN')
-    from_phone_number = os.getenv('TEXTME_PHONE_NUMBER')
+class SMSConfig:
+    def __init__(self):
+        self.account_sid = os.getenv('TEXTME_API_KEY')
+        self.auth_token = os.getenv('TEXTME_AUTH_TOKEN')
+        self.from_phone_number = os.getenv('TEXTME_PHONE_NUMBER')
 
-    client = Client(account_sid, auth_token)
+    def get_client(self):
+        return Client(self.account_sid, self.auth_token)
+
+def sendSms(to: str, message: str):
+    sms_config = SMSConfig()
+    client = sms_config.get_client()
 
     try:
         msg = client.messages.create(
             body=message,
-            from_=from_phone_number,
+            from_=sms_config.from_phone_number,
             to=to
         )
         return msg.sid
