@@ -1,6 +1,10 @@
 import os
+import logging
 from twilio.rest import Client
 from twilio.base.exceptions import TwilioRestException
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 class SMSConfig:
     def __init__(self):
@@ -21,10 +25,11 @@ def sendSms(to: str, message: str):
             from_=sms_config.from_phone_number,
             to=to
         )
+        logger.info(f"SMS sent successfully: {msg.sid}")
         return msg.sid
     except TwilioRestException as e:
-        print(f"Failed to send SMS: {e}")
+        logger.error(f"Failed to send SMS: {e}")
         return None
     except Exception as e:
-        print(f"An unexpected error occurred: {e}")
+        logger.exception("An unexpected error occurred")
         return None
