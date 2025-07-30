@@ -3,7 +3,7 @@ export const STATUS_MAP = {
     archive: "archive",
     today: "today",
     tomorrow: "tomorrow",
-  } as const;
+} as const;
 
 export type StatusType = keyof typeof STATUS_MAP;
-export type StatusValue = typeof STATUS_MAP[StatusType];
+export type StatusValue = (typeof STATUS_MAP)[StatusType];
