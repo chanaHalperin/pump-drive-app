@@ -14,3 +14,4 @@ class Orders(db.Model):
 
     status_changes = db.relationship('StatusHistory', backref='order')
     gps_coordinates = db.relationship('GPSCoordinates', backref='order')
+    clients = db.relationship('Clients', backref='order')
