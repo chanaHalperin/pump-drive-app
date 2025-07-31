@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 88           
+select = ["E", "F", "W", "C90", "I"]
+ignore = ["E203", "W503"]  
+import-order-style = "pep8"
+application-import-names = ["myproject", "app"] 
+ensure-newline-at-eof = true
+blank-lines-before-top-level-def = 2
+
+[tool.ruff.isort]
+profile = "pep8"   
+lines-after-imports = 2
