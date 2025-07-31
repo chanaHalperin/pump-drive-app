@@ -5,12 +5,12 @@ from twilio.rest import Client
 load_dotenv()
 
 
-class Config:
+class config:
     SQLALCHEMY_DATABASE_URI = 'your_database_uri_here'  
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    
-class SMSConfig:
+
+class sms_config:
     def __init__(self):
         self.account_sid = os.getenv('TEXTME_API_KEY')
         self.auth_token = os.getenv('TEXTME_AUTH_TOKEN')
