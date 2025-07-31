@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String
 
-from src.services.models import db
+from src.services.db import db
 
 
 class tbl_Pumps(db.Model):
