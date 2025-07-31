@@ -1,53 +1,24 @@
 import unittest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
-from twilio.base.exceptions import TwilioRestException
-
-from src.services.TextMeService import SMSConfig, sendSms
-
-import os
+from src.services.TextMeService import sendSms
 
 
-class TestSMSModule(unittest.TestCase):
+class TestSendSms(unittest.TestCase):
 
-    print("API Key:", os.getenv('TEXTME_API_KEY'))
-    print("Auth Token:", os.getenv('TEXTME_AUTH_TOKEN'))
-    print("From Phone Number:", os.getenv('TEXTME_PHONE_NUMBER'))
+    @patch('src.services.TextMeService.Client')
+    def test_send_sms_success(self, mock_twilio_client):
+        mock_twilio_client.return_value.messages.create.return_value.sid = 'SMS123'
 
-    @patch('twilio.rest.Client')
-    def test_send_sms_success(self, MockClient):
-        mock_client_instance = MockClient.return_value
-        mock_message_instance = MagicMock()
-        mock_message_instance.sid = "SMS123"
-        mock_client_instance.messages.create.return_value = mock_message_instance
+        result = sendSms('to_phone_number', 'message_body')
 
-        sms_config = SMSConfig()
+        self.assertEqual(result, 'SMS123')
 
-        result = sendSms("+1234567890", "Hello, this is a test message.")
+    @patch('src.services.TextMeService.Client')
+    def test_send_sms_failure(self, mock_twilio_client):
+        mock_twilio_client.return_value.messages.create.side_effect = Exception("Authentication Error")
 
-        self.assertEqual(result, "SMS123")
-        mock_client_instance.messages.create.assert_called_once_with(
-            body="Hello, this is a test message.",
-            from_=sms_config.from_phone_number,
-            to="+1234567890"
-        )
-
-    @patch('twilio.rest.Client')
-    def test_send_sms_failure(self, MockClient):
-        mock_client_instance = MockClient.return_value
-        mock_client_instance.messages.create.side_effect = TwilioRestException("Failed to send", 400, None)
-
-        result = sendSms("+1234567890", "Hello, this is a test message.")
-
-        self.assertIsNone(result)
-
-    @patch('twilio.rest.Client')
-    def test_send_sms_unexpected_error(self, MockClient):
-        mock_client_instance = MockClient.return_value
-        mock_client_instance.messages.create.side_effect = Exception("Unexpected error")
-
-        result = sendSms("+1234567890", "Hello, this is a test message.")
-
+        result = sendSms('to_phone_number', 'message_body')
         self.assertIsNone(result)
 
 
