@@ -3,77 +3,77 @@ from models.pump_driver import PumpDriver
 from db import db
 from logger.logger_manager import ERROR_LOGGER, INFO_LOGGER
 
-class ClientService:
+class DriverService:
 
     @staticmethod
     def get_all():
         try:
-            clients= PumpDriver.query.all()
-            INFO_LOGGER.info("Retrieved all clients successfully.")
-            return clients
+            drivers= PumpDriver.query.all()
+            INFO_LOGGER.info("Retrieved all drivers successfully.")
+            return drivers
         except SQLAlchemyError as e:
-            ERROR_LOGGER.error(f"Error retrieving clients: {e}")
+            ERROR_LOGGER.error(f"Error retrieving drivers: {e}")
             return None 
     
     @staticmethod
-    def get_by_id(client_id):
+    def get_by_id(driver_id):
         try:
-            client = PumpDriver.query.get(client_id)
-            if client:
-                INFO_LOGGER.info(f"Retrieved client with ID {client_id} successfully.")
-                return client
+            driver = PumpDriver.query.get(driver_id)
+            if driver:
+                INFO_LOGGER.info(f"Retrieved driver with ID {driver_id} successfully.")
+                return driver
             else:
-                INFO_LOGGER.warning(f"Client with ID {client_id} not found.")
+                INFO_LOGGER.warning(f"Driver with ID {driver_id} not found.")
                 return None
         except SQLAlchemyError as e:
-            ERROR_LOGGER.error(f"Error retrieving client with ID {client_id}: {e}")
+            ERROR_LOGGER.error(f"Error retrieving driver with ID {driver_id}: {e}")
             return None
     
     @staticmethod
-    def craete(client_data):
+    def craete(driver_data):
         try:
-            new_client = PumpDriver(**client_data)
-            db.session.add(new_client)
+            new_driver = PumpDriver(**driver_data)
+            db.session.add(new_driver)
             db.session.commit()
-            INFO_LOGGER.info(f"Created new client with ID {new_client.id}.")
-            return new_client
+            INFO_LOGGER.info(f"Created new driver with ID {new_driver.id}.")
+            return new_driver
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f"Error creating client: {e}")
+            ERROR_LOGGER.error(f"Error creating driver: {e}")
             return None
     
     @staticmethod
-    def update(client_id, client_data):
+    def update(driver_id, driver_data):
         try:
-            client = PumpDriver.query.get(client_id)
-            if not client:
-                INFO_LOGGER.warning(f"Client with ID {client_id} not found for update.")
+            driver = PumpDriver.query.get(driver_id)
+            if not driver:
+                INFO_LOGGER.warning(f"Driver with ID {driver_id} not found for update.")
                 return None
             
-            for key, value in client_data.items():
-                setattr(client, key, value)
+            for key, value in driver_data.items():
+                setattr(driver, key, value)
             
             db.session.commit()
-            INFO_LOGGER.info(f"Updated client with ID {client_id} successfully.")
-            return client
+            INFO_LOGGER.info(f"Updated driver with ID {driver_id} successfully.")
+            return driver
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f"Error updating client with ID {client_id}: {e}")
+            ERROR_LOGGER.error(f"Error updating driver with ID {driver_id}: {e}")
             return None
         
     @staticmethod
-    def delete(client_id):
+    def delete(driver_id):
         try:
-            client = PumpDriver.query.get(client_id)
-            if not client:
-                INFO_LOGGER.warning(f"Client with ID {client_id} not found for deletion.")
+            driver = PumpDriver.query.get(driver_id)
+            if not driver:
+                INFO_LOGGER.warning(f"Driver with ID {driver_id} not found for deletion.")
                 return False
             
-            db.session.delete(client)
+            db.session.delete(driver)
             db.session.commit()
-            INFO_LOGGER.info(f"Deleted client with ID {client_id} successfully.")
+            INFO_LOGGER.info(f"Deleted driver with ID {driver_id} successfully.")
             return True
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f"Error deleting client with ID {client_id}: {e}")
+            ERROR_LOGGER.error(f"Error deleting driver with ID {driver_id}: {e}")
             return False
