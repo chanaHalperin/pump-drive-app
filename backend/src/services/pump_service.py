@@ -18,7 +18,7 @@ class PumpService:
     @staticmethod
     def get_by_id(pump_id):
         try:
-            pump = tbl_Pumps.query.get(pump_id)
+            pump = db.session.get(tbl_Pumps,pump_id)
             if pump:
                 INFO_LOGGER.info(f"Retrieved pump with ID {pump_id} successfully.")
                 return pump

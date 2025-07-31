@@ -18,7 +18,7 @@ class OrderService:
     @staticmethod
     def get_by_id(order_id):
         try:
-            order = Orders.query.get(order_id)
+            order = db.session.get(Orders,order_id)
             if order:
                 INFO_LOGGER.info(f"Retrieved order with ID {order_id} successfully.")
                 return order

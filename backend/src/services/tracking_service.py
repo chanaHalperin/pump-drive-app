@@ -18,7 +18,7 @@ class TrackingService:
     @staticmethod
     def get_by_id(tracking_id):
         try:
-            tracking = GPSCoordinates.query.get(tracking_id)
+            tracking = db.session.get(GPSCoordinates,tracking_id)
             if tracking:
                 INFO_LOGGER.info(f"Retrieved tracking with ID {tracking_id} successfully.")
                 return tracking

@@ -18,7 +18,7 @@ class FinishConcreteService:
     @staticmethod
     def get_by_id(finish_concrete_id):
         try:
-            finish_concrete = tbl_FinishConcretes.query.get(finish_concrete_id)
+            finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if finish_concrete:
                 INFO_LOGGER.info(f"Retrieved finis _concrete with ID {finish_concrete_id} successfully.")
                 return finish_concrete

@@ -18,7 +18,7 @@ class CastingService:
     @staticmethod
     def get_by_id(casting_id):
         try:
-            casting = tbl_Castings.query.get(casting_id)
+            casting = db.session.get(tbl_Castings,casting_id)
             if casting:
                 INFO_LOGGER.info(f"Retrieved casting with ID {casting_id} successfully.")
                 return casting

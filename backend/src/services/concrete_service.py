@@ -18,7 +18,7 @@ class ConcreteService:
     @staticmethod
     def get_by_id(concrete_id):
         try:
-            concrete = tbl_Concretes.query.get(concrete_id)
+            concrete = db.session.get(tbl_Concretes,concrete_id)
             if concrete:
                 INFO_LOGGER.info(f"Retrieved concrete with ID {concrete_id} successfully.")
                 return concrete

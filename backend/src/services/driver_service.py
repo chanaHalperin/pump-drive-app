@@ -18,7 +18,7 @@ class DriverService:
     @staticmethod
     def get_by_id(driver_id):
         try:
-            driver = PumpDriver.query.get(driver_id)
+            driver = db.session.get(PumpDriver,driver_id)
             if driver:
                 INFO_LOGGER.info(f"Retrieved driver with ID {driver_id} successfully.")
                 return driver

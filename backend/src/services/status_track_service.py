@@ -18,7 +18,7 @@ class StatusTrackService:
     @staticmethod
     def get_by_id(StatusTrack_id):
         try:
-            StatusTrack = StatusHistory.query.get(StatusTrack_id)
+            StatusTrack = db.session.get(StatusHistory,StatusTrack_id)
             if StatusTrack:
                 INFO_LOGGER.info(f"Retrieved Status Track with ID {StatusTrack_id} successfully.")
                 return StatusTrack

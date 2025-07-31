@@ -18,7 +18,7 @@ class ClientService:
     @staticmethod
     def get_by_id(status_types_id):
         try:
-            status_types = StatusTypes.query.get(status_types_id)
+            status_types = db.session.get(StatusTypes,status_types_id)
             if status_types:
                 INFO_LOGGER.info(f"Retrieved status types with ID {status_types_id} successfully.")
                 return status_types

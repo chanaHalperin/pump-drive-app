@@ -1,5 +1,5 @@
 from sqlalchemy.exc import SQLAlchemyError
-from models.Clients import Client
+from models.Clients import Clients
 from db import db
 from logger.logger_manager import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,7 +8,7 @@ class ClientService:
     @staticmethod
     def get_all():
         try:
-            clients= Client.query.all()
+            clients= Clients.query.all()
             INFO_LOGGER.info("Retrieved all clients successfully.")
             return clients
         except SQLAlchemyError as e:
@@ -18,7 +18,7 @@ class ClientService:
     @staticmethod
     def get_by_id(client_id):
         try:
-            client = Client.query.get(client_id)
+            client = db.session.get(Clients,client_id)
             if client:
                 INFO_LOGGER.info(f"Retrieved client with ID {client_id} successfully.")
                 return client
@@ -32,7 +32,7 @@ class ClientService:
     @staticmethod
     def create(client_data):
         try:
-            new_client = Client(**client_data)
+            new_client = Clients(**client_data)
             db.session.add(new_client)
             db.session.commit()
             INFO_LOGGER.info(f"Created new client with ID {new_client.id}.")
@@ -45,7 +45,7 @@ class ClientService:
     @staticmethod
     def update(client_id, client_data):
         try:
-            client = Client.query.get(client_id)
+            client = Clients.query.get(client_id)
             if not client:
                 INFO_LOGGER.warning(f"Client with ID {client_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class ClientService:
     @staticmethod
     def delete(client_id):
         try:
-            client = Client.query.get(client_id)
+            client = Clients.query.get(client_id)
             if not client:
                 INFO_LOGGER.warning(f"Client with ID {client_id} not found for deletion.")
                 return False
