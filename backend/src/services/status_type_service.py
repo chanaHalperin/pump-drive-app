@@ -30,7 +30,7 @@ class ClientService:
             return None
     
     @staticmethod
-    def craete(status_types_data):
+    def create(status_types_data):
         try:
             new_status_types = StatusTypes(**status_types_data)
             db.session.add(new_status_types)

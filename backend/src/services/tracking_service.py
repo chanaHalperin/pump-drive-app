@@ -30,7 +30,7 @@ class TrackingService:
             return None
     
     @staticmethod
-    def craete(tracking_data):
+    def create(tracking_data):
         try:
             new_tracking = GPSCoordinates(**tracking_data)
             db.session.add(new_tracking)

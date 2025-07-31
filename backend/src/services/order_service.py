@@ -30,7 +30,7 @@ class OrderService:
             return None
     
     @staticmethod
-    def craete(order_data):
+    def create(order_data):
         try:
             new_order = Orders(**order_data)
             db.session.add(new_order)

@@ -30,7 +30,7 @@ class PumpService:
             return None
     
     @staticmethod
-    def craete(pump_data):
+    def create(pump_data):
         try:
             new_pump = tbl_Pumps(**pump_data)
             db.session.add(new_pump)

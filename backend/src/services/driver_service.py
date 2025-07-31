@@ -30,7 +30,7 @@ class DriverService:
             return None
     
     @staticmethod
-    def craete(driver_data):
+    def create(driver_data):
         try:
             new_driver = PumpDriver(**driver_data)
             db.session.add(new_driver)

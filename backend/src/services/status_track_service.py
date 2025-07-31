@@ -30,7 +30,7 @@ class StatusTrackService:
             return None
     
     @staticmethod
-    def craete(StatusTrack_data):
+    def create(StatusTrack_data):
         try:
             new_StatusTrack = StatusHistory(**StatusTrack_data)
             db.session.add(new_StatusTrack)

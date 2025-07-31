@@ -30,7 +30,7 @@ class ConcreteService:
             return None
     
     @staticmethod
-    def craete(concrete_data):
+    def create(concrete_data):
         try:
             new_concrete = tbl_Concretes(**concrete_data)
             db.session.add(new_concrete)

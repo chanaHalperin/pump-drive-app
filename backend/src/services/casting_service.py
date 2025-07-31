@@ -30,7 +30,7 @@ class CastingService:
             return None
     
     @staticmethod
-    def craete(casting_data):
+    def create(casting_data):
         try:
             new_casting = tbl_Castings(**casting_data)
             db.session.add(new_casting)
