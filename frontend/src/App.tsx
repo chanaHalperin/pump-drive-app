@@ -1,21 +1,21 @@
-import { BrowserRouter } from "react-router-dom";
-import { Suspense } from 'react'
+import { Suspense } from "react";
 
-import ActiveDeliveryTracker from "./components/ActiveOrder/ActiveDeliveryTracker";
+import { BrowserRouter } from "react-router-dom";
+
 import Loading from "./components/Loading";
+import UserAvatar from "./components/UserAvatar";
+import ActiveDeliveryTracker from "./components/active-order/ActiveDeliveryTracker";
 import "./i18n";
 import AppRouter from "./router/AppRouter";
-import UserAvatar from './components/UserAvatar';
-
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <UserAvatar />
-      <Suspense fallback={<Loading />}>
-        <ActiveDeliveryTracker />
-        <AppRouter />
-      </Suspense>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <UserAvatar />
+            <Suspense fallback={<Loading />}>
+                <ActiveDeliveryTracker />
+                <AppRouter />
+            </Suspense>
+        </BrowserRouter>
+    );
 }

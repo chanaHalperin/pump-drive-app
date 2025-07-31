@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,7 +8,7 @@ export default {
     extend: {
       animation: {
         'fade-in-out': 'fadeInOut 3s ease-in-out',
-        'popup-fade-in': 'popupFadeIn 0.3s ease-out forwards', // ✅ החדש
+        'popup-fade-in': 'popupFadeIn 0.3s ease-out forwards',
       },
       keyframes: {
         fadeInOut: {
@@ -31,4 +31,4 @@ export default {
     },
   },
   plugins: [],
-}
+};
