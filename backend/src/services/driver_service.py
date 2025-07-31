@@ -8,7 +8,7 @@ class DriverService:
     @staticmethod
     def get_all():
         try:
-            drivers= PumpDriver.query.all()
+            drivers= db.session.query(PumpDriver)
             INFO_LOGGER.info("Retrieved all drivers successfully.")
             return drivers
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class DriverService:
     @staticmethod
     def update(driver_id, driver_data):
         try:
-            driver = PumpDriver.query.get(driver_id)
+            driver = db.session.get(PumpDriver,driver_id)
             if not driver:
                 INFO_LOGGER.warning(f"Driver with ID {driver_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class DriverService:
     @staticmethod
     def delete(driver_id):
         try:
-            driver = PumpDriver.query.get(driver_id)
+            driver = db.session.get(PumpDriver,driver_id)
             if not driver:
                 INFO_LOGGER.warning(f"Driver with ID {driver_id} not found for deletion.")
                 return False

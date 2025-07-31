@@ -8,7 +8,7 @@ class CastingService:
     @staticmethod
     def get_all():
         try:
-            castings= tbl_Castings.query.all()
+            castings= db.session.query(tbl_Castings)
             INFO_LOGGER.info("Retrieved all castings successfully.")
             return castings
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class CastingService:
     @staticmethod
     def update(casting_id, casting_data):
         try:
-            casting = tbl_Castings.query.get(casting_id)
+            casting = db.session.get(tbl_Castings,casting_id)
             if not casting:
                 INFO_LOGGER.warning(f"Casting with ID {casting_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class CastingService:
     @staticmethod
     def delete(casting_id):
         try:
-            casting = tbl_Castings.query.get(casting_id)
+            casting = db.session.get(tbl_Castings,casting_id)
             if not casting:
                 INFO_LOGGER.warning(f"Casting with ID {casting_id} not found for deletion.")
                 return False

@@ -8,7 +8,7 @@ class PumpService:
     @staticmethod
     def get_all():
         try:
-            pumps= tbl_Pumps.query.all()
+            pumps= db.session.query(tbl_Pumps)
             INFO_LOGGER.info("Retrieved all pumps successfully.")
             return pumps
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class PumpService:
     @staticmethod
     def update(pump_id, pump_data):
         try:
-            pump = tbl_Pumps.query.get(pump_id)
+            pump = db.session.get(tbl_Pumps,pump_id)
             if not pump:
                 INFO_LOGGER.warning(f"Pump with ID {pump_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class PumpService:
     @staticmethod
     def delete(pump_id):
         try:
-            pump = tbl_Pumps.query.get(pump_id)
+            pump = db.session.get(tbl_Pumps,pump_id)
             if not pump:
                 INFO_LOGGER.warning(f"Pump with ID {pump_id} not found for deletion.")
                 return False

@@ -8,7 +8,7 @@ class ClientService:
     @staticmethod
     def get_all():
         try:
-            clients= Clients.query.all()
+            clients= db.session.query(Clients)
             INFO_LOGGER.info("Retrieved all clients successfully.")
             return clients
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class ClientService:
     @staticmethod
     def update(client_id, client_data):
         try:
-            client = Clients.query.get(client_id)
+            client = db.session.get(Clients,client_id)
             if not client:
                 INFO_LOGGER.warning(f"Client with ID {client_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class ClientService:
     @staticmethod
     def delete(client_id):
         try:
-            client = Clients.query.get(client_id)
+            client = db.session.get(Clients,client_id)
             if not client:
                 INFO_LOGGER.warning(f"Client with ID {client_id} not found for deletion.")
                 return False

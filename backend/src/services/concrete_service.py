@@ -8,7 +8,7 @@ class ConcreteService:
     @staticmethod
     def get_all():
         try:
-            concretes= tbl_Concretes.query.all()
+            concretes= db.session.query(tbl_Concretes)
             INFO_LOGGER.info("Retrieved all concretes successfully.")
             return concretes
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class ConcreteService:
     @staticmethod
     def update(concrete_id, concrete_data):
         try:
-            concrete = tbl_Concretes.query.get(concrete_id)
+            concrete = db.session.get(tbl_Concretes,concrete_id)
             if not concrete:
                 INFO_LOGGER.warning(f"Concrete with ID {concrete_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class ConcreteService:
     @staticmethod
     def delete(concrete_id):
         try:
-            concrete = tbl_Concretes.query.get(concrete_id)
+            concrete = db.session.get(tbl_Concretes,concrete_id)
             if not concrete:
                 INFO_LOGGER.warning(f"Concrete with ID {concrete_id} not found for deletion.")
                 return False

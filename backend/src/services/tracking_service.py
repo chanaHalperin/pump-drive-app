@@ -8,7 +8,7 @@ class TrackingService:
     @staticmethod
     def get_all():
         try:
-            trackings= GPSCoordinates.query.all()
+            trackings= db.session.query(GPSCoordinates)
             INFO_LOGGER.info("Retrieved all trackings successfully.")
             return trackings
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class TrackingService:
     @staticmethod
     def update(tracking_id, tracking_data):
         try:
-            tracking = GPSCoordinates.query.get(tracking_id)
+            tracking = db.session.get(GPSCoordinates,tracking_id)
             if not tracking:
                 INFO_LOGGER.warning(f"Tracking with ID {tracking_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class TrackingService:
     @staticmethod
     def delete(tracking_id):
         try:
-            tracking = GPSCoordinates.query.get(tracking_id)
+            tracking = db.session.get(GPSCoordinates,tracking_id)
             if not tracking:
                 INFO_LOGGER.warning(f"Tracking with ID {tracking_id} not found for deletion.")
                 return False

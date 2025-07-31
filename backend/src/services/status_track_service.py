@@ -8,7 +8,7 @@ class StatusTrackService:
     @staticmethod
     def get_all():
         try:
-            StatusTracks= StatusHistory.query.all()
+            StatusTracks= db.session.query(StatusHistory)
             INFO_LOGGER.info("Retrieved all Status Tracks successfully.")
             return StatusTracks
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class StatusTrackService:
     @staticmethod
     def update(StatusTrack_id, StatusTrack_data):
         try:
-            StatusTrack = StatusHistory.query.get(StatusTrack_id)
+            StatusTrack = db.session.get(StatusHistory,StatusTrack_id)
             if not StatusTrack:
                 INFO_LOGGER.warning(f"Status Track with ID {StatusTrack_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class StatusTrackService:
     @staticmethod
     def delete(StatusTrack_id):
         try:
-            StatusTrack = StatusHistory.query.get(StatusTrack_id)
+            StatusTrack = db.session.get(StatusHistory,StatusTrack_id)
             if not StatusTrack:
                 INFO_LOGGER.warning(f"Status Track with ID {StatusTrack_id} not found for deletion.")
                 return False

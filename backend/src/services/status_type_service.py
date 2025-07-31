@@ -8,7 +8,7 @@ class ClientService:
     @staticmethod
     def get_all():
         try:
-            status_types= StatusTypes.query.all()
+            status_types= db.session.query(StatusTypes)
             INFO_LOGGER.info("Retrieved all Status Types successfully.")
             return status_types
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class ClientService:
     @staticmethod
     def update(status_types_id, status_types_data):
         try:
-            status_types = StatusTypes.query.get(status_types_id)
+            status_types = db.session.get(StatusTypes,status_types_id)
             if not status_types:
                 INFO_LOGGER.warning(f"Status types with ID {status_types_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class ClientService:
     @staticmethod
     def delete(status_types_id):
         try:
-            status_types = StatusTypes.query.get(status_types_id)
+            status_types = db.session.get(StatusTypes,status_types_id)
             if not status_types:
                 INFO_LOGGER.warning(f"Status types with ID {status_types_id} not found for deletion.")
                 return False

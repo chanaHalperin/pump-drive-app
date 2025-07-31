@@ -8,7 +8,7 @@ class OrderService:
     @staticmethod
     def get_all():
         try:
-            orders= Orders.query.all()
+            orders= db.session.query(Orders)
             INFO_LOGGER.info("Retrieved all orders successfully.")
             return orders
         except SQLAlchemyError as e:
@@ -45,7 +45,7 @@ class OrderService:
     @staticmethod
     def update(order_id, order_data):
         try:
-            order = Orders.query.get(order_id)
+            order = db.session.get(Orders,order_id)
             if not order:
                 order.warning(f"Order with ID {order_id} not found for update.")
                 return None
@@ -64,7 +64,7 @@ class OrderService:
     @staticmethod
     def delete(order_id):
         try:
-            order = Orders.query.get(order_id)
+            order = db.session.get(Orders,order_id)
             if not order:
                 INFO_LOGGER.warning(f"Order with ID {order_id} not found for deletion.")
                 return False
