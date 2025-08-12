@@ -1,0 +1,7 @@
+[project]
+name = "Pump-backend"
+version = "1.0.0"
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
