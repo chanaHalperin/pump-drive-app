@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String,  Boolean
 
-from src.services.models import db
+from services.db import db
 
 
 class PumpDriver(db.Model):
