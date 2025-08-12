@@ -25,4 +25,4 @@ jobs:
         
       - name: 🧹🔍 Run Ruff linter
         working-directory: backend
-        run: ruff .
+        run: ruff check .
