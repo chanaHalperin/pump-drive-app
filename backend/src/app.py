@@ -2,8 +2,9 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 import os
 from dotenv import load_dotenv
-from logger.logger_manager import setup_logging
 from services.db import db
+from utils.helpers import ensure_directory_exist
+from utils.config import Config, Paths
 
 load_dotenv()
 
@@ -11,29 +12,22 @@ load_dotenv()
 def create_app():
     app = Flask(__name__)
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
-    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    app.config.from_object('src.config')
+    app.config.from_object(Config)
 
     db.init_app(app)
+
+    ensure_directory_exist(Paths.LOGS_PATH)
+
+    with app.app_context():
+        db.create_all()
 
     @app.route('/')
     def index():
         return 'Server is running!'
-
-    with app.app_context():
-        db.create_all()
 
     return app
 
 
 if __name__ == '__main__':
     app = create_app()
-    app.run()
-
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
-    setup_logging()
-    INFO_LOGGER.info("info logger")
-    ERROR_LOGGER.error("error logger")
+    app.run(host="0.0.0.0", port=5000, debug=True)
