@@ -14,6 +14,7 @@ logging.basicConfig(level=logging.ERROR)
 
 load_dotenv()
 
+mail = Mail()
 
 def create_app(test_config=None):
     app = Flask(__name__)
@@ -24,12 +25,13 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
+    mail.init_app(app)
+
     with app.app_context():
         db.create_all()
 
     ensure_directory_exist(Paths.LOGS_PATH)
 
-    mail = Mail(app)
     register_routes(app, mail)
     
     @app.route('/')

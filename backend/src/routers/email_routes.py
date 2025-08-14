@@ -1,17 +1,14 @@
-from flask import request, jsonify
+from flask import Blueprint, request, jsonify
 from services.email_service import send_email_service
 
 def register_routes(app, mail):
-    @app.route('/api/send-email', methods=['POST'])
+    email_bp = Blueprint('email', __name__)
+
+    @email_bp.route('/send-email', methods=['POST'])
     def send_email():
-        
         data = request.get_json()
-        to = (data.get('to') or '').strip()
-        subject = (data.get('subject') or '').strip()
-        html = (data.get('html') or '').strip()
+        if not data or not all(k in data for k in ('to', 'subject', 'body')):
+            return jsonify({'error': 'Missing required fields'}), 400
+        return jsonify(*send_email_service(mail, data['to'], data['subject'], data['body']))
 
-        if not to or (not subject and not html):
-            return jsonify({'error': 'Missing "to", "subject" or "html" fields'}), 400
-
-        response, status = send_email_service(mail, to, subject, html)
-        return jsonify(response), status
+    app.register_blueprint(email_bp)
