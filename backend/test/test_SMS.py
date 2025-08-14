@@ -1,26 +1,26 @@
 import unittest
 from unittest.mock import patch
-
-from src.services.TextMeService import sendSms
+import services.TextMeService as sms_service
 
 
 class TestSendSms(unittest.TestCase):
 
-    @patch('src.services.TextMeService.Client')
+    def setUp(self):
+        sms_service.twilio_client = None
+
+    @patch('services.TextMeService.Client')
     def test_send_sms_success(self, mock_twilio_client):
         mock_twilio_client.return_value.messages.create.return_value.sid = 'SMS123'
 
-        result = sendSms('to_phone_number', 'message_body')
+        result = sms_service.sendSms('to_phone_number', 'message_body')
 
         self.assertEqual(result, 'SMS123')
 
-    @patch('src.services.TextMeService.Client')
+    @patch('services.TextMeService.Client')
     def test_send_sms_failure(self, mock_twilio_client):
-        mock_twilio_client.return_value.messages.create.side_effect = Exception("Authentication Error")
+        mock_twilio_client.return_value.messages.create.side_effect = Exception(
+            'Authentication Error'
+        )
 
-        result = sendSms('to_phone_number', 'message_body')
+        result = sms_service.sendSms('to_phone_number', 'message_body')
         self.assertIsNone(result)
-
-
-if __name__ == '__main__':
-    unittest.main()
