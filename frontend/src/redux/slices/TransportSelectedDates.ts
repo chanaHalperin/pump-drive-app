@@ -1,32 +1,33 @@
-import { configureStore, createSlice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
-import type {
-  DateRange,
-  TransportState,
-} from "../../types/interfaces/TransportState";
+import type { TransportFiltersState } from "../../types/interfaces/transport";
 
-const initialState: TransportState = {
-  selectedDates: null,
+const initialState: TransportFiltersState = {
+    selectedDates: {
+        start: null,
+        end: null,
+    },
+    selectedFilter: "today",
 };
 
-const transportSlice = createSlice({
-  name: "transport",
-  initialState,
-  reducers: {
-    setSelectedDates: (state, action: PayloadAction<DateRange>) => {
-      state.selectedDates = action.payload;
+const transportFiltersSlice = createSlice({
+    name: "transportFilters",
+    initialState,
+    reducers: {
+        setSelectedDates: (
+            state,
+            action: PayloadAction<{ start: string | null; end: string | null }>,
+        ) => {
+            state.selectedDates = action.payload;
+        },
+        setSelectedFilter(state, action: PayloadAction<string>) {
+            state.selectedFilter = action.payload;
+        },
     },
-  },
 });
 
-export const { setSelectedDates } = transportSlice.actions;
+export const { setSelectedDates, setSelectedFilter } =
+    transportFiltersSlice.actions;
 
-export const store = configureStore({
-  reducer: {
-    transport: transportSlice.reducer,
-  },
-});
-
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export default transportFiltersSlice.reducer;

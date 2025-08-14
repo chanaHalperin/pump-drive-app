@@ -27,6 +27,12 @@
       "error_loading": "שגיאה בטעינת נתונים"
     }
   },
+  "TransportDatePicker": {
+    "selectRange": "בחר טווח תאריכים",
+    "selectDate": "בחר תאריך",
+    "startDate": "תאריך התחלה:",
+    "endDate": "תאריך סיום:"
+  },  
   "TransportButtons": {
     "Get_Started": "התחל",
     "Edit": "עריכה",
@@ -39,7 +45,9 @@
     "Map_mes": "רק כאשר הסטטוס הוא \"התחל\"",
     "Change_Status_mes": "לא אפשרי לאחר השלמה"
   },
-  "ArchiveTransports": {},
+  "ArchiveTransports": {
+    "Go-to-Archive": "מעבר לארכיון"
+  },
   "Transport": {
     "title": "פרטי הזמנה",
     "date": "תאריך:",
@@ -70,20 +78,8 @@
     "vibrationAmount": "רטט:",
     "driverNotes": "הערות לנהג:",
     "save": "שמור שינויים",
-    "saving": "שומר...",
-    "title": "עדכון פרטי הובלה",
-    "quantity": "כמות בטון (במ\"ק):",
-    "pump": "משאבה:",
-    "selectPump": "בחר משאבה",
-    "rubberHose": "אורך צינור גומי:",
-    "waiting": "זמן המתנה:",
-    "transfer": "זמן העברה:",
-    "vibrationAmount": "רטט:",
-    "driverNotes": "הערות לנהג:",
-    "save": "שמור שינויים",
     "saving": "שומר..."
   },
-  "UpdateTransport": {},
   "DocDisplayer": {},
   "PrivacyPolicy": {
     "title": "מדיניות פרטיות",
@@ -141,8 +137,8 @@
   },
   "OptionBar": {
     "Today": "היום",
-    "All": "מהיום והלאה",
-    "Open": "פתוחים",
+    "Tomorrow": "מחר",
+    "Open": "פתוחות",
     "Archived": "ארכיון"
   },
   "MapTracking": {
