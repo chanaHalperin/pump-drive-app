@@ -1,5 +1,6 @@
 import re
 
+
 EMAIL_REGEX = r'^[\w\.-]+@[\w\.-]+\.\w+$'
 
 def validate_email(email: str) -> bool:

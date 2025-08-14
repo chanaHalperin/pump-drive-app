@@ -1,5 +1,7 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify, request
+
 from services.email_service import send_email_service
+
 
 def register_routes(app, mail):
     email_bp = Blueprint('email', __name__)

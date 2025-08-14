@@ -2,6 +2,7 @@ from flask_mail import Message
 
 from utils.validation import validate_email
 
+
 def send_email_service(mail, to_email, subject, body):
     if not validate_email(to_email):
         return {'error': 'Invalid email address'}, 400

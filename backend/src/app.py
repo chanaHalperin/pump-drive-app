@@ -8,8 +8,6 @@ from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
 
 
-
-
 load_dotenv()
 
 mail = Mail()
@@ -31,7 +29,7 @@ def create_app(test_config=None):
     ensure_directory_exist(Paths.LOGS_PATH)
 
     register_routes(app, mail)
-    
+
     @app.route('/')
     def index():
         return 'Server is running!'
