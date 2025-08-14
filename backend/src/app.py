@@ -1,28 +1,34 @@
 from dotenv import load_dotenv
 from flask import Flask
+from flask_mail import Mail
 
+from routers.email_routes import register_routes
 from services.db import db
-from utils.config import Config, Paths
+from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
 
 
 load_dotenv()
 
+mail = Mail()
 
 def create_app(test_config=None):
     app = Flask(__name__)
-
     app.config.from_object(Config)
+    app.config.from_object(MailConfig)
 
     if test_config:
         app.config.update(test_config)
 
     db.init_app(app)
-
-    ensure_directory_exist(Paths.LOGS_PATH)
+    mail.init_app(app)
 
     with app.app_context():
         db.create_all()
+
+    ensure_directory_exist(Paths.LOGS_PATH)
+
+    register_routes(app, mail)
 
     @app.route('/')
     def index():
