@@ -2,6 +2,25 @@
 name = "Pump-backend"
 version = "1.0.0"
 
-
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+src = ["src", "test"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "Q", "W"]
+
+[tool.ruff.lint.isort]
+section-order = ["standard-library", "third-party", "first-party"]
+forced-separate = ["third-party", "first-party"]
+lines-after-imports = 2
+combine-as-imports = true
+force-sort-within-sections = true
+force-single-line = false
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+multiline-quotes = "single"
