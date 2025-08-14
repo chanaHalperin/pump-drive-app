@@ -1,5 +1,7 @@
 import pytest
+
 from app import create_app, db
+
 
 @pytest.fixture
 def app():
@@ -21,8 +23,8 @@ def client(app):
 def test_index_route(client):
     response = client.get('/')
     assert response.status_code == 200
-    assert b"Server is running!" in response.data
+    assert b'Server is running!' in response.data
 
 def test_app_config_loaded(app):
-    assert app.config["TESTING"] is True
-    assert app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite://")
+    assert app.config['TESTING'] is True
+    assert app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite://')

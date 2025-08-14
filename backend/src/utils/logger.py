@@ -15,5 +15,13 @@ def setup_logger(name, log_file, level=logging.ERROR):
     return logger
 
 
-ERROR_LOGGER = setup_logger('error_logger', LogsParams.ERROR_LOG_FILE, level=logging.ERROR)
-INFO_LOGGER = setup_logger('info_logger', LogsParams.INFO_LOG_FILE, level=logging.INFO)
+ERROR_LOGGER = setup_logger(
+    'error_logger',
+    LogsParams.ERROR_LOG_FILE,
+    level=logging.ERROR
+)
+INFO_LOGGER = setup_logger(
+    'info_logger',
+    LogsParams.INFO_LOG_FILE,
+    level=logging.INFO
+)
