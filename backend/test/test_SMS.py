@@ -1,27 +1,37 @@
 import unittest
 from unittest.mock import patch
 
-import services.TextMeService as sms_service
+from services import TextMeService
+
+
+class MockTwilioClient:
+    def __init__(self, success=True):
+        self.success = success
+        self.messages = self.MockMessages(self.success)
+
+    class MockMessages:
+        def __init__(self, success):
+            self.success = success
+
+        def create(self, **kwargs):
+            if self.success:
+                return type('obj', (object,), {'sid': 'SMS123'})()
+            else:
+                raise Exception('Authentication Error')
 
 
 class TestSendSms(unittest.TestCase):
 
-    def setUp(self):
-        sms_service.twilio_client = None
+    @patch('services.TextMeService.get_twilio_client')
+    def test_send_sms_success(self, mock_get_client):
+        mock_get_client.return_value = MockTwilioClient(success=True)
 
-    @patch('services.TextMeService.Client')
-    def test_send_sms_success(self, mock_twilio_client):
-        mock_twilio_client.return_value.messages.create.return_value.sid = 'SMS123'
-
-        result = sms_service.sendSms('to_phone_number', 'message_body')
-
+        result = TextMeService.sendSms('to_phone_number', 'message_body')
         self.assertEqual(result, 'SMS123')
 
-    @patch('services.TextMeService.Client')
-    def test_send_sms_failure(self, mock_twilio_client):
-        mock_twilio_client.return_value.messages.create.side_effect = Exception(
-            'Authentication Error'
-        )
+    @patch('services.TextMeService.get_twilio_client')
+    def test_send_sms_failure(self, mock_get_client):
+        mock_get_client.return_value = MockTwilioClient(success=False)
 
-        result = sms_service.sendSms('to_phone_number', 'message_body')
+        result = TextMeService.sendSms('to_phone_number', 'message_body')
         self.assertIsNone(result)
