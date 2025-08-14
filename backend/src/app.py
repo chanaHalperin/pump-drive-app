@@ -1,13 +1,12 @@
+from dotenv import load_dotenv
 from flask import Flask
 from flask_mail import Mail
-from dotenv import load_dotenv
 
-from services.db import db
 from routers.email_routes import register_routes
 from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
-from services.TextMeService import sendSms
+
 
 load_dotenv()
 

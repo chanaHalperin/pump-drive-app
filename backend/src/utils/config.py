@@ -17,6 +17,11 @@ class MailConfig:
     MAIL_PASSWORD = os.getenv('MAIL_PASSWORD')
     MAIL_DEFAULT_SENDER = os.getenv('MAIL_DEFAULT_SENDER')
 
+class SMSConfig:
+    ACCOUNT_SID = os.getenv('TEXTME_API_KEY')
+    AUTH_TOKEN = os.getenv('TEXTME_AUTH_TOKEN')
+    FROM_PHONE_NUMBER = os.getenv('TEXTME_PHONE_NUMBER')
+
 class Paths:
     LOGS_PATH = os.getenv('LOGS_PATH')
 
