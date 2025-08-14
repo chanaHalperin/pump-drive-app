@@ -22,4 +22,4 @@ class Paths:
 
 class LogsParams:
     ERROR_LOG_FILE = os.path.join(Paths.LOGS_PATH, 'error.log')
-    INFO_LOG_FILE = 'info.log'
+    INFO_LOG_FILE = os.path.join(Paths.LOGS_PATH, 'info.log')

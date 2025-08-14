@@ -1,4 +1,3 @@
-import logging
 from dotenv import load_dotenv
 from flask import Flask
 from flask_mail import Mail
@@ -9,7 +8,6 @@ from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
 
 
-logging.basicConfig(level=logging.ERROR)
 
 
 load_dotenv()
@@ -20,7 +18,7 @@ def create_app(test_config=None):
     app = Flask(__name__)
     app.config.from_object(Config)
     app.config.from_object(MailConfig)
-    
+
     if test_config:
         app.config.update(test_config)
 
