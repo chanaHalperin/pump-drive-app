@@ -1,6 +1,6 @@
-from sqlalchemy import Column, Integer, String, DateTime, Boolean
+from sqlalchemy import Boolean, Column, DateTime, Integer, String
 
-from src.services.db import db
+from services.db import db
 
 
 class Clients(db.Model):

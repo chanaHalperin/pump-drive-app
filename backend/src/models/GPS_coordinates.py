@@ -1,6 +1,6 @@
-from sqlalchemy import Column, Integer, DateTime, ForeignKey, Float
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer
 
-from src.services.db import db
+from services.db import db
 
 
 class GPSCoordinates(db.Model):

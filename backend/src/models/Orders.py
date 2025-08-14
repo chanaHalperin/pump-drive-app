@@ -1,6 +1,6 @@
-from sqlalchemy import Column, Integer, DateTime, ForeignKey
+from sqlalchemy import Column, DateTime, ForeignKey, Integer
 
-from src.services.db import db
+from services.db import db
 
 
 class Orders(db.Model):
