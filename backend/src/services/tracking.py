@@ -68,7 +68,7 @@ class TrackingService:
             if not tracking:
                 INFO_LOGGER.warning(f"Tracking with ID {tracking_id} not found for deletion.")
                 return False
-            
+        
             db.session.delete(tracking)
             db.session.commit()
             INFO_LOGGER.info(f"Deleted tracking with ID {tracking_id} successfully.")

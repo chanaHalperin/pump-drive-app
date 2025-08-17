@@ -1,7 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
-import type { DriverTransport, Transport } from "../../types/interfaces/transport";
+import type {
+    DriverTransport,
+    Transport,
+} from "../../types/interfaces/transport";
 
 interface TransportListState {
     transportList: Transport[];
@@ -120,7 +123,7 @@ const mockDriverTransportList: DriverTransport[] = [
     {
         id: "2",
         PumpTruckId: 2,
-        Lat: 32.7940,
+        Lat: 32.794,
         Lng: 34.9896,
         driverId: "101",
         statusId: 2,
@@ -196,7 +199,6 @@ const mockDriverTransportList: DriverTransport[] = [
     },
 ];
 
-
 const initialState: TransportListState = {
     transportList: mockTransportList,
     driverTransportList: mockDriverTransportList,
@@ -215,8 +217,11 @@ const transportListSlice = createSlice({
             );
             if (index !== -1) state.transportList[index] = action.payload;
         },
-        
-        updateDriverTransport: (state, action: PayloadAction<DriverTransport>) => {
+
+        updateDriverTransport: (
+            state,
+            action: PayloadAction<DriverTransport>,
+        ) => {
             const index = state.driverTransportList.findIndex(
                 (t) => t.id === action.payload.id,
             );

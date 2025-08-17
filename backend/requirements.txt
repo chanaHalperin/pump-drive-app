@@ -3,3 +3,6 @@ Flask-SQLAlchemy
 flask
 psycopg2-binary
 python-dotenv
+twilio
+pytest
+flake8
