@@ -1,4 +1,5 @@
 import os
+import tempfile
 
 from dotenv import load_dotenv
 
@@ -23,7 +24,7 @@ class SMSConfig:
     FROM_PHONE_NUMBER = os.getenv('TEXTME_PHONE_NUMBER')
 
 class Paths:
-    LOGS_PATH = os.getenv('LOGS_PATH')
+    LOGS_PATH = os.getenv('LOGS_PATH') or os.path.join(tempfile.gettempdir(), 'logs')
 
 class LogsParams:
     ERROR_LOG_FILE = os.path.join(Paths.LOGS_PATH, 'error.log')
