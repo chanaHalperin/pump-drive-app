@@ -1,4 +1,0 @@
-import os
-
-SECRET_KEY = os.getenv('JWT_SECRET_KEY')
-TOKEN_EXPIRATION_HOURS = 8
