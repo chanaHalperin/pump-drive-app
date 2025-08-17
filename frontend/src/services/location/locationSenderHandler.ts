@@ -1,3 +1,5 @@
+import type { TOptions } from "i18next";
+
 import { updateActiveOrder } from "../../redux/slices/ActiveOrder";
 import { updateDriverTransport } from "../../redux/slices/TransportList";
 import type { AppDispatch } from "../../redux/store/store";
@@ -7,7 +9,7 @@ import { sendLocation } from "./locationSender";
 type CreateLocationGetterArgs = {
     order: DriverTransport;
     dispatch: AppDispatch;
-    t: (key: string, options?: any) => string;
+    t: (key: string, options?: TOptions) => string;
     setLocationError: (msg: string) => void;
 };
 
