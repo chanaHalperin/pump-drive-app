@@ -16,7 +16,7 @@ const Transport: React.FC<TransportProps> = ({ order }) => {
     return (
         <Card>
             <div className="sticky top-0 bg-white z-10">
-                <TransportButtons status={status} transportId={id? id : ""} />
+                <TransportButtons status={status} transportId={id ? id : ""} />
             </div>
             <div className="flex flex-col items-center text-center  p-4 ">
                 <p className="text-xl font-bold">{t("Transport.title")}</p>
