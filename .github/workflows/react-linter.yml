@@ -7,15 +7,20 @@ jobs:
       steps:
         - name: 📦️ Checkout code
           uses: actions/checkout@v4.1.6
+
         - name: ♻️ Set up Node.js
           uses: actions/setup-node@v4
           with:
             node-version: '20'
+
         - name: ➕ Install dependencies
+          working-directory: frontend
           run: npm install
 
         - name: 🎨 Run linter
+          working-directory: frontend
           run: npm run lint
 
         - name: 📏 Check import formatting
+          working-directory: frontend
           run: npm run format:check
