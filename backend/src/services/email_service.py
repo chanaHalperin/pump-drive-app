@@ -1,4 +1,5 @@
 import os
+
 from flask_mail import Message
 
 from utils.validation import validate_email
@@ -11,10 +12,10 @@ def send_email_service(mail, to_email, subject, body, pdf_path: str):
     try:
         msg = Message(subject=subject, recipients=[to_email], body=body)
         if pdf_path and os.path.exists(pdf_path):
-            with open(pdf_path, "rb") as pdf_file:
+            with open(pdf_path, 'rb') as pdf_file:
                 msg.attach(
                     filename=os.path.basename(pdf_path),
-                    content_type="application/pdf",
+                    content_type='application/pdf',
                     data=pdf_file.read()
                 )
 
