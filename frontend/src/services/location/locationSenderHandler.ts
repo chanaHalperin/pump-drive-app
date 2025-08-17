@@ -31,7 +31,9 @@ export const createLocationGetter = ({
                         );
                     },
                     onUpdate: (latLng) => {
-                        dispatch(updateDriverTransport({ ...order, ...latLng }));
+                        dispatch(
+                            updateDriverTransport({ ...order, ...latLng }),
+                        );
                         dispatch(updateActiveOrder(latLng));
                     },
                 });

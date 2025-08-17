@@ -7,7 +7,10 @@ import buttonConfigs from "../../config/buttonConfigs";
 import StatusSelection from "../status-selection/StatusSelection";
 import { Button } from "../ui/button";
 
-const TransportButtons: React.FC<{ status: number ,transportId: string}> = ({ status ,transportId}) => {
+const TransportButtons: React.FC<{ status: number; transportId: string }> = ({
+    status,
+    transportId,
+}) => {
     const [message, setMessage] = useState<string | null>(null);
     const [Status, setStatus] = useState<number>(status);
     const [isStatusPopupOpen, setIsStatusPopupOpen] = useState(false);
