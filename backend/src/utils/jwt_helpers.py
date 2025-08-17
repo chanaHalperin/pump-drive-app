@@ -1,6 +1,6 @@
 import jwt
 import datetime
-from src.const.jwt_config import SECRET_KEY, TOKEN_EXPIRATION_HOURS
+from const.jwt_config import SECRET_KEY, TOKEN_EXPIRATION_HOURS
 
 def generate_token(user):
     payload = {

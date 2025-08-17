@@ -7,3 +7,5 @@ python-dotenv
 twilio
 pytest
 flake8
+bcrypt
+jwt

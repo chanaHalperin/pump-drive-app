@@ -1,6 +1,6 @@
 from flask import request, jsonify
 from functools import wraps
-from src.utils.jwt_helpers import verify_token
+from utils.jwt_helpers import verify_token
 
 def auth_required(f):
     @wraps(f)

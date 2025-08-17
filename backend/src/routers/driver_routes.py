@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify
-from src.middleware.auth_middleware import auth_required
+from middleware.auth_middleware import auth_required
 
 driver_bp = Blueprint("driver", __name__, url_prefix="/driver")
 

@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
-from src.services.auth_service import authenticate_user
-from src.utils.jwt_helpers import generate_token
+from services.auth_service import authenticate_user
+from utils.jwt_helpers import generate_token
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 
