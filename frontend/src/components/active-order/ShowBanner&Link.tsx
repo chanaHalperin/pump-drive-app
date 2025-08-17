@@ -10,7 +10,7 @@ const ShowBanner: React.FC = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const activeOrderId = useSelector(
-        (state: RootState) => state.activeOrder.activeOrder,
+        (state: RootState) => state.activeOrder.activeOrder?.id,
     );
 
     return (

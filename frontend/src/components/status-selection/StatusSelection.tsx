@@ -3,6 +3,10 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
+import {
+    clearActiveOrder,
+    setActiveOrder,
+} from "../../redux/slices/ActiveOrder";
 import { updateTransport } from "../../redux/slices/TransportList";
 import type { RootState } from "../../redux/store/store";
 import { changeTransportStatus } from "../../services/api/Mock";
@@ -10,20 +14,23 @@ import StatusList from "./StatusList";
 import Toast from "./Toast";
 
 interface StatusSelectionProps {
+    transportId: string;
     onClose: (result: "real" | "mock") => void;
 }
 
-const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
+const StatusSelection: React.FC<StatusSelectionProps> = ({
+    transportId,
+    onClose,
+}) => {
     const { t, i18n } = useTranslation();
     const dispatch = useDispatch();
 
-    const userId = useSelector((s: RootState) => s.user.user?.id);
-    const transportId = useSelector((s: RootState) => s.user.user?.transportId);
     const statuses = useSelector((s: RootState) => s.status.statuses);
     const transports = useSelector((s: RootState) => s.transport.transportList);
 
     const [currentStatus, setCurrentStatus] = useState<number | null>(null);
     const [selectedStatus, setSelectedStatus] = useState<number | null>(null);
+    const [userId, setUserId] = useState<string | null>(null);
     const [toastMessage, setToastMessage] = useState<string | null>(null);
 
     useEffect(() => {
@@ -31,6 +38,7 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
         const transport = transports.find((t) => t.id === transportId);
         setCurrentStatus(transport!.statusId);
         setSelectedStatus(transport!.statusId);
+        setUserId(transport!.driverId);
     }, [transportId, transports, t]);
 
     const showToast = useCallback((msg: string) => {
@@ -92,6 +100,9 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({ onClose }) => {
                     driverId: updated.driverId ? String(updated.driverId) : "",
                 }),
             );
+
+            if (selectedStatus === 2) dispatch(setActiveOrder(updated));
+            else if (selectedStatus === 3) dispatch(clearActiveOrder());
 
             showToast(t("StatusSelection.messages.statusUpdated"));
             setTimeout(() => onClose("real"), 1500);
