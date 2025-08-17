@@ -1,6 +1,10 @@
 FROM python:3.9-slim
 
-ADD https://netfree.link/dl/unix-ca.sh /home/netfree-unix-ca.sh
+WORKDIR /app
+COPY . /app/
+USER root
+
+ADD https://netfree.link/dl/unix-ca.sh /home/netfree-unix-ca.sh 
 RUN cat  /home/netfree-unix-ca.sh | sh
 ENV NODE_EXTRA_CA_CERTS=/etc/ca-bundle.crt
 ENV REQUESTS_CA_BUNDLE=/etc/ca-bundle.crt
@@ -18,8 +22,6 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-COPY . .
+RUN pip install -r requirements.txt
 
-RUN pip install --upgrade pip && pip install -r requirements.txt
-
-CMD ["python", "src/app.py"]
+EXPOSE 5000

@@ -1,19 +1,16 @@
-import smtplib
-from email.message import EmailMessage
+from flask_mail import Message
 
-def send_email(subject, body, to_email, pdf_path=None):
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = "you@example.com"
-    msg["To"] = to_email
-    msg.set_content(body)
+from utils.validation import validate_email
 
-    if pdf_path:
-        with open(pdf_path, "rb") as f:
-            pdf_data = f.read()
-        msg.add_attachment(pdf_data, maintype="application", subtype="pdf", filename="document.pdf")
 
-    with smtplib.SMTP("your.smtp.server", 587) as server:
-        server.starttls()
-        server.login("your_username", "your_password")
-        server.send_message(msg)
+def send_email_service(mail, to_email, subject, body):
+    if not validate_email(to_email):
+        return {'error': 'Invalid email address'}, 400
+
+    try:
+        msg = Message(subject=subject, recipients=[to_email], body=body)
+        mail.send(msg)
+        return {'message': 'Email sent successfully'}, 200
+
+    except Exception as e:
+        return {'error': f'Failed to send email: {str(e)}'}, 500
