@@ -1,11 +1,17 @@
 import logging
 from logging.handlers import TimedRotatingFileHandler
+import os
 
 from utils.config import LogsParams
 
 
-def setup_logger(name, log_file, level=logging.ERROR):
-    handler = TimedRotatingFileHandler(log_file, when='midnight', interval=7)
+def setup_logger(name, log_file, level=logging.INFO):
+
+    if os.environ.get('TEST_ENV') == 'true':
+        handler = logging.NullHandler()
+    else:
+        handler = TimedRotatingFileHandler(log_file, when='midnight', interval=7)
+
     handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
 
     logger = logging.getLogger(name)
