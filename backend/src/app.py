@@ -5,6 +5,7 @@ from flask_mail import Mail
 from routers.auth_routes import auth_bp
 from routers.driver_routes import driver_bp
 from routers.email_routes import register_routes
+from routers.tracking import tracking_bp
 from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
@@ -34,6 +35,7 @@ def create_app(test_config=None):
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(driver_bp)
+    app.register_blueprint(tracking_bp)
 
     @app.route('/')
     def index():
