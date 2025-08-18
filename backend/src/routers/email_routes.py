@@ -19,7 +19,7 @@ def register_routes(app, mail):
             return jsonify({'error': 'Missing required fields'}), 400
 
         try:
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
+            with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as tmp_file:
                 pdf_path = generate_pdf_from_html(data.get('html'), tmp_file.name)
 
             if not os.path.exists(pdf_path):
