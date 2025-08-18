@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from logger.logger_manager import setup_logging, INFO_LOGGER, ERROR_LOGGER
+from utils.logger import ERROR_LOGGER, INFO_LOGGER
 from src.services.db import db
 from flask import Flask
 from flask_mail import Mail
