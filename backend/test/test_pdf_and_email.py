@@ -1,8 +1,8 @@
 import os
 import tempfile
 
-from src.services.email_service import send_email_service
-from src.services.pdf_service import generate_pdf_from_html
+from services.email_service import send_email_service
+from services.pdf_service import generate_pdf_from_html
 
 
 class DummyMail:
