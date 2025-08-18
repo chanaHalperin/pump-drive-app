@@ -1,7 +1,7 @@
 from sqlalchemy.exc import SQLAlchemyError
 from models.dictionary_tables import tbl_Concretes
 from db import db
-from logger.logger_manager import ERROR_LOGGER, INFO_LOGGER
+from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 class ConcreteService:
 

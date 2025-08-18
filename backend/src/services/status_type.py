@@ -1,7 +1,7 @@
 from sqlalchemy.exc import SQLAlchemyError
 from models.status_types import StatusTypes
 from db import db
-from logger.logger_manager import ERROR_LOGGER, INFO_LOGGER
+from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 class ClientService:
 

@@ -1,11 +1,5 @@
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
-
 from services.db import db
-
-<<<<<<< HEAD
-from src.services.db import db
-=======
->>>>>>> fbd84040f01730844d2c25589bd39b309ce06410
 
 class StatusHistory(db.Model):
     __tablename__ = 'tbl_DriversPumpsStatusesTrack'
