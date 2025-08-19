@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 from flask import Flask
+from flask_cors import CORS
 from flask_mail import Mail
-
 from models import *  # noqa: F403
 from routers.auth_routes import auth_bp
 from routers.driver_routes import driver_bp
@@ -18,6 +18,7 @@ mail = Mail()
 
 def create_app(test_config=None):
     app = Flask(__name__)
+    CORS(app, resources={r"/*": {"origins": "http://localhost:5173"}})
     app.config.from_object(Config)
     app.config.from_object(MailConfig)
 

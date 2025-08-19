@@ -20,7 +20,7 @@ const ShowBanner: React.FC = () => {
             </div>
 
             <button
-                onClick={() => navigate(`/delivery/${activeOrderId}`)}
+                onClick={() => navigate(`/transport/${activeOrderId}`)}
                 className="bg-green-600 text-white text-sm px-4 py-1.5 rounded-md hover:bg-green-700 transition"
             >
                 {t("ActiveDeliveryTracking.navigation")}
