@@ -8,10 +8,9 @@ class Orders(db.Model):
     Id = Column(Integer, primary_key=True)
     PumpDriverID = Column(Integer, ForeignKey('tbl_DriversPumps.PumpDriverID'))
     ClientId = Column(Integer, ForeignKey('tbl_Clients.Id'))
-    ConcreteId = Column(Integer, ForeignKey('tbl_ConcreteItemsToList.Id'))
+    ConcreteId = Column(Integer, ForeignKey('tbl_Concretes.id'))
     SupplyDate = Column(DateTime)
     StatusLead = Column(Integer)
 
     status_changes = db.relationship('StatusHistory', backref='order')
     gps_coordinates = db.relationship('GPSCoordinates', backref='order')
-    clients = db.relationship('Clients', backref='order')
