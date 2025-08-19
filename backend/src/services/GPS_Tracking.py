@@ -1,6 +1,8 @@
 import datetime
-from services.db import db
+
 from models import GPS_coordinates, Orders, pump_driver
+from services.db import db
+
 
 def add_pump_track_row(data: dict):
     order_id = data.get('OrderId')
