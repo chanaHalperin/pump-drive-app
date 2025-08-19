@@ -10,15 +10,8 @@ ENV NODE_EXTRA_CA_CERTS=/etc/ca-bundle.crt
 ENV REQUESTS_CA_BUNDLE=/etc/ca-bundle.crt
 ENV SSL_CERT_FILE=/etc/ca-bundle.crt
 
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    libpango-1.0-0 \
-    libpangocairo-1.0-0 \
-    libcairo2 \
-    libgdk-pixbuf-xlib-2.0-0 \
-    libffi-dev \
-    shared-mime-info \
-    && apt-get clean
+COPY install-deps.sh /tmp/install-deps.sh
+RUN bash /tmp/install-deps.sh
 
 WORKDIR /app
 
