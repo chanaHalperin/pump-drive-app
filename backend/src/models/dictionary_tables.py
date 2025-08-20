@@ -1,5 +1,7 @@
 from sqlalchemy import Column, Integer, String
+
 from services.db import db
+
 
 class tbl_Pumps(db.Model):
     __tablename__ = 'tbl_Pumps'

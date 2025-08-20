@@ -1,13 +1,13 @@
 from dotenv import load_dotenv
-from utils.logger import ERROR_LOGGER, INFO_LOGGER
-from src.services.db import db
 from flask import Flask
 from flask_mail import Mail
+from src.services.db import db
 
 from routers.email_routes import register_routes
 from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
+from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 
 load_dotenv()
@@ -40,12 +40,12 @@ def create_app(test_config=None):
 
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     app = create_app()
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host='0.0.0.0', port=5000)
     setup_logging()
-    INFO_LOGGER.info("info logger")
-    ERROR_LOGGER.error("error logger")
+    INFO_LOGGER.info('info logger')
+    ERROR_LOGGER.error('error logger')
 if __name__ == '__main__':
     app = create_app()
     app.run(host='0.0.0.0', port=5000, debug=True)
