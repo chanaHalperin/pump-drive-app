@@ -3,7 +3,7 @@ import tempfile
 
 from flask import Blueprint, jsonify, request
 from services.email import send_email_service
-from backend.src.services.pdf import generate_pdf_from_html
+from services.pdf import generate_pdf_from_html
 
 def register_routes(app, mail):
     email_bp = Blueprint('email', __name__)
