@@ -22,7 +22,8 @@ class ConcreteService:
         try:
             concrete = db.session.get(tbl_Concretes,concrete_id)
             if concrete:
-                INFO_LOGGER.info(f'Retrieved concrete with ID {concrete_id} successfully.')
+                INFO_LOGGER.info(
+                    f'Retrieved concrete with ID {concrete_id} successfully.')
                 return concrete
             else:
                 INFO_LOGGER.warning(f'Concrete with ID {concrete_id} not found.')
@@ -49,7 +50,8 @@ class ConcreteService:
         try:
             concrete = db.session.get(tbl_Concretes,concrete_id)
             if not concrete:
-                INFO_LOGGER.warning(f'Concrete with ID {concrete_id} not found for update.')
+                INFO_LOGGER.warning(
+                    f'Concrete with ID {concrete_id} not found for update.')
                 return None
 
             for key, value in concrete_data.items():
@@ -68,7 +70,8 @@ class ConcreteService:
         try:
             concrete = db.session.get(tbl_Concretes,concrete_id)
             if not concrete:
-                INFO_LOGGER.warning(f'Concrete with ID {concrete_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Concrete with ID {concrete_id} not found for deletion.')
                 return False
 
             db.session.delete(concrete)

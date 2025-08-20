@@ -68,7 +68,8 @@ class ClientService:
         try:
             client = db.session.get(Clients,client_id)
             if not client:
-                INFO_LOGGER.warning(f'Client with ID {client_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Client with ID {client_id} not found for deletion.')
                 return False
 
             db.session.delete(client)

@@ -22,13 +22,16 @@ class FinishConcreteService:
         try:
             finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if finish_concrete:
-                INFO_LOGGER.info(f'Retrieved finis _concrete with ID {finish_concrete_id} successfully.')
+                INFO_LOGGER.info(
+                    f'Retrieved finis _concrete with ID {finish_concrete_id} successfully.')
                 return finish_concrete
             else:
-                INFO_LOGGER.warning(f'Finish concrete with ID {finish_concrete_id} not found.')
+                INFO_LOGGER.warning(
+                    f'Finish concrete with ID {finish_concrete_id} not found.')
                 return None
         except SQLAlchemyError as e:
-            ERROR_LOGGER.error(f'Error retrieving finish concrete with ID {finish_concrete_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error retrieving finish concrete with ID {finish_concrete_id}: {e}')
             return None
 
     @staticmethod
@@ -37,7 +40,8 @@ class FinishConcreteService:
             new_finish_concrete = tbl_FinishConcretes(**finish_concrete_data)
             db.session.add(new_finish_concrete)
             db.session.commit()
-            INFO_LOGGER.info(f'Created new finish concrete with ID {new_finish_concrete.id}.')
+            INFO_LOGGER.info(
+                f'Created new finish concrete with ID {new_finish_concrete.id}.')
             return new_finish_concrete
         except SQLAlchemyError as e:
             db.session.rollback()
@@ -49,18 +53,21 @@ class FinishConcreteService:
         try:
             finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if not finish_concrete:
-                INFO_LOGGER.warning(f'Finish concrete with ID {finish_concrete_id} not found for update.')
+                INFO_LOGGER.warning(
+                    f'Finish concrete with ID {finish_concrete_id} not found for update.')
                 return None
 
             for key, value in finish_concrete_data.items():
                 setattr(finish_concrete, key, value)
 
             db.session.commit()
-            INFO_LOGGER.info(f'Updated finish concrete with ID {finish_concrete_id} successfully.')
+            INFO_LOGGER.info(
+                f'Updated finish concrete with ID {finish_concrete_id} successfully.')
             return finish_concrete
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f'Error updating finish concrete with ID {finish_concrete_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error updating finish concrete with ID {finish_concrete_id}: {e}')
             return None
 
     @staticmethod
@@ -68,14 +75,17 @@ class FinishConcreteService:
         try:
             finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if not finish_concrete:
-                INFO_LOGGER.warning(f'Finish concrete with ID {finish_concrete_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Finish concrete with ID {finish_concrete_id} not found for deletion.')
                 return False
 
             db.session.delete(finish_concrete)
             db.session.commit()
-            INFO_LOGGER.info(f'Deleted finish concrete with ID {finish_concrete_id} successfully.')
+            INFO_LOGGER.info(
+                f'Deleted finish concrete with ID {finish_concrete_id} successfully.')
             return True
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f'Error deleting finish concrete with ID {finish_concrete_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error deleting finish concrete with ID {finish_concrete_id}: {e}')
             return False

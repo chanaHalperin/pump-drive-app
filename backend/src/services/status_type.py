@@ -22,13 +22,15 @@ class ClientService:
         try:
             status_types = db.session.get(StatusTypes,status_types_id)
             if status_types:
-                INFO_LOGGER.info(f'Retrieved status types with ID {status_types_id} successfully.')
+                INFO_LOGGER.info(
+                    f'Retrieved status types with ID {status_types_id} successfully.')
                 return status_types
             else:
                 INFO_LOGGER.warning(f'Client with ID {status_types_id} not found.')
                 return None
         except SQLAlchemyError as e:
-            ERROR_LOGGER.error(f'Error retrieving status types with ID {status_types_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error retrieving status types with ID {status_types_id}: {e}')
             return None
 
     @staticmethod
@@ -49,18 +51,21 @@ class ClientService:
         try:
             status_types = db.session.get(StatusTypes,status_types_id)
             if not status_types:
-                INFO_LOGGER.warning(f'Status types with ID {status_types_id} not found for update.')
+                INFO_LOGGER.warning(
+                    f'Status types with ID {status_types_id} not found for update.')
                 return None
 
             for key, value in status_types_data.items():
                 setattr(status_types, key, value)
 
             db.session.commit()
-            INFO_LOGGER.info(f'Updated status types with ID {status_types_id} successfully.')
+            INFO_LOGGER.info(
+                f'Updated status types with ID {status_types_id} successfully.')
             return status_types
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f'Error updating status types with ID {status_types_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error updating status types with ID {status_types_id}: {e}')
             return None
 
     @staticmethod
@@ -68,14 +73,17 @@ class ClientService:
         try:
             status_types = db.session.get(StatusTypes,status_types_id)
             if not status_types:
-                INFO_LOGGER.warning(f'Status types with ID {status_types_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Status types with ID {status_types_id} not found for deletion.')
                 return False
 
             db.session.delete(status_types)
             db.session.commit()
-            INFO_LOGGER.info(f'Deleted status types with ID {status_types_id} successfully.')
+            INFO_LOGGER.info(
+                f'Deleted status types with ID {status_types_id} successfully.')
             return True
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f'Error deleting status types with ID {status_types_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error deleting status types with ID {status_types_id}: {e}')
             return False

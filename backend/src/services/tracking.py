@@ -22,7 +22,8 @@ class TrackingService:
         try:
             tracking = db.session.get(GPSCoordinates,tracking_id)
             if tracking:
-                INFO_LOGGER.info(f'Retrieved tracking with ID {tracking_id} successfully.')
+                INFO_LOGGER.info(
+                    f'Retrieved tracking with ID {tracking_id} successfully.')
                 return tracking
             else:
                 INFO_LOGGER.warning(f'Tracking with ID {tracking_id} not found.')
@@ -49,7 +50,8 @@ class TrackingService:
         try:
             tracking = db.session.get(GPSCoordinates,tracking_id)
             if not tracking:
-                INFO_LOGGER.warning(f'Tracking with ID {tracking_id} not found for update.')
+                INFO_LOGGER.warning(
+                    f'Tracking with ID {tracking_id} not found for update.')
                 return None
 
             for key, value in tracking_data.items():
@@ -68,7 +70,8 @@ class TrackingService:
         try:
             tracking = db.session.get(GPSCoordinates,tracking_id)
             if not tracking:
-                INFO_LOGGER.warning(f'Tracking with ID {tracking_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Tracking with ID {tracking_id} not found for deletion.')
                 return False
 
             db.session.delete(tracking)

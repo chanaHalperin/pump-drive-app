@@ -22,7 +22,8 @@ class CastingService:
         try:
             casting = db.session.get(tbl_Castings,casting_id)
             if casting:
-                INFO_LOGGER.info(f'Retrieved casting with ID {casting_id} successfully.')
+                INFO_LOGGER.info(
+                    f'Retrieved casting with ID {casting_id} successfully.')
                 return casting
             else:
                 INFO_LOGGER.warning(f'Casting with ID {casting_id} not found.')
@@ -49,7 +50,8 @@ class CastingService:
         try:
             casting = db.session.get(tbl_Castings,casting_id)
             if not casting:
-                INFO_LOGGER.warning(f'Casting with ID {casting_id} not found for update.')
+                INFO_LOGGER.warning(
+                    f'Casting with ID {casting_id} not found for update.')
                 return None
 
             for key, value in casting_data.items():
@@ -68,7 +70,8 @@ class CastingService:
         try:
             casting = db.session.get(tbl_Castings,casting_id)
             if not casting:
-                INFO_LOGGER.warning(f'Casting with ID {casting_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Casting with ID {casting_id} not found for deletion.')
                 return False
 
             db.session.delete(casting)

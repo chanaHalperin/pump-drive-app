@@ -22,13 +22,15 @@ class StatusTrackService:
         try:
             StatusTrack = db.session.get(StatusHistory,StatusTrack_id)
             if StatusTrack:
-                INFO_LOGGER.info(f'Retrieved Status Track with ID {StatusTrack_id} successfully.')
+                INFO_LOGGER.info(
+                    f'Retrieved Status Track with ID {StatusTrack_id} successfully.')
                 return StatusTrack
             else:
                 INFO_LOGGER.warning(f'Status Track with ID {StatusTrack_id} not found.')
                 return None
         except SQLAlchemyError as e:
-            ERROR_LOGGER.error(f'Error retrieving Status Track with ID {StatusTrack_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error retrieving Status Track with ID {StatusTrack_id}: {e}')
             return None
 
     @staticmethod
@@ -49,18 +51,21 @@ class StatusTrackService:
         try:
             StatusTrack = db.session.get(StatusHistory,StatusTrack_id)
             if not StatusTrack:
-                INFO_LOGGER.warning(f'Status Track with ID {StatusTrack_id} not found for update.')
+                INFO_LOGGER.warning(
+                    f'Status Track with ID {StatusTrack_id} not found for update.')
                 return None
 
             for key, value in StatusTrack_data.items():
                 setattr(StatusTrack, key, value)
 
             db.session.commit()
-            INFO_LOGGER.info(f'Updated Status Track with ID {StatusTrack_id} successfully.')
+            INFO_LOGGER.info(
+                f'Updated Status Track with ID {StatusTrack_id} successfully.')
             return StatusTrack
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f'Error updating Status Track with ID {StatusTrack_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error updating Status Track with ID {StatusTrack_id}: {e}')
             return None
 
     @staticmethod
@@ -68,14 +73,17 @@ class StatusTrackService:
         try:
             StatusTrack = db.session.get(StatusHistory,StatusTrack_id)
             if not StatusTrack:
-                INFO_LOGGER.warning(f'Status Track with ID {StatusTrack_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Status Track with ID {StatusTrack_id} not found for deletion.')
                 return False
 
             db.session.delete(StatusTrack)
             db.session.commit()
-            INFO_LOGGER.info(f'Deleted Status Track with ID {StatusTrack_id} successfully.')
+            INFO_LOGGER.info(
+                f'Deleted Status Track with ID {StatusTrack_id} successfully.')
             return True
         except SQLAlchemyError as e:
             db.session.rollback()
-            ERROR_LOGGER.error(f'Error deleting Status Track with ID {StatusTrack_id}: {e}')
+            ERROR_LOGGER.error(
+                f'Error deleting Status Track with ID {StatusTrack_id}: {e}')
             return False

@@ -68,7 +68,8 @@ class DriverService:
         try:
             driver = db.session.get(PumpDriver,driver_id)
             if not driver:
-                INFO_LOGGER.warning(f'Driver with ID {driver_id} not found for deletion.')
+                INFO_LOGGER.warning(
+                    f'Driver with ID {driver_id} not found for deletion.')
                 return False
 
             db.session.delete(driver)
