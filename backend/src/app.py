@@ -1,14 +1,6 @@
 from dotenv import load_dotenv
 from flask import Flask
 from flask_mail import Mail
-from models import (
-    Clients,
-    dictionary_tables,
-    GPS_coordinates,
-    Orders,pump_driver,
-    status_history,
-    status_types
-)
 from routers.auth_routes import auth_bp
 from routers.driver_routes import driver_bp
 from routers.email_routes import register_routes
