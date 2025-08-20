@@ -10,6 +10,10 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
+class JWTConfig:
+    SECRET_KEY = os.getenv('JWT_SECRET_KEY')
+    TOKEN_EXPIRATION_HOURS = 8
+
 class MailConfig:
     MAIL_SERVER = os.getenv('MAIL_SERVER')
     MAIL_PORT = int(os.getenv('MAIL_PORT', 587))

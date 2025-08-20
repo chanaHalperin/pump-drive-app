@@ -2,6 +2,9 @@ from dotenv import load_dotenv
 from flask import Flask
 from flask_mail import Mail
 
+from models import *  # noqa: F403
+from routers.auth_routes import auth_bp
+from routers.driver_routes import driver_bp
 from routers.email_routes import register_routes
 from services.db import db
 from utils.config import Config, MailConfig, Paths
@@ -30,6 +33,9 @@ def create_app(test_config=None):
     ensure_directory_exist(Paths.LOGS_PATH)
 
     register_routes(app, mail)
+
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(driver_bp)
 
     @app.route('/')
     def index():
