@@ -23,7 +23,8 @@ class FinishConcreteService:
             finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if finish_concrete:
                 INFO_LOGGER.info(
-                    f'Retrieved finis _concrete with ID {finish_concrete_id} successfully.')
+                    f'Retrieved finis _concrete with ID'
+                    f'{finish_concrete_id} successfully.')
                 return finish_concrete
             else:
                 INFO_LOGGER.warning(
@@ -54,7 +55,8 @@ class FinishConcreteService:
             finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if not finish_concrete:
                 INFO_LOGGER.warning(
-                    f'Finish concrete with ID {finish_concrete_id} not found for update.')
+                    f'Finish concrete with ID'
+                    f'{finish_concrete_id} not found for update.')
                 return None
 
             for key, value in finish_concrete_data.items():
@@ -76,7 +78,8 @@ class FinishConcreteService:
             finish_concrete = db.session.get(tbl_FinishConcretes,finish_concrete_id)
             if not finish_concrete:
                 INFO_LOGGER.warning(
-                    f'Finish concrete with ID {finish_concrete_id} not found for deletion.')
+                    f'Finish concrete with ID'
+                    f'{finish_concrete_id} not found for deletion.')
                 return False
 
             db.session.delete(finish_concrete)
