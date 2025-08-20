@@ -44,7 +44,7 @@ def test_generate_pdf_failure():
 
 def test_send_email_invalid_address():
     mail = DummyMail()
-    result, code = email.send_email(mail, 'invalid-email', 'Subject', 'Body', pdf_path=None)  # noqa: E501
+    result, code = email.send_email_service(mail, 'invalid-email', 'Subject', 'Body', pdf_path=None)  # noqa: E501
 
     assert code == 400
     assert 'Invalid email address' in result['error']
