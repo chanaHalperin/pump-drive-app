@@ -55,7 +55,7 @@ def test_send_email_failure(tmp_path):
     pdf_file = tmp_path / 'test.pdf'
     pdf_file.write_text('dummy content')
 
-    result, code = email.send_email(mail, 'test@example.com', 'Subject', 'Body', pdf_path=str(pdf_file))  # noqa: E501
+    result, code = email.send_email_service(mail, 'test@example.com', 'Subject', 'Body', pdf_path=str(pdf_file))  # noqa: E501
 
     assert code == 500
     assert 'Failed to send email' in result['error']
