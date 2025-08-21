@@ -2,9 +2,19 @@ from dotenv import load_dotenv
 from flask import Flask
 from flask_mail import Mail
 
-from routers.auth_routes import auth_bp
-from routers.driver_routes import driver_bp
-from routers.email_routes import register_routes
+from routers import (
+    FinishConcrete_bp,
+    Order_bp,
+    casting_bp,
+    clients_bp,
+    concretes_bp,
+    drivers_bp,
+    pumps_bp,
+    register_routes,
+    status_track_bp,
+    status_types_bp,
+    tracking_bp,
+)
 from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
@@ -30,10 +40,18 @@ def create_app(test_config=None):
 
     ensure_directory_exist(Paths.LOGS_PATH)
 
-    register_routes(app, mail)
+    app.register_blueprint(casting_bp, url_prefix='/api/castings')
+    app.register_blueprint(clients_bp, url_prefix='/api/clients')
+    app.register_blueprint(concretes_bp, url_prefix='/api/concretes')
+    app.register_blueprint(drivers_bp, url_prefix='/api/drivers')
+    app.register_blueprint(FinishConcrete_bp, url_prefix='/api/finish-concrete')
+    app.register_blueprint(Order_bp, url_prefix='/api/orders')
+    app.register_blueprint(pumps_bp, url_prefix='/api/pumps')
+    app.register_blueprint(status_track_bp, url_prefix='/api/status-tracks')
+    app.register_blueprint(status_types_bp, url_prefix='/api/status-types')
+    app.register_blueprint(tracking_bp, url_prefix='/api/trackings')
 
-    app.register_blueprint(auth_bp)
-    app.register_blueprint(driver_bp)
+    register_routes(app, mail)
 
     @app.route('/')
     def index():
