@@ -26,5 +26,5 @@ class PumpDriver(db.Model):
                 'phone': self.phone,
                 'name': self.name,
                 'disabled': self.disabled,
-                'orders': [o.to_dict() for o in self.orders]  # אם רוצים לכלול את ההזמנות
+                'orders': [o.to_dict() for o in self.orders]
         }

@@ -24,7 +24,7 @@ class Clients(db.Model):
             'Phone1': self.Phone1,
             'Email': self.Email,
             'Status': self.Status,
-            'CreationDate': self.CreationDate.isoformat() if self.CreationDate else None,
+            'CreationDate': self.CreationDate.isoformat() if self.CreationDate else None,  # noqa: E501
             'Disabled': self.Disabled
         }
 
