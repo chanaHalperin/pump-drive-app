@@ -9,6 +9,7 @@ from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
 
+
 load_dotenv()
 
 mail = Mail()
