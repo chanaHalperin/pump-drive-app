@@ -8,7 +8,6 @@ from routers.email_routes import register_routes
 from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist
-from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 load_dotenv()
 
@@ -42,12 +41,6 @@ def create_app(test_config=None):
     return app
 
 
-
-if __name__ == '__main__':
-    app = create_app()
-    app.run(host='0.0.0.0', port=5000)
-    INFO_LOGGER.info('info logger')
-    ERROR_LOGGER.error('error logger')
 if __name__ == '__main__':
     app = create_app()
     app.run(host='0.0.0.0', port=5000, debug=True)
