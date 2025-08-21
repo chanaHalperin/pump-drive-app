@@ -3,8 +3,8 @@ import tempfile
 
 from flask import Blueprint, jsonify, request
 
-from services.email_service import send_email_service
-from services.pdf_service import generate_pdf_from_html
+from services.email import send_email_service
+from services.pdf import generate_pdf_from_html
 
 
 def register_routes(app, mail):
