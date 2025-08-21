@@ -4,6 +4,7 @@ flask
 psycopg2-binary
 httpx
 python-dotenv
+weasyprint==53.3
 twilio
 pytest
 flake8

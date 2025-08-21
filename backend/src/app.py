@@ -3,7 +3,6 @@ from flask import Flask
 from flask_cors import CORS
 from flask_mail import Mail
 
-from models import *  # noqa: F403
 from routers.auth_routes import auth_bp
 from routers.driver_routes import driver_bp
 from routers.email_routes import register_routes
