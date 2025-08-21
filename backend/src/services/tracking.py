@@ -1,7 +1,11 @@
-from db import db
+import datetime
+
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.GPS_coordinates import GPSCoordinates
+from models.Orders import Orders
+from models.pump_driver import PumpDriver
+from services.db import db
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 
@@ -35,15 +39,52 @@ class TrackingService:
     @staticmethod
     def create(tracking_data):
         try:
-            new_tracking = GPSCoordinates(**tracking_data)
+            order_id = int(tracking_data.get('OrderId'))
+            driver_id = tracking_data.get('DriverId')
+            lat = float(tracking_data.get('Lat'))
+            lng = float(tracking_data.get('Lng'))
+        except (TypeError, ValueError):
+            ERROR_LOGGER.error('Error Invalid parameters')
+            return {'error': 'Invalid parameters'}, 400
+
+        if not all([order_id, driver_id, lat, lng]):
+            ERROR_LOGGER.error('Error Missing parameters')
+            return {'error': 'Missing parameters'}, 400
+
+        order = Orders.query.get(order_id)
+        if not order:
+            ERROR_LOGGER.error('Error Order not found')
+            return {'error': 'Order not found'}, 404
+
+        driver = PumpDriver.query.get(driver_id)
+        if not driver:
+            ERROR_LOGGER.error('Error Driver not found')
+            return {'error': 'Driver not found'}, 404
+
+        if order.StatusLead != 2:
+            ERROR_LOGGER.error('Error Order not "On The Way"')
+            return {'error': 'Order not "On The Way"'}, 403
+
+        if driver.PumpDriverID != order.PumpDriverID:
+            ERROR_LOGGER.error('Error Driver does not match order driver')
+            return {'error': 'Driver does not match order driver'}, 403
+
+        try:
+            new_tracking = GPSCoordinates(
+                orderId=order_id,
+                driverId=driver_id,
+                lat=lat,
+                lng=lng,
+                datetime=datetime.datetime.now()
+            )
             db.session.add(new_tracking)
             db.session.commit()
             INFO_LOGGER.info(f'Created new tracking with ID {new_tracking.id}.')
-            return new_tracking
+            return {'id': new_tracking.id}, 201
         except SQLAlchemyError as e:
             db.session.rollback()
             ERROR_LOGGER.error(f'Error creating tracking: {e}')
-            return None
+            return {'error': 'Database error'}, 500
 
     @staticmethod
     def update(tracking_id, tracking_data):
