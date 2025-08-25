@@ -1,4 +1,4 @@
-from .db import db
+from db import db
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.Orders import Orders
