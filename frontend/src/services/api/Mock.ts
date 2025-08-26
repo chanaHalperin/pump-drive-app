@@ -139,7 +139,7 @@ export const sendLocationToApi = async (
     data: deliveryTrackingLocation,
 ): Promise<AxiosResponse> => {
     return await axios.post(
-        `${API_URL}/pumps/add-pump-track-row`,
+        `${API_URL}/api/trackings/`,
         {
             PumpTruckId: data.PumpTruckId,
             OrderId: data.OrderId,

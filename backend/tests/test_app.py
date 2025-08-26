@@ -1,6 +1,7 @@
 import pytest
 
-from app import create_app, db
+from app import create_app
+from services.db import db
 
 
 @pytest.fixture

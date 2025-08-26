@@ -1,11 +1,11 @@
-from db import db
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.status_types import StatusTypes
+from services.db import db
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 
-class ClientService:
+class StatusTypeService:
 
     @staticmethod
     def get_all():

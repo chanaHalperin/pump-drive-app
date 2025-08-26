@@ -1,7 +1,7 @@
-from db import db
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.dictionary_tables import tbl_FinishConcretes
+from services.db import db
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 

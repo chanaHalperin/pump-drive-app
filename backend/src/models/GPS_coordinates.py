@@ -11,3 +11,13 @@ class GPSCoordinates(db.Model):
     lat = Column(Float)
     lng = Column(Float)
     datetime = Column(DateTime)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'orderId': self.orderId,
+            'driverId': self.driverId,
+            'lat': self.lat,
+            'lng': self.lng,
+            'datetime': self.datetime.isoformat() if self.datetime else None
+        }
