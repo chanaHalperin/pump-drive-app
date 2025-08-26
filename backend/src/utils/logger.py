@@ -6,10 +6,10 @@ from utils.config import LogsParams
 
 
 def setup_logger(name, log_file, level=logging.INFO):
-
     if os.environ.get('TEST_ENV') == 'true':
         handler = logging.NullHandler()
     else:
+        os.makedirs(os.path.dirname(log_file), exist_ok=True)
         handler = TimedRotatingFileHandler(log_file, when='midnight', interval=7)
 
     handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))

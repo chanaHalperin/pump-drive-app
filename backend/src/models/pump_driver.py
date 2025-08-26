@@ -18,3 +18,13 @@ class PumpDriver(db.Model):
     def __repr__(self):
         return f'<PumpDriver {self.name}>'
 
+    def to_dict(self):
+        return {
+                'PumpDriverID': self.PumpDriverID,
+                'supplierID': self.supplierID,
+                'email': self.email,
+                'phone': self.phone,
+                'name': self.name,
+                'disabled': self.disabled,
+                'orders': [o.to_dict() for o in self.orders]
+        }
