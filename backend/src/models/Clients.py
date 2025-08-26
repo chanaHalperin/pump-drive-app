@@ -15,3 +15,15 @@ class Clients(db.Model):
     Disabled = Column(Boolean)
 
     orders = db.relationship('Orders', backref='client')
+ 
+    def to_dict(self):
+        return {
+            'Id': self.Id,
+            'ClientId': self.ClientId,
+            'ClientName': self.ClientName,
+            'Phone1': self.Phone1,
+            'Email': self.Email,
+            'Status': self.Status,
+            'CreationDate': self.CreationDate.isoformat() if self.CreationDate else None,  # noqa: E501
+            'Disabled': self.Disabled
+        }

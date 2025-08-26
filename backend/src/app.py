@@ -4,7 +4,7 @@ from flask_mail import Mail
 
 from routers.auth_routes import auth_bp
 from routers.driver_routes import driver_bp
-from routers.email_routes import register_routes
+from routers.email import register_routes
 from services.db import db
 from utils.config import Config, MailConfig, Paths
 from utils.helpers import ensure_directory_exist

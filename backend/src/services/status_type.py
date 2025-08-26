@@ -5,7 +5,7 @@ from models.status_types import StatusTypes
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 
-class ClientService:
+class StatusTypeService:
 
     @staticmethod
     def get_all():

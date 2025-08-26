@@ -11,3 +11,17 @@ class StatusHistory(db.Model):
     changeDate = Column(DateTime)
     status = Column(Integer, ForeignKey('tbls_DriversPumpStatus.id'))
     sourceId = Column(String(100))
+
+
+    def __repr__(self):
+        return f'<StatusHistory {self.id}>'
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'orderId': self.orderId,
+            'pumpDriverId': self.pumpDriverId,
+            'changeDate': self.changeDate.isoformat() if self.changeDate else None,
+            'status': self.status,
+            'sourceId': self.sourceId
+        }
