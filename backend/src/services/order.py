@@ -1,7 +1,7 @@
-from db import db
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.Orders import Orders
+from services.db import db
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 

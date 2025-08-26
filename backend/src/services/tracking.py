@@ -1,7 +1,7 @@
-from db import db
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.GPS_coordinates import GPSCoordinates
+from services.db import db
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
 
