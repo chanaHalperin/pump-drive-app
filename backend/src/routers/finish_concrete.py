@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.finish_concrete import FinishConcreteService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ FinishConcrete_bp = Blueprint('finish_concrete', __name__, url_prefix='/api/fini
 
 
 @FinishConcrete_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_finish_concrete():
     finish_concrete = FinishConcreteService.get_all()
     if finish_concrete is None:
@@ -18,6 +20,7 @@ def get_all_finish_concrete():
 
 
 @FinishConcrete_bp.route('/<int:finish_concrete_id>', methods=['GET'])
+@auth_required
 def get_finish_concrete(finish_concrete_id):
     finish_concrete = FinishConcreteService.get_by_id(finish_concrete_id)
     if not finish_concrete:
@@ -28,6 +31,7 @@ def get_finish_concrete(finish_concrete_id):
 
 
 @FinishConcrete_bp.route('/', methods=['POST'])
+@auth_required
 def create_finish_concrete():
     finish_concrete_data = request.json
     finish_concrete = FinishConcreteService.create(finish_concrete_data)
@@ -39,6 +43,7 @@ def create_finish_concrete():
 
 
 @FinishConcrete_bp.route('/<int:finish_concrete_id>', methods=['PUT'])
+@auth_required
 def update_finish_concrete(finish_concrete_id):
     finish_concrete_data = request.json
     finish_concrete = FinishConcreteService.update(finish_concrete_id, finish_concrete_data)  # noqa: E501
@@ -50,6 +55,7 @@ def update_finish_concrete(finish_concrete_id):
 
 
 @FinishConcrete_bp.route('/<int:finish_concrete_id>', methods=['DELETE'])
+@auth_required
 def delete_finish_concrete(finish_concrete_id):
     success = FinishConcreteService.delete(finish_concrete_id)
     if not success:

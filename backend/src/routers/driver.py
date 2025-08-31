@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.driver import DriverService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ drivers_bp = Blueprint('drivers', __name__, url_prefix='/api/drivers')
 
 
 @drivers_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_drivers():
     drivers = DriverService.get_all()
     if drivers is None:
@@ -18,6 +20,7 @@ def get_all_drivers():
 
 
 @drivers_bp.route('/<int:driver_id>', methods=['GET'])
+@auth_required
 def get_driver(driver_id):
     driver = DriverService.get_by_id(driver_id)
     if not driver:
@@ -28,6 +31,7 @@ def get_driver(driver_id):
 
 
 @drivers_bp.route('/', methods=['POST'])
+@auth_required
 def create_driver():
     driver_data = request.json
     driver = DriverService.create(driver_data)
@@ -39,6 +43,7 @@ def create_driver():
 
 
 @drivers_bp.route('/<int:driver_id>', methods=['PUT'])
+@auth_required
 def update_driver(driver_id):
     driver_data = request.json
     driver = DriverService.update(driver_id, driver_data)
@@ -50,6 +55,7 @@ def update_driver(driver_id):
 
 
 @drivers_bp.route('/<int:driver_id>', methods=['DELETE'])
+@auth_required
 def delete_driver(driver_id):
     success = DriverService.delete(driver_id)
     if not success:

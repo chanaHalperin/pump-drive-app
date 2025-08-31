@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.order import OrderService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ Order_bp = Blueprint('orders', __name__, url_prefix='/api/orders')
 
 
 @Order_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_orders():
     orders = OrderService.get_all()
     if orders is None:
@@ -18,6 +20,7 @@ def get_all_orders():
 
 
 @Order_bp.route('/<int:order_id>', methods=['GET'])
+@auth_required
 def get_order(order_id):
     order = OrderService.get_by_id(order_id)
     if not order:
@@ -28,6 +31,7 @@ def get_order(order_id):
 
 
 @Order_bp.route('/', methods=['POST'])
+@auth_required
 def create_order():
     order_data = request.json
     order = OrderService.create(order_data)
@@ -39,6 +43,7 @@ def create_order():
 
 
 @Order_bp.route('/<int:order_id>', methods=['PUT'])
+@auth_required
 def update_order(order_id):
     order_data = request.json
     order = OrderService.update(order_id, order_data)
@@ -50,6 +55,7 @@ def update_order(order_id):
 
 
 @Order_bp.route('/<int:order_id>', methods=['DELETE'])
+@auth_required
 def delete_order(order_id):
     success = OrderService.delete(order_id)
     if not success:

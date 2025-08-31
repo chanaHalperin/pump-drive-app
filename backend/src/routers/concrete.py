@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.concrete import ConcreteService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ concretes_bp = Blueprint('concretes', __name__, url_prefix='/api/concretes')
 
 
 @concretes_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_concrete():
     concrete = ConcreteService.get_all()
     if concrete is None:
@@ -18,6 +20,7 @@ def get_all_concrete():
 
 
 @concretes_bp.route('/<int:concrete_id>', methods=['GET'])
+@auth_required
 def get_concrete(concrete_id):
     concrete = ConcreteService.get_by_id(concrete_id)
     if not concrete:
@@ -28,6 +31,7 @@ def get_concrete(concrete_id):
 
 
 @concretes_bp.route('/', methods=['POST'])
+@auth_required
 def create_concrete():
     concrete_data = request.json
     concrete = ConcreteService.create(concrete_data)
@@ -39,6 +43,7 @@ def create_concrete():
 
 
 @concretes_bp.route('/<int:concrete_id>', methods=['PUT'])
+@auth_required
 def update_concrete(concrete_id):
     concrete_data = request.json
     concrete = ConcreteService.update(concrete_id, concrete_data)
@@ -50,6 +55,7 @@ def update_concrete(concrete_id):
 
 
 @concretes_bp.route('/<int:concrete_id>', methods=['DELETE'])
+@auth_required
 def delete_concrete(concrete_id):
     success = ConcreteService.delete(concrete_id)
     if not success:

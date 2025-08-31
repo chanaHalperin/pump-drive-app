@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.tracking import TrackingService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ tracking_bp = Blueprint('trackings', __name__, url_prefix='/api/trackings')
 
 
 @tracking_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_tracking_info():
     tracking_info = TrackingService.get_all()
     if tracking_info is None:
@@ -18,6 +20,7 @@ def get_all_tracking_info():
 
 
 @tracking_bp.route('/<int:tracking_id>', methods=['GET'])
+@auth_required
 def get_tracking_info(tracking_id):
     tracking_info = TrackingService.get_by_id(tracking_id)
     if not tracking_info:
@@ -28,6 +31,7 @@ def get_tracking_info(tracking_id):
 
 
 @tracking_bp.route('/', methods=['POST'])
+@auth_required
 def create_tracking_info():
     tracking_data = request.json
     tracking_info_dict, status_code = TrackingService.create(tracking_data)
@@ -39,6 +43,7 @@ def create_tracking_info():
 
 
 @tracking_bp.route('/<int:tracking_id>', methods=['PUT'])
+@auth_required
 def update_tracking_info(tracking_id):
     tracking_data = request.json
     tracking_info = TrackingService.update(tracking_id, tracking_data)
@@ -50,6 +55,7 @@ def update_tracking_info(tracking_id):
 
 
 @tracking_bp.route('/<int:tracking_id>', methods=['DELETE'])
+@auth_required
 def delete_tracking_info(tracking_id):
     success = TrackingService.delete(tracking_id)
     if not success:

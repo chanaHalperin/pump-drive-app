@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.casting import CastingService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ casting_bp = Blueprint('castings', __name__, url_prefix='/api/castings')
 
 
 @casting_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_casting():
     casting = CastingService.get_all()
     if casting is None:
@@ -18,6 +20,7 @@ def get_all_casting():
 
 
 @casting_bp.route('/<int:casting_id>', methods=['GET'])
+@auth_required
 def get_casting(casting_id):
     casting = CastingService.get_by_id(casting_id)
     if not casting:
@@ -28,6 +31,7 @@ def get_casting(casting_id):
 
 
 @casting_bp.route('/', methods=['POST'])
+@auth_required
 def create_casting():
     casting_data = request.json
     casting = CastingService.create(casting_data)
@@ -39,6 +43,7 @@ def create_casting():
 
 
 @casting_bp.route('/<int:casting_id>', methods=['PUT'])
+@auth_required
 def update_casting(casting_id):
     casting_data = request.json
     casting = CastingService.update(casting_id, casting_data)
@@ -50,6 +55,7 @@ def update_casting(casting_id):
 
 
 @casting_bp.route('/<int:casting_id>', methods=['DELETE'])
+@auth_required
 def delete_casting(casting_id):
     success = CastingService.delete(casting_id)
     if not success:

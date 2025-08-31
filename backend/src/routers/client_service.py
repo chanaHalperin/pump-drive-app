@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.client import ClientService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ clients_bp = Blueprint('clients', __name__, url_prefix='/api/clients')
 
 
 @clients_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_clients():
     clients = ClientService.get_all()
     if clients is None:
@@ -18,6 +20,7 @@ def get_all_clients():
 
 
 @clients_bp.route('/<int:client_id>', methods=['GET'])
+@auth_required
 def get_client(client_id):
     client = ClientService.get_by_id(client_id)
     if not client:
@@ -28,6 +31,7 @@ def get_client(client_id):
 
 
 @clients_bp.route('/', methods=['POST'])
+@auth_required
 def create_client():
     client_data = request.json
     client = ClientService.create(client_data)
@@ -39,6 +43,7 @@ def create_client():
 
 
 @clients_bp.route('/<int:client_id>', methods=['PUT'])
+@auth_required
 def update_client(client_id):
     client_data = request.json
     client = ClientService.update(client_id, client_data)
@@ -50,6 +55,7 @@ def update_client(client_id):
 
 
 @clients_bp.route('/<int:client_id>', methods=['DELETE'])
+@auth_required
 def delete_client(client_id):
     success = ClientService.delete(client_id)
     if not success:

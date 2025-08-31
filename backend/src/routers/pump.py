@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.pump import PumpService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ pumps_bp = Blueprint('pumps', __name__, url_prefix='/api/pumps')
 
 
 @pumps_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_pumps():
     pumps = PumpService.get_all()
     if pumps is None:
@@ -18,6 +20,7 @@ def get_all_pumps():
 
 
 @pumps_bp.route('/<int:pump_id>', methods=['GET'])
+@auth_required
 def get_pump(pump_id):
     pump = PumpService.get_by_id(pump_id)
     if not pump:
@@ -28,6 +31,7 @@ def get_pump(pump_id):
 
 
 @pumps_bp.route('/', methods=['POST'])
+@auth_required
 def create_pump():
     pump_data = request.json
     pump = PumpService.create(pump_data)
@@ -39,6 +43,7 @@ def create_pump():
 
 
 @pumps_bp.route('/<int:pump_id>', methods=['PUT'])
+@auth_required
 def update_pump(pump_id):
     pump_data = request.json
     pump = PumpService.update(pump_id, pump_data)
@@ -50,6 +55,7 @@ def update_pump(pump_id):
 
 
 @pumps_bp.route('/<int:pump_id>', methods=['DELETE'])
+@auth_required
 def delete_pump(pump_id):
     success = PumpService.delete(pump_id)
     if not success:

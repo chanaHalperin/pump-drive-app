@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.status_track import StatusTrackService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ status_track_bp = Blueprint('status_tracks', __name__, url_prefix='/api/status-t
 
 
 @status_track_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_status_tracks():
     status_tracks = StatusTrackService.get_all()
     if status_tracks is None:
@@ -18,6 +20,7 @@ def get_all_status_tracks():
 
 
 @status_track_bp.route('/<int:status_track_id>', methods=['GET'])
+@auth_required
 def get_status_track(status_track_id):
     status_track = StatusTrackService.get_by_id(status_track_id)
     if not status_track:
@@ -28,6 +31,7 @@ def get_status_track(status_track_id):
 
 
 @status_track_bp.route('/', methods=['POST'])
+@auth_required
 def create_status_track():
     status_track_data = request.json
     status_track = StatusTrackService.create(status_track_data)
@@ -39,6 +43,7 @@ def create_status_track():
 
 
 @status_track_bp.route('/<int:status_track_id>', methods=['PUT'])
+@auth_required
 def update_status_track(status_track_id):
     status_track_data = request.json
     status_track = StatusTrackService.update(status_track_id, status_track_data)
@@ -50,6 +55,7 @@ def update_status_track(status_track_id):
 
 
 @status_track_bp.route('/<int:status_track_id>', methods=['DELETE'])
+@auth_required
 def delete_status_track(status_track_id):
     success = StatusTrackService.delete(status_track_id)
     if not success:

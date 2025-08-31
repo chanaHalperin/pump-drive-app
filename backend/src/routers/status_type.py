@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 
+from middleware.auth_middleware import auth_required
 from services.status_type import StatusTypeService
 from utils.logger import ERROR_LOGGER, INFO_LOGGER
 
@@ -8,6 +9,7 @@ status_types_bp = Blueprint('status_types', __name__, url_prefix='/api/status-ty
 
 
 @status_types_bp.route('/', methods=['GET'])
+@auth_required
 def get_all_status_types():
     status_types = StatusTypeService.get_all()
     if status_types is None:
@@ -18,6 +20,7 @@ def get_all_status_types():
 
 
 @status_types_bp.route('/<int:status_type_id>', methods=['GET'])
+@auth_required
 def get_status_type(status_type_id):
     status_type = StatusTypeService.get_by_id(status_type_id)
     if not status_type:
@@ -28,6 +31,7 @@ def get_status_type(status_type_id):
 
 
 @status_types_bp.route('/', methods=['POST'])
+@auth_required
 def create_status_type():
     status_type_data = request.json
     status_type = StatusTypeService.create(status_type_data)
@@ -39,6 +43,7 @@ def create_status_type():
 
 
 @status_types_bp.route('/<int:status_type_id>', methods=['PUT'])
+@auth_required
 def update_status_type(status_type_id):
     status_type_data = request.json
     status_type = StatusTypeService.update(status_type_id, status_type_data)
@@ -50,6 +55,7 @@ def update_status_type(status_type_id):
 
 
 @status_types_bp.route('/<int:status_type_id>', methods=['DELETE'])
+@auth_required
 def delete_status_type(status_type_id):
     success = StatusTypeService.delete(status_type_id)
     if not success:
