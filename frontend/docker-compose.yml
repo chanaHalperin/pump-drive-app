@@ -1,0 +1,19 @@
+
+services:
+  react-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: react-frontend
+    ports:
+      - "5173:5173"
+      - "3001:3001"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    working_dir: /app
+    environment:
+      NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
+      REQUESTS_CA_BUNDLE: /etc/ssl/certs/ca-certificates.crt
+      SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+    command: bash -c "npm run api & npm run dev -- --host"

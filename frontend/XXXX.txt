@@ -1,0 +1,11 @@
+docker-compose down --volumes
+docker-compose up --build
+npm run format:fix
+ruff check src --fix
+- ./tests:/app/tests
+
+
+docker-compose up --build
+docker exec -it python-app /bin/bash
+pytest tests/test_pdf_and_email.py
+python app.py

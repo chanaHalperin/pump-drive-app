@@ -30,7 +30,7 @@ export default function AppRouter() {
             <Route path="/" element={<LoginScreen />} />
             <Route
                 path="/status-selection"
-                element={<StatusSelection onClose={() => {}} />}
+                element={<StatusSelection onClose={() => { } } transportId={""} />}
             />
             <Route path="/login" element={<LoginScreen />} />
             <Route path="/transports-list" element={<TransportsList />} />
